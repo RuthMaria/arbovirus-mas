@@ -2,7 +2,16 @@ import pytest
 
 from arbomas.agents.bayesian import BayesianAgent
 from arbomas.agents.rules import evaluate
-from arbomas.anamnesis import GroundTruthPatient, QuestionSource, StopReason, run_anamnesis
+from arbomas.anamnesis import (
+    MAX_CONFIRMATIONS,
+    GroundTruthPatient,
+    Question,
+    QuestionSource,
+    StopReason,
+    next_step,
+    record_answer,
+    run_anamnesis,
+)
 from arbomas.cases import generate_cases
 from arbomas.knowledge import (
     SEVERITY_SIGNS,
@@ -93,3 +102,49 @@ def test_plausible_dengue_checks_missing_suspicion_criteria(bayes: BayesianAgent
     result = run_anamnesis(complaint, AlwaysNo(), bayes)
     assert result.questions[0].source is QuestionSource.DENGUE_SUSPICION
     assert result.questions[0].finding is F.NAUSEA_VOMITING
+
+
+def test_record_answer_keeps_unknown_answers_out_of_clinical_data() -> None:
+    data, asked = record_answer(DENGUE_COMPLAINT, [], Question(F.RASH, QuestionSource.BAYES, None))
+    assert F.RASH not in data.findings
+    assert asked == [Question(F.RASH, QuestionSource.BAYES, None)]
+    data, asked = record_answer(data, asked, Question(F.COUGH, QuestionSource.BAYES, False))
+    assert data.findings[F.COUGH] is False
+    assert len(asked) == 2
+
+
+def test_next_step_matches_first_question_of_full_run(bayes: BayesianAgent) -> None:
+    step = next_step(DENGUE_COMPLAINT, [], bayes)
+    first = run_anamnesis(DENGUE_COMPLAINT, AlwaysNo(), bayes).questions[0]
+    assert step == (first.finding, first.source)
+
+
+class DeniesSwelling:
+    def answer(self, finding: Finding) -> bool | None:
+        return finding is not F.JOINT_SWELLING
+
+
+# Extração com erro típico do LLM: "juntas doendo" lido como inchaço articular
+MISREAD_COMPLAINT = ClinicalData(
+    {F.FEVER: True, F.JOINT_SWELLING: True, F.HEADACHE: True, F.NAUSEA_VOMITING: True}, fever_days=7, age=35
+)
+
+
+def test_heavy_extracted_finding_is_confirmed_and_corrected(bayes: BayesianAgent) -> None:
+    result = run_anamnesis(MISREAD_COMPLAINT, DeniesSwelling(), bayes)
+    confirmations = [q for q in result.questions if q.source is QuestionSource.CONFIRMATION]
+    assert Question(F.JOINT_SWELLING, QuestionSource.CONFIRMATION, False) in confirmations
+    assert result.data.findings[F.JOINT_SWELLING] is False
+
+
+def test_confirmations_are_capped(bayes: BayesianAgent) -> None:
+    result = run_anamnesis(MISREAD_COMPLAINT, AlwaysNo(), bayes)
+    confirmations = [q for q in result.questions if q.source is QuestionSource.CONFIRMATION]
+    assert 0 < len(confirmations) <= MAX_CONFIRMATIONS
+
+
+def test_unsure_confirmation_makes_finding_unknown_again() -> None:
+    data, _ = record_answer(
+        MISREAD_COMPLAINT, [], Question(F.JOINT_SWELLING, QuestionSource.CONFIRMATION, None)
+    )
+    assert F.JOINT_SWELLING not in data.findings

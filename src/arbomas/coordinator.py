@@ -174,6 +174,7 @@ def decide(
 
 SOURCE_LABELS = {
     QuestionSource.PROTOCOL: "do protocolo",
+    QuestionSource.CONFIRMATION: "de confirmação de achados do relato",
     QuestionSource.DENGUE_SUSPICION: "de verificação da suspeita de dengue",
     QuestionSource.BAYES: "da Rede Bayesiana",
 }
@@ -284,9 +285,21 @@ class Coordinator:
         self._interviewer = InterviewerAgent(llm)
         self._neurosymbolic = NeuroSymbolicAgent(llm)
 
+    @property
+    def interviewer(self) -> InterviewerAgent:
+        return self._interviewer
+
+    @property
+    def bayes(self) -> BayesianAgent:
+        return self._bayes
+
     def run(self, narrative: str, respondent: Respondent, explain: bool = True) -> CaseReport:
         initial = self._interviewer.extract(narrative)
         anamnesis = run_anamnesis(initial, respondent, self._bayes)
+        return self.conclude(initial, anamnesis, explain)
+
+    def conclude(self, initial: ClinicalData, anamnesis: AnamnesisResult, explain: bool = True) -> CaseReport:
+        """Etapas após a anamnese: protocolo, proposta verificada, decisão e explicação."""
         data, posterior = anamnesis.data, anamnesis.posterior
         rules = evaluate(data)
         proposal = self._neurosymbolic.propose(data)

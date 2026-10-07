@@ -135,3 +135,10 @@ def test_bayes_trace_marks_absent_findings_as_absence(bayes: BayesianAgent) -> N
     line = _bayes_trace(bayes, data, bayes.posterior(data.findings))
     assert "influenza sobre COVID-19" in line
     assert "ausência de perda do olfato" in line
+
+
+def test_every_question_source_has_trace_label() -> None:
+    from arbomas.anamnesis import QuestionSource
+    from arbomas.coordinator import SOURCE_LABELS
+
+    assert set(SOURCE_LABELS) == set(QuestionSource)

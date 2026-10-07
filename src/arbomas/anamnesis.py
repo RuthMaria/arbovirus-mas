@@ -2,11 +2,14 @@
 
 Prioridades a cada rodada, cada pergunta registrada no rastro com a sua origem:
 1. Protocolo: achados que faltam para fechar a classificação de risco da dengue.
-2. Suspeita de dengue: se a Rede Bayesiana considera dengue plausível e o protocolo ainda
+2. Confirmação: achados extraídos do relato pelo LLM que mais pesam entre as duas hipóteses
+   líderes são confirmados com o paciente (um erro de extração não volta a ser perguntado e
+   pode decidir o diagnóstico sozinho).
+3. Suspeita de dengue: se a Rede Bayesiana considera dengue plausível e o protocolo ainda
    não confirmou a suspeita, verifica os critérios de suspeita que faltam (a hipótese
    probabilística dispara a checagem simbólica, sem deixar a dengue ser descartada cedo).
-3. Parada, se a Rede Bayesiana está confiante ou o orçamento diagnóstico acabou.
-4. Rede Bayesiana: o sintoma de maior ganho de informação.
+4. Parada, se a Rede Bayesiana está confiante ou o orçamento diagnóstico acabou.
+5. Rede Bayesiana: o sintoma de maior ganho de informação.
 """
 
 from collections.abc import Collection
@@ -20,6 +23,9 @@ from arbomas.knowledge import ClinicalData, Disease, Finding
 
 MAX_DIAGNOSTIC_QUESTIONS = 6
 STOP_CONFIDENCE = 0.9
+MAX_CONFIRMATIONS = 3
+# Peso mínimo (|log10 da razão de verossimilhança|) para um achado extraído ser confirmado
+CONFIRMATION_MIN_WEIGHT = 0.5
 
 
 class Respondent(Protocol):
@@ -40,6 +46,7 @@ class GroundTruthPatient:
 
 class QuestionSource(StrEnum):
     PROTOCOL = "protocol"
+    CONFIRMATION = "confirmation"
     DENGUE_SUSPICION = "dengue_suspicion"
     BAYES = "bayes"
 
@@ -69,31 +76,55 @@ def _first_not_asked(findings: list[Finding], asked: Collection[Finding]) -> Fin
     return next((finding for finding in findings if finding not in asked), None)
 
 
-def _protocol_question(
-    data: ClinicalData, posterior: Posterior, asked: Collection[Finding]
-) -> tuple[Finding, QuestionSource] | None:
-    rules = evaluate(data)
-    pending = _first_not_asked(rules.pending_findings, asked)
-    if pending is not None:
-        return pending, QuestionSource.PROTOCOL
-    if Conclusion.SUSPECTED_DENGUE in rules.conclusions or posterior[Disease.DENGUE] < DENGUE_PLAUSIBLE:
+def _protocol_question(data: ClinicalData, asked: Collection[Finding]) -> Finding | None:
+    return _first_not_asked(evaluate(data).pending_findings, asked)
+
+
+def _confirmation_question(
+    data: ClinicalData, posterior: Posterior, asked: list[Question], bayes: BayesianAgent
+) -> Finding | None:
+    """Achado do relato, ainda não confirmado, de maior peso entre as duas hipóteses líderes."""
+    if sum(question.source is QuestionSource.CONFIRMATION for question in asked) >= MAX_CONFIRMATIONS:
         return None
-    criterion = _first_not_asked(missing_suspicion_findings(data), asked)
-    return (criterion, QuestionSource.DENGUE_SUSPICION) if criterion is not None else None
+    asked_findings = {question.finding for question in asked}
+    # Todo achado presente que não veio de uma pergunta veio da extração do relato
+    unconfirmed = {finding for finding, present in data.findings.items() if present} - asked_findings
+    first, second = sorted(posterior, key=posterior.__getitem__, reverse=True)[:2]
+    heavy = [
+        finding
+        for finding, weight in bayes.contrast(data.findings, first, second)
+        if finding in unconfirmed and abs(weight) >= CONFIRMATION_MIN_WEIGHT
+    ]
+    return heavy[0] if heavy else None
 
 
-def _next_question(
+def _suspicion_question(
+    data: ClinicalData, posterior: Posterior, asked: Collection[Finding]
+) -> Finding | None:
+    if (
+        Conclusion.SUSPECTED_DENGUE in evaluate(data).conclusions
+        or posterior[Disease.DENGUE] < DENGUE_PLAUSIBLE
+    ):
+        return None
+    return _first_not_asked(missing_suspicion_findings(data), asked)
+
+
+def next_step(
     data: ClinicalData,
     asked: list[Question],
     bayes: BayesianAgent,
-    max_diagnostic_questions: int,
-    stop_confidence: float,
+    max_diagnostic_questions: int = MAX_DIAGNOSTIC_QUESTIONS,
+    stop_confidence: float = STOP_CONFIDENCE,
 ) -> tuple[Finding, QuestionSource] | StopReason:
+    """Próxima pergunta (achado e origem) ou o motivo de encerrar a anamnese."""
     asked_findings = {question.finding for question in asked}
     posterior = bayes.posterior(data.findings)
-    protocol_question = _protocol_question(data, posterior, asked_findings)
-    if protocol_question is not None:
-        return protocol_question
+    if (finding := _protocol_question(data, asked_findings)) is not None:
+        return finding, QuestionSource.PROTOCOL
+    if (finding := _confirmation_question(data, posterior, asked, bayes)) is not None:
+        return finding, QuestionSource.CONFIRMATION
+    if (finding := _suspicion_question(data, posterior, asked_findings)) is not None:
+        return finding, QuestionSource.DENGUE_SUSPICION
     if max(posterior.values()) >= stop_confidence:
         return StopReason.CONFIDENT
     if sum(question.source is QuestionSource.BAYES for question in asked) >= max_diagnostic_questions:
@@ -102,6 +133,21 @@ def _next_question(
     if bayes_finding is None:
         return StopReason.NO_INFORMATIVE_QUESTION
     return bayes_finding, QuestionSource.BAYES
+
+
+def record_answer(
+    data: ClinicalData, asked: list[Question], question: Question
+) -> tuple[ClinicalData, list[Question]]:
+    """Registra a pergunta no rastro e a resposta no caso.
+
+    "Não sei" deixa o achado desconhecido, inclusive quando ele vinha do relato (confirmação).
+    """
+    findings = {
+        finding: present for finding, present in data.findings.items() if finding is not question.finding
+    }
+    if question.answer is not None:
+        findings[question.finding] = question.answer
+    return replace(data, findings=findings), [*asked, question]
 
 
 def run_anamnesis(
@@ -114,11 +160,10 @@ def run_anamnesis(
     data = initial
     questions: list[Question] = []
     while True:
-        decision = _next_question(data, questions, bayes, max_diagnostic_questions, stop_confidence)
-        if isinstance(decision, StopReason):
-            return AnamnesisResult(data, questions, bayes.posterior(data.findings), decision)
-        finding, source = decision
-        answer = respondent.answer(finding)
-        questions.append(Question(finding, source, answer))
-        if answer is not None:
-            data = replace(data, findings={**data.findings, finding: answer})
+        step = next_step(data, questions, bayes, max_diagnostic_questions, stop_confidence)
+        if isinstance(step, StopReason):
+            return AnamnesisResult(data, questions, bayes.posterior(data.findings), step)
+        finding, source = step
+        data, questions = record_answer(
+            data, questions, Question(finding, source, respondent.answer(finding))
+        )
