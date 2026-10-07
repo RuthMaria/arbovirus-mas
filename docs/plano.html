@@ -227,11 +227,12 @@
   </div>
   <div class="card" style="--c: var(--coord)">
     <div class="paradigm">Orquestração + LLM</div>
-    <h3>Coordenador / Explicador <span class="badge todo">a fazer</span></h3>
+    <h3>Coordenador / Explicador <span class="badge done">pronto</span></h3>
     <p>Conduz o ciclo do caso, junta as saídas e resolve conflitos com prioridade para a segurança (ex.: a Rede Bayesiana
       indica influenza, mas a regra detectou sinal de alarme de dengue). Gera a explicação final
-      <strong>ancorada no rastro</strong>: regras disparadas, evidências de maior peso e propostas rejeitadas.</p>
-    <div class="file"><code>coordinator.py</code> (previsto)</div>
+      <strong>ancorada no rastro</strong>: regras disparadas, evidências de maior peso e propostas rejeitadas.
+      Completa as condutas obrigatórias que o LLM omitiu e lista o que deve ser evitado.</p>
+    <div class="file"><code>coordinator.py</code></div>
   </div>
 </div>
 
@@ -386,6 +387,25 @@
   travada bloqueou o lote por mais de uma hora), e o schema precisa <strong>limitar o tamanho das listas</strong>, porque
   o modelo às vezes entra em loop listando evidências até truncar o JSON.</p>
 
+<h3>Exemplo de execução completa (caso <code>dengue_group_d-01</code>)</h3>
+<p>Relato: <em>"Tenho 35 anos e faz 7 dias que tô com febre alta. Minhas juntas estão doendo tanto que dá até pra sentir
+  na mão direita. Tô com dor de cabeça o tempo todo e ainda tô com aquele enjoo que não dá jeito."</em></p>
+<pre><code>Queixa inicial: febre, dor forte nas juntas, dor de cabeça, enjoo/vômito (35 anos; febre há 7 dias)
+Anamnese: 9 perguntas (3 do protocolo; 6 da Rede Bayesiana) — positivas: comprometimento grave
+  de órgãos, exantema, mialgia
+Rede Bayesiana: dengue (61%), seguida de chikungunya (38%)
+Protocolo: R1 suspeita de dengue → R2 sinal de gravidade → R6 grupo D → R10 AINEs contraindicados
+Verificador: 4 afirmações do LLM aceitas, 2 rejeitadas
+  ✗ H2: influenza com 0,1% pela Rede Bayesiana
+  ✗ V4: "observação na unidade" — o grupo D exige no mínimo transferência para UTI
+Conflito resolvido: o LLM indicou chikungunya; prevalece a Rede Bayesiana (dengue, 61%)
+Condutas: antitérmico (LLM verificado); orientação sobre sinais de alarme (LLM verificado);
+  expansão volêmica rápida (protocolo); transferência para UTI (protocolo)
+Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
+<p>Diagnóstico e grupo de risco corretos (gabarito: dengue, grupo D). O sinal de gravidade não estava no relato: foi
+  descoberto porque o protocolo obrigou a pergunta. O LLM sozinho teria indicado chikungunya e observação na unidade;
+  o verificador barrou a subtriagem e o protocolo completou a conduta. Tempo total: cerca de 4 minutos em CPU.</p>
+
 <h2 id="experimento">9. Experimento de ablação</h2>
 <p>Para responder à pergunta de pesquisa com dados, e não só com uma demonstração, o sistema será executado nos 50 casos
   em quatro configurações:</p>
@@ -421,8 +441,8 @@
     <tr><td>5</td><td>Entrevistador LLM e narrativas dos casos</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge done">concluído</span></td></tr>
-    <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge todo">próximo</span></td></tr>
-    <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">próximo</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
     <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">a fazer</span></td></tr>
     <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">a fazer</span></td></tr>
@@ -438,6 +458,7 @@
 │   ├── cases.py            # perfis clínicos e gerador dos casos sintéticos com gabarito
 │   ├── narratives.py       # queixa inicial em texto livre escrita pelo LLM, com validação
 │   ├── anamnesis.py        # ciclo de perguntas: protocolo + Rede Bayesiana, paciente simulado
+│   ├── coordinator.py      # pipeline completo, resolução de conflitos, rastro e explicação
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
@@ -466,13 +487,16 @@ python -m arbomas.narratives               # escreve as narrativas com o LLM</co
   <li>Alguns achados (hepatomegalia, acúmulo de líquidos, hematócrito, leucopenia, prova do laço) vêm de exame físico
     ou laboratorial, não do relato do paciente. Na simulação, o gabarito responde; na interface, quem responde deve ser
     o examinador.</li>
+  <li>A explicação em texto corrido é redigida pelo LLM a partir do rastro e ainda pode distorcê-lo (no exemplo acima,
+    atribuiu ao exantema o papel de sinal de gravidade). O rastro estruturado é a explicação de referência; o texto é um
+    complemento didático.</li>
   <li>Os casos são sintéticos e as narrativas são escritas por um LLM. O desempenho em relatos reais pode ser diferente.</li>
   <li>O LLM local (7B, em CPU) é mais lento e menos preciso que modelos comerciais. Isso é intencional: o experimento mede
     quanto a arquitetura compensa um modelo modesto.</li>
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 7.</footer>
+  etapa 8.</footer>
 </main>
 </body>
 </html>
