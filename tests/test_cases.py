@@ -4,7 +4,7 @@ import pytest
 
 from arbomas.agents.rules import evaluate
 from arbomas.cases import PROFILES, SyntheticCase, generate_cases
-from arbomas.knowledge import SEVERITY_SIGNS, WARNING_SIGNS, Disease, Finding
+from arbomas.knowledge import SEVERITY_SIGNS, SYMPTOMS, WARNING_SIGNS, Disease, Finding
 
 
 @pytest.fixture(scope="module")
@@ -51,6 +51,28 @@ def test_non_dengue_cases_have_no_warning_or_severity_signs(cases: list[Syntheti
         assert not any(case.data.has(sign) for sign in WARNING_SIGNS + SEVERITY_SIGNS)
 
 
+def test_revealed_findings_are_present_symptoms(cases: list[SyntheticCase]) -> None:
+    for case in cases:
+        assert case.revealed, case.case_id
+        assert all(finding in SYMPTOMS and case.data.has(finding) for finding in case.revealed)
+
+
+def test_fever_is_always_revealed_when_present(cases: list[SyntheticCase]) -> None:
+    for case in cases:
+        assert (Finding.FEVER in case.revealed) == case.data.has(Finding.FEVER)
+
+
+def test_initial_complaint_hides_part_of_the_symptoms(cases: list[SyntheticCase]) -> None:
+    hidden = [
+        finding
+        for case in cases
+        for finding in SYMPTOMS
+        if case.data.has(finding) and finding not in case.revealed
+    ]
+    assert hidden
+
+
 def test_cases_round_trip_through_json(cases: list[SyntheticCase]) -> None:
-    restored = [SyntheticCase.from_dict(json.loads(json.dumps(case.to_dict()))) for case in cases]
-    assert restored == cases
+    with_narrative = [case.with_narrative(f"relato {case.case_id}") for case in cases]
+    restored = [SyntheticCase.from_dict(json.loads(json.dumps(case.to_dict()))) for case in with_narrative]
+    assert restored == with_narrative

@@ -9,9 +9,10 @@ Casos fictícios para fins educacionais — não representam pacientes reais.
 """
 
 import json
+import math
 import random
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +26,9 @@ RARE = 0.05
 ABSENT = 0.0
 
 DEFAULT_SEED = 42
+# Parte dos sintomas presentes contada na queixa inicial; o resto só aparece na anamnese
+REVEALED_FRACTION = 0.5
+MIN_REVEALED = 2
 CASES_PER_PROFILE = 5
 DEFAULT_OUTPUT = Path("data/cases.json")
 
@@ -173,6 +177,9 @@ class SyntheticCase:
     disease: Disease
     expected_group: Conclusion | None
     data: ClinicalData = field(default_factory=ClinicalData)
+    # Achados contados espontaneamente na queixa inicial (narrative)
+    revealed: tuple[Finding, ...] = ()
+    narrative: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -183,6 +190,8 @@ class SyntheticCase:
             "age": self.data.age,
             "fever_days": self.data.fever_days,
             "findings": {finding.value: present for finding, present in self.data.findings.items()},
+            "revealed": [finding.value for finding in self.revealed],
+            "narrative": self.narrative,
         }
 
     @classmethod
@@ -197,11 +206,27 @@ class SyntheticCase:
                 fever_days=raw["fever_days"],
                 age=raw["age"],
             ),
+            revealed=tuple(Finding(name) for name in raw["revealed"]),
+            narrative=raw["narrative"],
         )
+
+    def with_narrative(self, narrative: str) -> "SyntheticCase":
+        return replace(self, narrative=narrative)
 
 
 def _default_frequency(finding: Finding) -> float:
     return RARE if finding in SYMPTOMS else ABSENT
+
+
+def _sample_revealed(findings: dict[Finding, bool], rng: random.Random) -> tuple[Finding, ...]:
+    """Febre (se houver) mais um sorteio dos demais sintomas presentes, na ordem de SYMPTOMS."""
+    present = [symptom for symptom in SYMPTOMS if findings[symptom]]
+    count = min(len(present), max(MIN_REVEALED, math.ceil(len(present) * REVEALED_FRACTION)))
+    has_fever = Finding.FEVER in present
+    others = [symptom for symptom in present if symptom is not Finding.FEVER]
+    chosen = {Finding.FEVER} if has_fever else set()
+    chosen |= set(rng.sample(others, count - has_fever))
+    return tuple(symptom for symptom in SYMPTOMS if symptom in chosen)
 
 
 def _sample_case(profile: Profile, index: int, rng: random.Random) -> SyntheticCase:
@@ -215,7 +240,12 @@ def _sample_case(profile: Profile, index: int, rng: random.Random) -> SyntheticC
     fever_days = rng.randint(*profile.fever_days_range) if findings[Finding.FEVER] else None
     data = ClinicalData(findings, fever_days=fever_days, age=rng.randint(*profile.age_range))
     return SyntheticCase(
-        f"{profile.name}-{index:02d}", profile.name, profile.disease, profile.expected_group, data
+        f"{profile.name}-{index:02d}",
+        profile.name,
+        profile.disease,
+        profile.expected_group,
+        data,
+        _sample_revealed(findings, rng),
     )
 
 
@@ -226,6 +256,10 @@ def generate_cases(
     return [
         _sample_case(profile, index, rng) for profile in PROFILES for index in range(1, cases_per_profile + 1)
     ]
+
+
+def load_cases(path: Path) -> list[SyntheticCase]:
+    return [SyntheticCase.from_dict(raw) for raw in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def save_cases(cases: list[SyntheticCase], path: Path) -> None:

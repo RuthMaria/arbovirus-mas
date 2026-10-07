@@ -87,6 +87,43 @@ SEVERITY_SIGNS = (Finding.SHOCK_SIGNS, Finding.SEVERE_BLEEDING, Finding.ORGAN_DY
 
 SPECIAL_CONDITIONS = (Finding.PREGNANCY, Finding.COMORBIDITY, Finding.SOCIAL_RISK)
 
+# Descrição em português de cada achado, usada nos prompts, nas perguntas e nas explicações
+FINDING_LABELS: dict[Finding, str] = {
+    Finding.FEVER: "febre",
+    Finding.RASH: "manchas vermelhas na pele (exantema)",
+    Finding.PRURITUS: "coceira no corpo (prurido)",
+    Finding.CONJUNCTIVITIS: "olhos vermelhos (conjuntivite)",
+    Finding.RETRO_ORBITAL_PAIN: "dor atrás dos olhos (dor retro-orbital)",
+    Finding.MYALGIA: "dor no corpo ou nos músculos (mialgia)",
+    Finding.INTENSE_ARTHRALGIA: "dor forte nas juntas (artralgia intensa)",
+    Finding.JOINT_SWELLING: "inchaço nas juntas (edema articular)",
+    Finding.HEADACHE: "dor de cabeça (cefaleia)",
+    Finding.NAUSEA_VOMITING: "enjoo ou vômito (náusea/vômito)",
+    Finding.LYMPHADENOPATHY: "ínguas ou caroços no pescoço (linfonodomegalia)",
+    Finding.COUGH: "tosse",
+    Finding.CORYZA: "nariz escorrendo ou entupido (coriza)",
+    Finding.SORE_THROAT: "dor de garganta",
+    Finding.ANOSMIA: "perda do olfato (anosmia)",
+    Finding.DYSPNEA: "falta de ar (dispneia)",
+    Finding.PETECHIAE: "pontinhos vermelhos na pele (petéquias)",
+    Finding.POSITIVE_TOURNIQUET_TEST: "prova do laço positiva",
+    Finding.LEUKOPENIA: "leucopenia no hemograma",
+    Finding.INTENSE_ABDOMINAL_PAIN: "dor abdominal intensa e contínua",
+    Finding.PERSISTENT_VOMITING: "vômitos persistentes",
+    Finding.FLUID_ACCUMULATION: "acúmulo de líquidos (ascite, derrame pleural ou pericárdico)",
+    Finding.POSTURAL_HYPOTENSION: "tontura ao levantar (hipotensão postural)",
+    Finding.HEPATOMEGALY: "fígado aumentado (hepatomegalia > 2 cm)",
+    Finding.MUCOSAL_BLEEDING: "sangramento de mucosa (gengiva, nariz)",
+    Finding.LETHARGY: "sonolência ou irritabilidade (letargia)",
+    Finding.RISING_HEMATOCRIT: "aumento progressivo do hematócrito",
+    Finding.SHOCK_SIGNS: "sinais de choque (pulso fraco, extremidades frias)",
+    Finding.SEVERE_BLEEDING: "sangramento grave",
+    Finding.ORGAN_DYSFUNCTION: "comprometimento grave de órgãos",
+    Finding.PREGNANCY: "gestação",
+    Finding.COMORBIDITY: "doença crônica (comorbidade)",
+    Finding.SOCIAL_RISK: "risco social",
+}
+
 
 @dataclass(frozen=True)
 class ClinicalData:
