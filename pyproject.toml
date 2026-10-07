@@ -1,0 +1,30 @@
+[project]
+name = "arbomas"
+version = "0.1.0"
+description = "Sistema multiagente híbrido e explicável para apoio educacional ao diagnóstico de síndromes febris agudas"
+requires-python = ">=3.12"
+dependencies = ["pgmpy>=1.1", "ollama>=0.4", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "mypy"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::FutureWarning"]
