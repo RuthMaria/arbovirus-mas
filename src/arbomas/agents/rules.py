@@ -16,6 +16,7 @@ from arbomas.knowledge import (
     SKIN_BLEEDING_SIGNS,
     SPECIAL_CONDITIONS,
     WARNING_SIGNS,
+    Action,
     ClinicalData,
     Finding,
 )
@@ -24,6 +25,9 @@ MAX_DENGUE_FEVER_DAYS = 7
 MIN_SUSPICION_CRITERIA = 2
 INFANT_MAX_AGE = 2
 ELDERLY_MIN_AGE = 65
+# Probabilidade (Rede Bayesiana) a partir da qual a dengue é tratada como possível por segurança:
+# a suspeita precisa ser verificada e as contraindicações da dengue passam a valer
+DENGUE_PLAUSIBLE = 0.2
 
 
 class Conclusion(StrEnum):
@@ -195,6 +199,29 @@ RECOMMENDATIONS: dict[Conclusion, str] = {
     ),
     Conclusion.NSAID_CONTRAINDICATED: "Evitar anti-inflamatórios não esteroidais e ácido acetilsalicílico.",
 }
+
+RISK_GROUPS = (Conclusion.GROUP_A, Conclusion.GROUP_B, Conclusion.GROUP_C, Conclusion.GROUP_D)
+
+# Condutas do catálogo que o protocolo exige em cada grupo; a última é o nível de cuidado mínimo
+REQUIRED_ACTIONS: dict[Conclusion, tuple[Action, ...]] = {
+    Conclusion.GROUP_A: (
+        Action.ORAL_HYDRATION,
+        Action.ANTIPYRETIC,
+        Action.WARNING_SIGNS_GUIDANCE,
+        Action.OUTPATIENT_FOLLOWUP,
+    ),
+    Conclusion.GROUP_B: (Action.BLOOD_COUNT, Action.ORAL_HYDRATION, Action.OBSERVATION),
+    Conclusion.GROUP_C: (Action.IV_HYDRATION, Action.BLOOD_COUNT, Action.HOSPITAL_ADMISSION),
+    Conclusion.GROUP_D: (Action.VOLUME_EXPANSION, Action.ICU_TRANSFER),
+}
+
+CONTRAINDICATED_ACTIONS: dict[Conclusion, tuple[Action, ...]] = {
+    Conclusion.NSAID_CONTRAINDICATED: (Action.NSAID, Action.ASPIRIN),
+}
+
+
+def risk_group(conclusions: set[Conclusion]) -> Conclusion | None:
+    return next((group for group in RISK_GROUPS if group in conclusions), None)
 
 
 def _pending_findings(data: ClinicalData, conclusions: set[Conclusion]) -> list[Finding]:

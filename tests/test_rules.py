@@ -1,5 +1,12 @@
-from arbomas.agents.rules import Conclusion, evaluate, missing_suspicion_findings
+from arbomas.agents.rules import (
+    REQUIRED_ACTIONS,
+    Conclusion,
+    evaluate,
+    missing_suspicion_findings,
+    risk_group,
+)
 from arbomas.knowledge import (
+    CARE_LEVELS,
     SEVERITY_SIGNS,
     SKIN_BLEEDING_SIGNS,
     SPECIAL_CONDITIONS,
@@ -102,3 +109,17 @@ def test_missing_suspicion_findings_ask_fever_first_when_unknown() -> None:
 def test_no_suspicion_findings_without_fever_or_outside_window() -> None:
     assert missing_suspicion_findings(ClinicalData({F.FEVER: False})) == []
     assert missing_suspicion_findings(ClinicalData({F.FEVER: True}, fever_days=10)) == []
+
+
+def test_risk_group_is_the_single_group_concluded() -> None:
+    assert (
+        risk_group(evaluate(ClinicalData(DENGUE_SUSPECT, fever_days=3, age=70)).conclusions)
+        is Conclusion.GROUP_B
+    )
+    assert risk_group(evaluate(ClinicalData({F.COUGH: True})).conclusions) is None
+
+
+def test_every_group_requires_one_care_level() -> None:
+    for group, actions in REQUIRED_ACTIONS.items():
+        assert sum(action in CARE_LEVELS for action in actions) == 1, group
+        assert actions[-1] in CARE_LEVELS, group

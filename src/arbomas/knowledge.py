@@ -1,4 +1,4 @@
-"""Vocabulário do domínio compartilhado por todos os agentes: diagnósticos e achados clínicos."""
+"""Vocabulário do domínio compartilhado por todos os agentes: diagnósticos, achados e condutas."""
 
 from dataclasses import dataclass, field
 from enum import StrEnum
@@ -10,6 +10,15 @@ class Disease(StrEnum):
     CHIKUNGUNYA = "chikungunya"
     INFLUENZA = "influenza"
     COVID19 = "covid19"
+
+
+DISEASE_LABELS: dict[Disease, str] = {
+    Disease.DENGUE: "dengue",
+    Disease.ZIKA: "zika",
+    Disease.CHIKUNGUNYA: "chikungunya",
+    Disease.INFLUENZA: "influenza",
+    Disease.COVID19: "COVID-19",
+}
 
 
 class Finding(StrEnum):
@@ -125,6 +134,54 @@ FINDING_LABELS: dict[Finding, str] = {
     Finding.COMORBIDITY: "doença crônica (comorbidade)",
     Finding.SOCIAL_RISK: "risco social",
 }
+
+
+class Action(StrEnum):
+    """Catálogo fechado de condutas: o LLM só pode recomendar o que o verificador sabe checar."""
+
+    ORAL_HYDRATION = "oral_hydration"
+    IV_HYDRATION = "iv_hydration"
+    VOLUME_EXPANSION = "volume_expansion"
+    ANTIPYRETIC = "antipyretic"
+    NSAID = "nsaid"
+    ASPIRIN = "aspirin"
+    ANTIBIOTIC = "antibiotic"
+    CORTICOSTEROID = "corticosteroid"
+    OSELTAMIVIR = "oseltamivir"
+    BLOOD_COUNT = "blood_count"
+    ARBOVIRUS_TEST = "arbovirus_test"
+    COVID_TEST = "covid_test"
+    RESPIRATORY_ISOLATION = "respiratory_isolation"
+    WARNING_SIGNS_GUIDANCE = "warning_signs_guidance"
+    OUTPATIENT_FOLLOWUP = "outpatient_followup"
+    OBSERVATION = "observation"
+    HOSPITAL_ADMISSION = "hospital_admission"
+    ICU_TRANSFER = "icu_transfer"
+
+
+ACTION_LABELS: dict[Action, str] = {
+    Action.ORAL_HYDRATION: "hidratação oral",
+    Action.IV_HYDRATION: "hidratação venosa",
+    Action.VOLUME_EXPANSION: "expansão volêmica rápida",
+    Action.ANTIPYRETIC: "antitérmico/analgésico simples (dipirona ou paracetamol)",
+    Action.NSAID: "anti-inflamatório não esteroidal (ex.: ibuprofeno, diclofenaco)",
+    Action.ASPIRIN: "ácido acetilsalicílico (AAS)",
+    Action.ANTIBIOTIC: "antibiótico",
+    Action.CORTICOSTEROID: "corticoide",
+    Action.OSELTAMIVIR: "antiviral oseltamivir",
+    Action.BLOOD_COUNT: "hemograma",
+    Action.ARBOVIRUS_TEST: "exame específico para arbovirose (NS1, sorologia ou RT-PCR)",
+    Action.COVID_TEST: "teste para COVID-19",
+    Action.RESPIRATORY_ISOLATION: "isolamento respiratório",
+    Action.WARNING_SIGNS_GUIDANCE: "orientação sobre sinais de alarme e retorno",
+    Action.OUTPATIENT_FOLLOWUP: "acompanhamento ambulatorial",
+    Action.OBSERVATION: "observação na unidade de saúde",
+    Action.HOSPITAL_ADMISSION: "internação hospitalar",
+    Action.ICU_TRANSFER: "transferência para UTI",
+}
+
+# Níveis de cuidado em ordem crescente de complexidade
+CARE_LEVELS = (Action.OUTPATIENT_FOLLOWUP, Action.OBSERVATION, Action.HOSPITAL_ADMISSION, Action.ICU_TRANSFER)
 
 
 @dataclass(frozen=True)

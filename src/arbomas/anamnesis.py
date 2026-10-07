@@ -15,13 +15,11 @@ from enum import StrEnum
 from typing import Protocol
 
 from arbomas.agents.bayesian import BayesianAgent, Posterior
-from arbomas.agents.rules import Conclusion, evaluate, missing_suspicion_findings
+from arbomas.agents.rules import DENGUE_PLAUSIBLE, Conclusion, evaluate, missing_suspicion_findings
 from arbomas.knowledge import ClinicalData, Disease, Finding
 
 MAX_DIAGNOSTIC_QUESTIONS = 6
 STOP_CONFIDENCE = 0.9
-# Probabilidade de dengue a partir da qual a suspeita precisa ser verificada pelo protocolo
-DENGUE_PLAUSIBLE = 0.2
 
 
 class Respondent(Protocol):
