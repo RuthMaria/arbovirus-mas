@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArboMAS — Plano do Projeto</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --surface-2: #f3f1ec; --text: #1f2328; --muted: #5b6370;
+    --border: #e2ded6; --accent: #0f766e; --accent-soft: #e6f4f2;
+    --rules: #b45309; --bayes: #1d4ed8; --llm: #7c3aed; --neuro: #be185d; --coord: #0f766e;
+    --done: #15803d; --done-soft: #e8f5ec; --todo: #6b7280; --todo-soft: #eef0f3; --warn-soft: #fff7e6; --warn: #92400e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14161a; --surface: #1b1e23; --surface-2: #22262c; --text: #e6e8eb; --muted: #9aa3ad;
+      --border: #2f343b; --accent: #2dd4bf; --accent-soft: #123532;
+      --rules: #f59e0b; --bayes: #60a5fa; --llm: #a78bfa; --neuro: #f472b6; --coord: #2dd4bf;
+      --done: #4ade80; --done-soft: #15301f; --todo: #9ca3af; --todo-soft: #262a30; --warn-soft: #33270f; --warn: #fbbf24;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161a; --surface: #1b1e23; --surface-2: #22262c; --text: #e6e8eb; --muted: #9aa3ad;
+    --border: #2f343b; --accent: #2dd4bf; --accent-soft: #123532;
+    --rules: #f59e0b; --bayes: #60a5fa; --llm: #a78bfa; --neuro: #f472b6; --coord: #2dd4bf;
+    --done: #4ade80; --done-soft: #15301f; --todo: #9ca3af; --todo-soft: #262a30; --warn-soft: #33270f; --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 48px 16px 80px; }
+  header { margin-bottom: 40px; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.2; margin: .3em 0 .4em; }
+  h2 { font-size: 1.45rem; margin: 56px 0 12px; padding-top: 8px; border-top: 1px solid var(--border); }
+  h3 { font-size: 1.1rem; margin: 28px 0 8px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 1.12rem; color: var(--muted); }
+  .note {
+    background: var(--warn-soft); color: var(--text); border-left: 4px solid var(--warn);
+    padding: 12px 16px; border-radius: 6px; margin: 16px 0; font-size: .95rem;
+  }
+  .question {
+    background: var(--accent-soft); border-radius: 10px; padding: 20px 22px; margin: 18px 0;
+    font-size: 1.15rem; font-weight: 600;
+  }
+  nav.toc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 22px; }
+  nav.toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--text); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+  @media (max-width: 600px) { nav.toc ol { columns: 1; } }
+  .table-wrap { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--border); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; background: var(--surface); font-size: .93rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  pre { background: var(--surface-2); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .88rem; line-height: 1.5; }
+  pre code { background: none; padding: 0; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; border-top: 4px solid var(--c, var(--accent)); }
+  .card h3 { margin: 0 0 4px; }
+  .card .paradigm { color: var(--c, var(--accent)); font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .card p { font-size: .94rem; margin: 8px 0 0; }
+  .card .file { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+  .badge { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge.done { background: var(--done-soft); color: var(--done); }
+  .badge.todo { background: var(--todo-soft); color: var(--todo); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 16px 0; }
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .stat .value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .stat .label { font-size: .85rem; color: var(--muted); }
+  figure { margin: 18px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+  .svg-text { fill: var(--text); font: 600 13px system-ui, sans-serif; }
+  .svg-sub { fill: var(--muted); font: 11px system-ui, sans-serif; }
+  .svg-box { fill: var(--surface-2); stroke-width: 2; }
+  .svg-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+  ol.flow { counter-reset: step; list-style: none; padding: 0; }
+  ol.flow li { position: relative; padding: 0 0 14px 44px; }
+  ol.flow li::before {
+    counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--bg);
+    display: grid; place-items: center; font-weight: 700; font-size: .9rem;
+  }
+  .week { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  footer { margin-top: 64px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="eyebrow">Projeto de Inteligência Artificial · 2026.2</div>
+  <h1>ArboMAS: sistema multiagente híbrido e explicável para o diagnóstico diferencial de síndromes febris agudas</h1>
+  <p class="lead">Apoio educacional ao raciocínio clínico diante de febre aguda com suspeita de dengue, zika, chikungunya,
+    influenza ou COVID-19, combinando regras, Rede Bayesiana, LLM e verificação neuro-simbólica.</p>
+  <div class="note"><strong>Uso exclusivamente educacional.</strong> Todos os casos, protocolos simplificados e dados são
+    fictícios ou sintéticos. O sistema não deve ser usado para decisões clínicas reais.</div>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <strong>Sumário</strong>
+  <ol>
+    <li><a href="#pergunta">Pergunta de pesquisa</a></li>
+    <li><a href="#dominio">Por que este domínio</a></li>
+    <li><a href="#arquitetura">Arquitetura</a></li>
+    <li><a href="#agentes">Os agentes</a></li>
+    <li><a href="#fluxo">Fluxo de um caso</a></li>
+    <li><a href="#conhecimento">Base de conhecimento</a></li>
+    <li><a href="#dados">Casos sintéticos</a></li>
+    <li><a href="#resultados">Resultados preliminares</a></li>
+    <li><a href="#experimento">Experimento de ablação</a></li>
+    <li><a href="#cronograma">Cronograma e status</a></li>
+    <li><a href="#repositorio">Estrutura do repositório</a></li>
+    <li><a href="#limitacoes">Limitações</a></li>
+  </ol>
+</nav>
+
+<h2 id="pergunta">1. Pergunta de pesquisa</h2>
+<p>O enunciado pede um sistema multiagente híbrido e explicável que receba um caso, faça a anamnese, formule e avalie
+  hipóteses diagnósticas, produza recomendações educacionais e explique suas conclusões. Mais do que a resposta em si,
+  o projeto investiga:</p>
+<div class="question">Como diferentes paradigmas de representação do conhecimento e raciocínio podem cooperar na
+  construção de um sistema multiagente inteligente?</div>
+<p>A resposta proposta é uma arquitetura em que <strong>cada paradigma faz o que faz melhor e depende dos outros</strong>:
+  a Rede Bayesiana decide o que perguntar, o LLM transforma linguagem leiga em fatos estruturados, as regras do protocolo
+  limitam o que pode ser recomendado, e o verificador neuro-simbólico impede que o LLM afirme algo inconsistente.
+  O <a href="#experimento">experimento de ablação</a> mede, com dados, o ganho de cada cooperação.</p>
+
+<h2 id="dominio">2. Por que este domínio</h2>
+<ul>
+  <li><strong>Os quatro paradigmas se encaixam sem forçar.</strong> O manejo da dengue do Ministério da Saúde
+    (classificação de risco nos grupos A, B, C e D, sinais de alarme) já é um conjunto de regras determinísticas.
+    As cinco doenças têm sintomas sobrepostos, o que exige raciocínio sob incerteza.</li>
+  <li><strong>Escopo pequeno e modelável à mão:</strong> 5 diagnósticos, 16 sintomas para o diagnóstico diferencial e
+    mais 19 achados de protocolo (sinais de alarme, gravidade, condições especiais e exames).</li>
+  <li><strong>Relevância no Brasil:</strong> as arboviroses são endêmicas e se confundem com síndromes respiratórias
+    febris, sobretudo na fase inicial.</li>
+</ul>
+
+<h2 id="arquitetura">3. Arquitetura: quadro-negro e coordenador</h2>
+<p>Os agentes não conversam entre si diretamente. Todos leem e escrevem num <strong>quadro-negro</strong> compartilhado
+  (o estado do caso: achados conhecidos, idade, dias de febre, hipóteses, conclusões e o rastro de cada agente).
+  Um <strong>coordenador</strong> decide quem age a cada etapa e resolve conflitos.</p>
+
+<figure>
+  <svg viewBox="0 0 760 360" role="img" aria-label="Diagrama da arquitetura: quatro agentes em volta do quadro-negro, sob o coordenador">
+    <rect class="svg-box" x="270" y="20" width="220" height="56" rx="10" style="stroke: var(--coord)"/>
+    <text class="svg-text" x="380" y="44" text-anchor="middle">Coordenador / Explicador</text>
+    <text class="svg-sub" x="380" y="62" text-anchor="middle">orquestração + explicação</text>
+
+    <rect class="svg-box" x="250" y="150" width="260" height="70" rx="10" style="stroke: var(--muted); stroke-dasharray: 5 4"/>
+    <text class="svg-text" x="380" y="180" text-anchor="middle">Quadro-negro (caso)</text>
+    <text class="svg-sub" x="380" y="200" text-anchor="middle">achados · hipóteses · conclusões · rastro</text>
+
+    <rect class="svg-box" x="20" y="110" width="190" height="56" rx="10" style="stroke: var(--llm)"/>
+    <text class="svg-text" x="115" y="134" text-anchor="middle">Entrevistador</text>
+    <text class="svg-sub" x="115" y="152" text-anchor="middle">LLM (Ollama)</text>
+
+    <rect class="svg-box" x="550" y="110" width="190" height="56" rx="10" style="stroke: var(--bayes)"/>
+    <text class="svg-text" x="645" y="134" text-anchor="middle">Probabilístico</text>
+    <text class="svg-sub" x="645" y="152" text-anchor="middle">Rede Bayesiana (pgmpy)</text>
+
+    <rect class="svg-box" x="20" y="250" width="190" height="56" rx="10" style="stroke: var(--rules)"/>
+    <text class="svg-text" x="115" y="274" text-anchor="middle">Protocolar</text>
+    <text class="svg-sub" x="115" y="292" text-anchor="middle">regras determinísticas</text>
+
+    <rect class="svg-box" x="550" y="250" width="190" height="56" rx="10" style="stroke: var(--neuro)"/>
+    <text class="svg-text" x="645" y="274" text-anchor="middle">Neuro-simbólico</text>
+    <text class="svg-sub" x="645" y="292" text-anchor="middle">LLM + verificador</text>
+
+    <path class="svg-line" d="M380 76 V150"/>
+    <path class="svg-line" d="M210 138 H250 V165"/>
+    <path class="svg-line" d="M550 138 H510 V165"/>
+    <path class="svg-line" d="M210 278 H250 V205"/>
+    <path class="svg-line" d="M550 278 H510 V205"/>
+    <text class="svg-sub" x="380" y="340" text-anchor="middle">Cada agente lê e escreve apenas no quadro-negro; o coordenador define a ordem e arbitra conflitos.</text>
+  </svg>
+  <figcaption>Figura 1. Os quatro paradigmas cooperam através de um estado compartilhado, o que mantém cada agente
+    independente e testável isoladamente.</figcaption>
+</figure>
+
+<p>O orquestrador é escrito em <strong>Python puro</strong> (sem LangGraph), para que toda a lógica de cooperação fique
+  explícita e explicável na apresentação. O LLM roda localmente via <strong>Ollama</strong> com o modelo
+  <code>qwen2.5:7b</code>, sem custo e sem envio de dados para fora.</p>
+
+<h2 id="agentes">4. Os agentes</h2>
+<div class="cards">
+  <div class="card" style="--c: var(--llm)">
+    <div class="paradigm">LLM</div>
+    <h3>Entrevistador <span class="badge done">pronto</span></h3>
+    <p>Lê o relato do paciente em linguagem leiga e extrai fatos estruturados (sintomas presentes, idade, dias de febre).
+      A saída é restrita por um schema JSON aos códigos do vocabulário, então o LLM interpreta, mas não inventa achados
+      fora da ontologia. Na anamnese, formula em linguagem natural a pergunta escolhida pela Rede Bayesiana.</p>
+    <div class="file"><code>agents/interviewer.py</code></div>
+  </div>
+  <div class="card" style="--c: var(--bayes)">
+    <div class="paradigm">Probabilístico</div>
+    <h3>Rede Bayesiana <span class="badge done">pronto</span></h3>
+    <p>Calcula a probabilidade de cada diagnóstico dados os achados conhecidos. Escolhe a <strong>próxima pergunta</strong>
+      da anamnese pelo maior ganho de informação esperado e explica o resultado pelo peso de cada achado
+      (razão de verossimilhança entre o diagnóstico escolhido e o rival).</p>
+    <div class="file"><code>agents/bayesian.py</code></div>
+  </div>
+  <div class="card" style="--c: var(--rules)">
+    <div class="paradigm">Simbólico</div>
+    <h3>Protocolar <span class="badge done">pronto</span></h3>
+    <p>Aplica o protocolo de manejo da dengue: caso suspeito, sinais de alarme e de gravidade, condições especiais,
+      classificação nos grupos A–D, conduta de cada grupo e contraindicação de AINEs. Cada regra disparada fica no rastro.
+      Também aponta os sinais de alarme ainda não investigados, que a anamnese é obrigada a perguntar.</p>
+    <div class="file"><code>agents/rules.py</code></div>
+  </div>
+  <div class="card" style="--c: var(--neuro)">
+    <div class="paradigm">Neuro-simbólico</div>
+    <h3>Proponente + verificador <span class="badge todo">a fazer</span></h3>
+    <p>O LLM propõe hipóteses e condutas em linguagem natural; um verificador simbólico confere cada afirmação contra a
+      ontologia, as regras e as evidências do caso. O que for inconsistente (ex.: recomendar anti-inflamatório com
+      suspeita de dengue) é rejeitado, com a justificativa registrada.</p>
+    <div class="file"><code>agents/neurosymbolic.py</code> (previsto)</div>
+  </div>
+  <div class="card" style="--c: var(--coord)">
+    <div class="paradigm">Orquestração + LLM</div>
+    <h3>Coordenador / Explicador <span class="badge todo">a fazer</span></h3>
+    <p>Conduz o ciclo do caso, junta as saídas e resolve conflitos com prioridade para a segurança (ex.: a Rede Bayesiana
+      indica influenza, mas a regra detectou sinal de alarme de dengue). Gera a explicação final
+      <strong>ancorada no rastro</strong>: regras disparadas, evidências de maior peso e propostas rejeitadas.</p>
+    <div class="file"><code>coordinator.py</code> (previsto)</div>
+  </div>
+</div>
+
+<h2 id="fluxo">5. Fluxo de um caso</h2>
+<ol class="flow">
+  <li><strong>Queixa inicial.</strong> O paciente descreve em texto livre o que sente. O <em>Entrevistador</em> extrai os
+    sintomas presentes, a idade e os dias de febre e os escreve no quadro-negro.</li>
+  <li><strong>Anamnese guiada.</strong> A <em>Rede Bayesiana</em> calcula o posterior e escolhe a pergunta mais
+    informativa; o <em>Protocolar</em> acrescenta os sinais de alarme ainda desconhecidos (a segurança tem prioridade).
+    O <em>Entrevistador</em> formula a pergunta e interpreta a resposta. O ciclo repete até o diagnóstico estabilizar ou
+    acabar o orçamento de perguntas.</li>
+  <li><strong>Classificação de risco.</strong> O <em>Protocolar</em> classifica o caso (grupos A–D) e lista as
+    contraindicações.</li>
+  <li><strong>Hipóteses e condutas.</strong> O <em>Neuro-simbólico</em> propõe hipóteses e recomendações; o verificador
+    aceita ou rejeita cada uma contra as regras e as evidências.</li>
+  <li><strong>Decisão e explicação.</strong> O <em>Coordenador</em> resolve conflitos e redige a explicação final citando
+    o rastro de cada agente.</li>
+</ol>
+<p>Uma decisão de projeto importante: <strong>negações só entram no caso como resposta a perguntas diretas</strong>.
+  Na avaliação, o LLM marcava como negados achados que o relato nem mencionava. Se isso acontecesse com um sinal de alarme,
+  o agente de regras deixaria de perguntar por ele e um caso grave poderia ser subclassificado. Do relato livre, só se
+  extraem achados presentes.</p>
+
+<h2 id="conhecimento">6. Base de conhecimento</h2>
+<h3>Vocabulário compartilhado</h3>
+<p>Todos os agentes usam a mesma ontologia (<code>knowledge.py</code>): 5 doenças e 35 achados clínicos, agrupados em
+  sintomas, manifestações hemorrágicas e exames, sinais de alarme, sinais de gravidade e condições especiais. Cada achado
+  tem um rótulo em português usado nos prompts, nas perguntas e nas explicações.</p>
+
+<h3>Rede Bayesiana</h3>
+<p>Estrutura <em>naive Bayes</em>: o nó <code>disease</code> é pai de cada um dos 16 sintomas, que são condicionalmente
+  independentes dado o diagnóstico. A estrutura é simples de justificar e de explicar, e as tabelas de probabilidade
+  (CPTs) podem ser estimadas à mão a partir da literatura.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Componente</th><th>O que faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>posterior</code></td><td>Probabilidade de cada doença dados os achados (eliminação de variáveis).</td></tr>
+    <tr><td><code>next_question</code></td><td>Sintoma ainda não investigado que mais reduz a entropia esperada do diagnóstico.</td></tr>
+    <tr><td><code>contrast</code></td><td>Peso de cada achado (log da razão de verossimilhança) a favor de uma doença contra a rival: a explicação do agente.</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Regras do protocolo (agente protocolar)</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Regra</th><th>Conteúdo</th></tr></thead>
+  <tbody>
+    <tr><td>R1</td><td>Febre há até 7 dias + pelo menos 2 manifestações compatíveis = caso suspeito de dengue.</td></tr>
+    <tr><td>R2</td><td>Choque, sangramento grave ou disfunção grave de órgão = sinal de gravidade.</td></tr>
+    <tr><td>R3</td><td>Ao menos um sinal de alarme (dor abdominal intensa, vômitos persistentes, acúmulo de líquidos, hipotensão postural, hepatomegalia, sangramento de mucosa, letargia, hematócrito em ascensão).</td></tr>
+    <tr><td>R4</td><td>Condição especial: gestante, menor de 2 anos, maior de 65 anos, comorbidade ou risco social.</td></tr>
+    <tr><td>R5</td><td>Petéquias ou prova do laço positiva = sangramento de pele.</td></tr>
+    <tr><td>R6–R9</td><td>Classificação de risco por prioridade: D (gravidade) → C (alarme) → B (condição especial ou sangramento de pele) → A (demais).</td></tr>
+    <tr><td>R10</td><td>Na suspeita de dengue, AINEs e ácido acetilsalicílico são contraindicados.</td></tr>
+  </tbody>
+</table></div>
+<p>As regras são avaliadas em uma passada estratificada (uma regra só usa conclusões de regras anteriores), o que torna o
+  rastro de inferência linear e fácil de explicar.</p>
+
+<h2 id="dados">7. Casos sintéticos</h2>
+<p>São 50 casos (10 perfis clínicos × 5) com gabarito completo: doença, todos os 35 achados (presente/ausente), idade,
+  dias de febre e, nos casos de dengue, o grupo de risco esperado.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Perfil</th><th>Doença</th><th>Gabarito de risco</th></tr></thead>
+  <tbody>
+    <tr><td>Dengue sem complicações</td><td>Dengue</td><td>Grupo A</td></tr>
+    <tr><td>Dengue com sangramento de pele</td><td>Dengue</td><td>Grupo B</td></tr>
+    <tr><td>Dengue em idoso</td><td>Dengue</td><td>Grupo B</td></tr>
+    <tr><td>Dengue com sinal de alarme</td><td>Dengue</td><td>Grupo C</td></tr>
+    <tr><td>Dengue grave</td><td>Dengue</td><td>Grupo D</td></tr>
+    <tr><td>Zika típica</td><td>Zika</td><td>—</td></tr>
+    <tr><td>Chikungunya típica</td><td>Chikungunya</td><td>—</td></tr>
+    <tr><td>Influenza típica</td><td>Influenza</td><td>—</td></tr>
+    <tr><td>COVID-19 típica</td><td>COVID-19</td><td>—</td></tr>
+    <tr><td>COVID-19 atípica (sem sintomas respiratórios)</td><td>COVID-19</td><td>— (caso difícil)</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Cuidados metodológicos</h3>
+<ul>
+  <li><strong>Os casos não vêm da própria Rede Bayesiana.</strong> Os perfis usam frequências qualitativas (sempre,
+    frequente, ocasional, raro), descritas de forma independente das CPTs. Gerar os casos a partir da rede faria a rede
+    vencer o experimento por construção.</li>
+  <li><strong>A queixa inicial revela só parte dos sintomas</strong> (a febre e cerca de metade dos demais). Sinais de
+    alarme e exames nunca aparecem espontaneamente: precisam ser descobertos na anamnese.</li>
+  <li><strong>As narrativas são escritas pelo LLM</strong> em primeira pessoa e linguagem leiga, a partir dos achados
+    revelados. Cada narrativa é validada automaticamente (menciona a idade, está em português) e foi
+    <strong>revisada manualmente</strong> contra o gabarito. Quatro narrativas que negavam um sintoma presente ou o descreviam de forma
+    ambígua foram refeitas.</li>
+  <li>A geração é determinística (semente fixa) e o arquivo <code>data/cases.json</code> é versionado, para que os
+    resultados do experimento apontem para um conjunto congelado.</li>
+</ul>
+
+<h2 id="resultados">8. Resultados preliminares</h2>
+<p>Medições feitas com os agentes já implementados, sobre os 50 casos:</p>
+<div class="stats">
+  <div class="stat"><div class="value">45/50</div><div class="label">acurácia da Rede Bayesiana conhecendo <em>todos</em> os sintomas</div></div>
+  <div class="stat"><div class="value">35/50</div><div class="label">acurácia da Rede Bayesiana só com a <em>queixa inicial</em></div></div>
+  <div class="stat"><div class="value">0,95</div><div class="label">precisão e revocação do Entrevistador na extração de sintomas</div></div>
+  <div class="stat"><div class="value">~10 s</div><div class="label">tempo médio por extração (LLM local, CPU)</div></div>
+</div>
+<p>A diferença entre 35 e 45 acertos é o espaço que a <strong>anamnese guiada</strong> precisa recuperar: é a primeira
+  evidência quantitativa de que a cooperação entre a Rede Bayesiana (que escolhe a pergunta) e o LLM (que conversa)
+  tem valor. As regras de protocolo reproduzem o grupo de risco esperado em 100% dos casos de dengue quando todos os
+  achados são conhecidos.</p>
+
+<h2 id="experimento">9. Experimento de ablação</h2>
+<p>Para responder à pergunta de pesquisa com dados, e não só com uma demonstração, o sistema será executado nos 50 casos
+  em quatro configurações:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Configuração</th><th>O que testa</th></tr></thead>
+  <tbody>
+    <tr><td>Só LLM</td><td>O LLM recebe a narrativa e responde diagnóstico, risco e conduta sozinho.</td></tr>
+    <tr><td>Só Rede Bayesiana</td><td>Diagnóstico probabilístico com anamnese guiada, sem protocolo.</td></tr>
+    <tr><td>Rede Bayesiana + regras</td><td>Acrescenta a classificação de risco e as perguntas obrigatórias de segurança.</td></tr>
+    <tr><td>Sistema completo</td><td>Todos os agentes, com verificação neuro-simbólica e explicação.</td></tr>
+  </tbody>
+</table></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Métrica</th><th>Por que importa</th></tr></thead>
+  <tbody>
+    <tr><td>Acurácia do diagnóstico</td><td>Qualidade do diagnóstico diferencial.</td></tr>
+    <tr><td>Acerto do grupo de risco / sinais de alarme não detectados</td><td>Segurança: subclassificar um caso grave é o pior erro.</td></tr>
+    <tr><td>Recomendações contraindicadas ou alucinadas</td><td>Efeito da verificação simbólica sobre o LLM.</td></tr>
+    <tr><td>Número de perguntas até concluir</td><td>Eficiência da anamnese guiada pelo ganho de informação.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="cronograma">10. Cronograma e status</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>Etapa</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td colspan="3" class="week">Semana 1 · conhecimento e agentes determinísticos</td></tr>
+    <tr><td>1</td><td>Estrutura do projeto e modelo de dados do caso (quadro-negro)</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>2</td><td>Rede Bayesiana com CPTs estimadas</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>3</td><td>Agente de regras: protocolo da dengue e contraindicações</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>4</td><td>Gerador de casos sintéticos com gabarito</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td colspan="3" class="week">Semana 2 · LLM e cooperação</td></tr>
+    <tr><td>5</td><td>Entrevistador LLM e narrativas dos casos</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge todo">próximo</span></td></tr>
+    <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
+    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>12</td><td>Relatório e slides (com 2 a 3 dias de folga)</td><td><span class="badge todo">a fazer</span></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="repositorio">11. Estrutura do repositório</h2>
+<pre><code>arbovirus-mas/
+├── src/arbomas/
+│   ├── knowledge.py        # ontologia compartilhada: doenças, achados, rótulos, ClinicalData
+│   ├── llm.py              # acesso ao Ollama atrás de uma interface mínima (substituível nos testes)
+│   ├── cases.py            # perfis clínicos e gerador dos casos sintéticos com gabarito
+│   ├── narratives.py       # queixa inicial em texto livre escrita pelo LLM, com validação
+│   └── agents/
+│       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
+│       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
+│       └── interviewer.py  # extração de fatos do relato livre
+├── tests/                  # testes automatizados (LLM simulado, sem depender do Ollama)
+├── data/cases.json         # 50 casos com gabarito e narrativa (versionado)
+└── docs/plano.html         # este documento</code></pre>
+
+<h3>Como executar</h3>
+<pre><code>python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev]"
+.venv/Scripts/pytest                       # testes
+ollama pull qwen2.5:7b                     # LLM local
+python -m arbomas.cases                    # regenera os casos (zera as narrativas)
+python -m arbomas.narratives               # escreve as narrativas com o LLM</code></pre>
+<p>Ferramentas de qualidade: <code>ruff</code> (lint e formatação), <code>mypy</code> em modo estrito e
+  <code>pytest</code>.</p>
+
+<h2 id="limitacoes">12. Limitações</h2>
+<ul>
+  <li><strong>As CPTs e as prevalências são estimativas aproximadas</strong> e ainda precisam ser justificadas com a
+    literatura e os boletins e guias do Ministério da Saúde. As fontes serão citadas no relatório.</li>
+  <li>A estrutura <em>naive Bayes</em> ignora dependências entre sintomas (ex.: exantema e prurido).</li>
+  <li>O protocolo implementado é uma simplificação do manejo da dengue. Zika e chikungunya não têm protocolo próprio.</li>
+  <li>Os casos são sintéticos e as narrativas são escritas por um LLM. O desempenho em relatos reais pode ser diferente.</li>
+  <li>O LLM local (7B, em CPU) é mais lento e menos preciso que modelos comerciais. Isso é intencional: o experimento mede
+    quanto a arquitetura compensa um modelo modesto.</li>
+</ul>
+
+<footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
+  etapa 5.</footer>
+</main>
+</body>
+</html>
