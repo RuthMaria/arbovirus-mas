@@ -195,7 +195,8 @@
     <h3>Entrevistador <span class="badge done">pronto</span></h3>
     <p>Lê o relato do paciente em linguagem leiga e extrai fatos estruturados (sintomas presentes, idade, dias de febre).
       A saída é restrita por um schema JSON aos códigos do vocabulário, então o LLM interpreta, mas não inventa achados
-      fora da ontologia. Na anamnese, formula em linguagem natural a pergunta escolhida pela Rede Bayesiana.</p>
+      fora da ontologia. Na anamnese, formula em linguagem leiga a pergunta escolhida pelos outros agentes e interpreta a
+      resposta como sim, não ou não sei.</p>
     <div class="file"><code>agents/interviewer.py</code></div>
   </div>
   <div class="card" style="--c: var(--bayes)">
@@ -211,7 +212,8 @@
     <h3>Protocolar <span class="badge done">pronto</span></h3>
     <p>Aplica o protocolo de manejo da dengue: caso suspeito, sinais de alarme e de gravidade, condições especiais,
       classificação nos grupos A–D, conduta de cada grupo e contraindicação de AINEs. Cada regra disparada fica no rastro.
-      Também aponta os sinais de alarme ainda não investigados, que a anamnese é obrigada a perguntar.</p>
+      Também aponta os achados que faltam para fechar a classificação (sinais de gravidade e alarme, prova do laço e
+      condições especiais), que a anamnese é obrigada a perguntar.</p>
     <div class="file"><code>agents/rules.py</code></div>
   </div>
   <div class="card" style="--c: var(--neuro)">
@@ -237,9 +239,11 @@
   <li><strong>Queixa inicial.</strong> O paciente descreve em texto livre o que sente. O <em>Entrevistador</em> extrai os
     sintomas presentes, a idade e os dias de febre e os escreve no quadro-negro.</li>
   <li><strong>Anamnese guiada.</strong> A <em>Rede Bayesiana</em> calcula o posterior e escolhe a pergunta mais
-    informativa; o <em>Protocolar</em> acrescenta os sinais de alarme ainda desconhecidos (a segurança tem prioridade).
-    O <em>Entrevistador</em> formula a pergunta e interpreta a resposta. O ciclo repete até o diagnóstico estabilizar ou
-    acabar o orçamento de perguntas.</li>
+    informativa; o <em>Protocolar</em> cobra antes os achados que faltam para a classificação de risco (a segurança tem
+    prioridade). Se a Rede Bayesiana considera dengue plausível (≥ 20%) mas o protocolo ainda não confirmou a suspeita,
+    o ciclo verifica os critérios de suspeita que faltam. O <em>Entrevistador</em> formula a pergunta e interpreta a
+    resposta. O ciclo repete até a Rede Bayesiana ficar confiante (≥ 90%) ou acabar o orçamento de perguntas
+    diagnósticas.</li>
   <li><strong>Classificação de risco.</strong> O <em>Protocolar</em> classifica o caso (grupos A–D) e lista as
     contraindicações.</li>
   <li><strong>Hipóteses e condutas.</strong> O <em>Neuro-simbólico</em> propõe hipóteses e recomendações; o verificador
@@ -326,13 +330,34 @@
 <div class="stats">
   <div class="stat"><div class="value">45/50</div><div class="label">acurácia da Rede Bayesiana conhecendo <em>todos</em> os sintomas</div></div>
   <div class="stat"><div class="value">35/50</div><div class="label">acurácia da Rede Bayesiana só com a <em>queixa inicial</em></div></div>
+  <div class="stat"><div class="value">46/50</div><div class="label">acurácia após a <em>anamnese guiada</em>, com no máximo 3 perguntas diagnósticas</div></div>
+  <div class="stat"><div class="value">25/25</div><div class="label">casos de dengue com o grupo de risco correto ao fim da anamnese</div></div>
   <div class="stat"><div class="value">0,95</div><div class="label">precisão e revocação do Entrevistador na extração de sintomas</div></div>
   <div class="stat"><div class="value">~10 s</div><div class="label">tempo médio por extração (LLM local, CPU)</div></div>
 </div>
-<p>A diferença entre 35 e 45 acertos é o espaço que a <strong>anamnese guiada</strong> precisa recuperar: é a primeira
-  evidência quantitativa de que a cooperação entre a Rede Bayesiana (que escolhe a pergunta) e o LLM (que conversa)
-  tem valor. As regras de protocolo reproduzem o grupo de risco esperado em 100% dos casos de dengue quando todos os
-  achados são conhecidos.</p>
+<p>A anamnese guiada parte só da queixa inicial (35/50) e chega a <strong>46/50 com 2 a 3 perguntas diagnósticas por
+  caso</strong>, um resultado melhor do que o da Rede Bayesiana conhecendo todos os sintomas (45/50): perguntar o certo
+  vale mais do que saber tudo. Os erros restantes são confusões entre influenza e COVID-19. Nessas medições o paciente
+  simulado responde a partir do gabarito, o que isola o efeito da política de perguntas; o erro do LLM na conversa é
+  medido à parte.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Perguntas diagnósticas (máx.)</th><th>Acerto do diagnóstico</th><th>Grupo de risco (dengue)</th><th>Perguntas da Rede Bayesiana/caso</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td>37/50</td><td>24/25</td><td>0</td></tr>
+    <tr><td>3</td><td>46/50</td><td>25/25</td><td>2,3</td></tr>
+    <tr><td>6 (padrão)</td><td>46/50</td><td>25/25</td><td>3,5</td></tr>
+  </tbody>
+</table></div>
+<p>Dois problemas de cooperação foram descobertos e corrigidos durante a implementação, e ilustram por que os paradigmas
+  precisam uns dos outros:</p>
+<ul>
+  <li><strong>O protocolo não cobrava prova do laço nem condições especiais.</strong> Um caso do grupo B terminava
+    classificado como A. Agora esses achados são pendências obrigatórias enquanto o caso não for C ou D.</li>
+  <li><strong>A Rede Bayesiana parava antes de o protocolo reconhecer a suspeita de dengue.</strong> Com febre, dor de
+    cabeça e dor atrás dos olhos (um único critério do protocolo), a rede já estava confiante em dengue e encerrava a
+    anamnese sem classificação de risco. Agora a hipótese probabilística plausível dispara a verificação simbólica dos
+    critérios de suspeita.</li>
+</ul>
 
 <h2 id="experimento">9. Experimento de ablação</h2>
 <p>Para responder à pergunta de pesquisa com dados, e não só com uma demonstração, o sistema será executado nos 50 casos
@@ -367,8 +392,8 @@
     <tr><td>4</td><td>Gerador de casos sintéticos com gabarito</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td colspan="3" class="week">Semana 2 · LLM e cooperação</td></tr>
     <tr><td>5</td><td>Entrevistador LLM e narrativas dos casos</td><td><span class="badge done">concluído</span></td></tr>
-    <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge todo">próximo</span></td></tr>
-    <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge todo">próximo</span></td></tr>
     <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge todo">a fazer</span></td></tr>
     <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">a fazer</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
@@ -385,10 +410,11 @@
 │   ├── llm.py              # acesso ao Ollama atrás de uma interface mínima (substituível nos testes)
 │   ├── cases.py            # perfis clínicos e gerador dos casos sintéticos com gabarito
 │   ├── narratives.py       # queixa inicial em texto livre escrita pelo LLM, com validação
+│   ├── anamnesis.py        # ciclo de perguntas: protocolo + Rede Bayesiana, paciente simulado
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
-│       └── interviewer.py  # extração de fatos do relato livre
+│       └── interviewer.py  # extração do relato, formulação de perguntas, interpretação de respostas
 ├── tests/                  # testes automatizados (LLM simulado, sem depender do Ollama)
 ├── data/cases.json         # 50 casos com gabarito e narrativa (versionado)
 └── docs/plano.html         # este documento</code></pre>
@@ -409,13 +435,16 @@ python -m arbomas.narratives               # escreve as narrativas com o LLM</co
     literatura e os boletins e guias do Ministério da Saúde. As fontes serão citadas no relatório.</li>
   <li>A estrutura <em>naive Bayes</em> ignora dependências entre sintomas (ex.: exantema e prurido).</li>
   <li>O protocolo implementado é uma simplificação do manejo da dengue. Zika e chikungunya não têm protocolo próprio.</li>
+  <li>Alguns achados (hepatomegalia, acúmulo de líquidos, hematócrito, leucopenia, prova do laço) vêm de exame físico
+    ou laboratorial, não do relato do paciente. Na simulação, o gabarito responde; na interface, quem responde deve ser
+    o examinador.</li>
   <li>Os casos são sintéticos e as narrativas são escritas por um LLM. O desempenho em relatos reais pode ser diferente.</li>
   <li>O LLM local (7B, em CPU) é mais lento e menos preciso que modelos comerciais. Isso é intencional: o experimento mede
     quanto a arquitetura compensa um modelo modesto.</li>
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 5.</footer>
+  etapa 6.</footer>
 </main>
 </body>
 </html>
