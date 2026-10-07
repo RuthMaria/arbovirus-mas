@@ -6,6 +6,7 @@ pelo ganho de informação esperado e explica o resultado por razões de verossi
 """
 
 import math
+from collections.abc import Collection
 
 from pgmpy.factors.discrete import TabularCPD
 from pgmpy.inference import VariableElimination
@@ -97,13 +98,16 @@ class BayesianAgent:
         result = self._inference.query([DISEASE_NODE], evidence=symptom_evidence, show_progress=False)
         return {disease: float(result.get_value(disease=disease.value)) for disease in DISEASES}
 
-    def next_question(self, evidence: Evidence) -> Finding | None:
-        """Sintoma ainda não investigado que mais reduz a entropia esperada do diagnóstico."""
+    def next_question(self, evidence: Evidence, skip: Collection[Finding] = ()) -> Finding | None:
+        """Sintoma ainda não investigado que mais reduz a entropia esperada do diagnóstico.
+
+        `skip` exclui sintomas já perguntados sem resposta conclusiva ("não sei").
+        """
         prior = self.posterior(evidence)
         current_entropy = _entropy(prior)
         best_finding, best_gain = None, 0.0
         for symptom in SYMPTOMS:
-            if symptom in evidence:
+            if symptom in evidence or symptom in skip:
                 continue
             p_present = sum(prior[d] * LIKELIHOODS[symptom][i] for i, d in enumerate(DISEASES))
             expected_entropy = p_present * _entropy(self.posterior({**evidence, symptom: True})) + (

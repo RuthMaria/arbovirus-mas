@@ -72,3 +72,10 @@ def test_contrast_favors_arthralgia_for_chikungunya_over_dengue(agent: BayesianA
     top_finding, top_weight = weights[0]
     assert top_finding == F.INTENSE_ARTHRALGIA
     assert top_weight > 0
+
+
+def test_next_question_skips_findings_already_asked(agent: BayesianAgent) -> None:
+    evidence = {F.FEVER: True}
+    first = agent.next_question(evidence)
+    assert first is not None
+    assert agent.next_question(evidence, skip={first}) not in {first, None}

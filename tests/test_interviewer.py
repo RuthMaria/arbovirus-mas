@@ -1,9 +1,10 @@
 import json
 
+import pytest
 from fakes import FakeLLM
 
-from arbomas.agents.interviewer import ExtractedFacts, InterviewerAgent
-from arbomas.knowledge import SYMPTOMS, ClinicalData, Finding
+from arbomas.agents.interviewer import AnswerInterpretation, ExtractedFacts, InterviewerAgent
+from arbomas.knowledge import FINDING_LABELS, SYMPTOMS, ClinicalData, Finding
 
 F = Finding
 
@@ -44,3 +45,22 @@ def test_missing_age_and_fever_days_stay_unknown() -> None:
     data = InterviewerAgent(llm).extract("Apareceram manchas.")
     assert data.age is None
     assert data.fever_days is None
+
+
+def test_formulate_question_uses_finding_label() -> None:
+    llm = FakeLLM("  Você sente dor atrás dos olhos?\n")
+    question = InterviewerAgent(llm).formulate_question(F.RETRO_ORBITAL_PAIN)
+    assert question == "Você sente dor atrás dos olhos?"
+    assert FINDING_LABELS[F.RETRO_ORBITAL_PAIN] in llm.calls[0][1]
+
+
+@pytest.mark.parametrize(("answer", "expected"), [("yes", True), ("no", False), ("unknown", None)])
+def test_interpret_answer_maps_llm_label(answer: str, expected: bool | None) -> None:
+    llm = FakeLLM(json.dumps({"answer": answer}))
+    result = InterviewerAgent(llm).interpret_answer(
+        F.COUGH, "Você tem tosse?", "Acho que não, só um pigarro."
+    )
+    assert result is expected
+    system, prompt, schema = llm.calls[0]
+    assert schema is AnswerInterpretation
+    assert "Você tem tosse?" in prompt and "só um pigarro" in prompt
