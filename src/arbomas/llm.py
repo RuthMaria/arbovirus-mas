@@ -6,6 +6,9 @@ import ollama
 from pydantic import BaseModel
 
 DEFAULT_MODEL = "qwen2.5:7b"
+# Sem limites, uma geração travada (ou em loop na saída JSON) bloqueia o lote indefinidamente
+REQUEST_TIMEOUT_SECONDS = 300
+MAX_OUTPUT_TOKENS = 1500
 
 
 class LLM(Protocol):
@@ -16,7 +19,7 @@ class LLM(Protocol):
 
 class OllamaLLM:
     def __init__(self, model: str = DEFAULT_MODEL, temperature: float = 0.0) -> None:
-        self._client = ollama.Client()
+        self._client = ollama.Client(timeout=REQUEST_TIMEOUT_SECONDS)
         self._model = model
         self._temperature = temperature
 
@@ -25,6 +28,6 @@ class OllamaLLM:
             model=self._model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             format=schema.model_json_schema() if schema else None,
-            options={"temperature": self._temperature},
+            options={"temperature": self._temperature, "num_predict": MAX_OUTPUT_TOKENS},
         )
         return response.message.content or ""
