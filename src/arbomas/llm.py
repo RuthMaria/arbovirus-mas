@@ -9,6 +9,8 @@ DEFAULT_MODEL = "qwen2.5:7b"
 # Sem limites, uma geração travada (ou em loop na saída JSON) bloqueia o lote indefinidamente
 REQUEST_TIMEOUT_SECONDS = 300
 MAX_OUTPUT_TOKENS = 1500
+# Semente fixa: sem ela, o Ollama em CPU varia entre execuções mesmo com temperatura 0
+SEED = 42
 
 
 class LLM(Protocol):
@@ -28,6 +30,6 @@ class OllamaLLM:
             model=self._model,
             messages=[{"role": "system", "content": system}, {"role": "user", "content": prompt}],
             format=schema.model_json_schema() if schema else None,
-            options={"temperature": self._temperature, "num_predict": MAX_OUTPUT_TOKENS},
+            options={"temperature": self._temperature, "num_predict": MAX_OUTPUT_TOKENS, "seed": SEED},
         )
         return response.message.content or ""
