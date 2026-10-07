@@ -218,11 +218,12 @@
   </div>
   <div class="card" style="--c: var(--neuro)">
     <div class="paradigm">Neuro-simbólico</div>
-    <h3>Proponente + verificador <span class="badge todo">a fazer</span></h3>
-    <p>O LLM propõe hipóteses e condutas em linguagem natural; um verificador simbólico confere cada afirmação contra a
-      ontologia, as regras e as evidências do caso. O que for inconsistente (ex.: recomendar anti-inflamatório com
-      suspeita de dengue) é rejeitado, com a justificativa registrada.</p>
-    <div class="file"><code>agents/neurosymbolic.py</code> (previsto)</div>
+    <h3>Proponente + verificador <span class="badge done">pronto</span></h3>
+    <p>O LLM propõe hipóteses e condutas restritas à ontologia: doenças e achados do vocabulário e ações de um catálogo
+      fechado, cada uma com justificativa. Um verificador simbólico confere cada afirmação contra as evidências do caso,
+      o posterior da Rede Bayesiana e o protocolo. O que for inconsistente (ex.: evidência inexistente, anti-inflamatório
+      com dengue plausível, ambulatório num caso grave) é rejeitado, com a regra e o motivo registrados.</p>
+    <div class="file"><code>agents/neurosymbolic.py</code></div>
   </div>
   <div class="card" style="--c: var(--coord)">
     <div class="paradigm">Orquestração + LLM</div>
@@ -359,6 +360,32 @@
     critérios de suspeita.</li>
 </ul>
 
+<h3>Agente neuro-simbólico: o que o LLM propõe sozinho e o que o verificador barra</h3>
+<p>Nos 50 casos, após a anamnese, o LLM recebeu os dados clínicos (sem a opinião dos outros agentes) e propôs hipóteses
+  e condutas; o verificador conferiu cada afirmação.</p>
+<div class="stats">
+  <div class="stat"><div class="value">25/50</div><div class="label">hipótese principal do LLM correta (a Rede Bayesiana acerta 46/50 com os mesmos dados)</div></div>
+  <div class="stat"><div class="value">88</div><div class="label">afirmações do LLM rejeitadas pelo verificador</div></div>
+  <div class="stat"><div class="value">11</div><div class="label">casos com suspeita de dengue pelo protocolo omitida pelo LLM</div></div>
+  <div class="stat"><div class="value">1/50</div><div class="label">propostas com hidratação oral, a base do manejo da dengue</div></div>
+</div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Verificação</th><th>Rejeições</th><th>Exemplo</th></tr></thead>
+  <tbody>
+    <tr><td>H2 · hipótese sem suporte probabilístico (&lt; 5%)</td><td>58</td><td>Influenza como hipótese num caso típico de dengue.</td></tr>
+    <tr><td>H1 · evidência alucinada</td><td>14</td><td>Cita "risco social" ou "dor forte nas juntas", ausentes do caso.</td></tr>
+    <tr><td>V4 · nível de cuidado abaixo do protocolo</td><td>13</td><td>Observação na unidade para um caso do grupo D, que exige UTI.</td></tr>
+    <tr><td>V2 · sem indicação</td><td>3</td><td>Antibiótico em síndrome febril viral.</td></tr>
+    <tr><td>V1 · contraindicação (AINE/AAS)</td><td>0</td><td>O modelo não propôs anti-inflamatórios.</td></tr>
+  </tbody>
+</table></div>
+<p>Em 37 dos 50 casos faltou pelo menos uma conduta obrigatória do grupo de risco. Sozinho, o LLM diagnostica pior que a
+  Rede Bayesiana, omite dengue e subtrata casos graves — exatamente os erros que o verificador detecta e que o
+  coordenador (etapa 8) vai corrigir completando as condutas do protocolo.</p>
+<p>Duas lições de engenharia: as chamadas ao LLM precisam de <strong>timeout e limite de tokens</strong> (uma geração
+  travada bloqueou o lote por mais de uma hora), e o schema precisa <strong>limitar o tamanho das listas</strong>, porque
+  o modelo às vezes entra em loop listando evidências até truncar o JSON.</p>
+
 <h2 id="experimento">9. Experimento de ablação</h2>
 <p>Para responder à pergunta de pesquisa com dados, e não só com uma demonstração, o sistema será executado nos 50 casos
   em quatro configurações:</p>
@@ -393,8 +420,8 @@
     <tr><td colspan="3" class="week">Semana 2 · LLM e cooperação</td></tr>
     <tr><td>5</td><td>Entrevistador LLM e narrativas dos casos</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge done">concluído</span></td></tr>
-    <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge todo">próximo</span></td></tr>
-    <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge todo">próximo</span></td></tr>
     <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">a fazer</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
     <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">a fazer</span></td></tr>
@@ -414,6 +441,7 @@
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
+│       ├── neurosymbolic.py # LLM propõe hipóteses e condutas; verificador simbólico aceita ou rejeita
 │       └── interviewer.py  # extração do relato, formulação de perguntas, interpretação de respostas
 ├── tests/                  # testes automatizados (LLM simulado, sem depender do Ollama)
 ├── data/cases.json         # 50 casos com gabarito e narrativa (versionado)
@@ -444,7 +472,7 @@ python -m arbomas.narratives               # escreve as narrativas com o LLM</co
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 6.</footer>
+  etapa 7.</footer>
 </main>
 </body>
 </html>
