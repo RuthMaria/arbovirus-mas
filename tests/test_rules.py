@@ -1,10 +1,18 @@
-from arbomas.agents.rules import Conclusion, evaluate
-from arbomas.knowledge import SEVERITY_SIGNS, WARNING_SIGNS, ClinicalData, Finding
+from arbomas.agents.rules import Conclusion, evaluate, missing_suspicion_findings
+from arbomas.knowledge import (
+    SEVERITY_SIGNS,
+    SKIN_BLEEDING_SIGNS,
+    SPECIAL_CONDITIONS,
+    WARNING_SIGNS,
+    ClinicalData,
+    Finding,
+)
 
 F = Finding
 
-NO_ALARMS = {finding: False for finding in SEVERITY_SIGNS + WARNING_SIGNS}
-DENGUE_SUSPECT = {**NO_ALARMS, F.FEVER: True, F.MYALGIA: True, F.HEADACHE: True}
+RISK_FINDINGS = SEVERITY_SIGNS + WARNING_SIGNS + SKIN_BLEEDING_SIGNS + SPECIAL_CONDITIONS
+NOTHING_PENDING = {finding: False for finding in RISK_FINDINGS}
+DENGUE_SUSPECT = {**NOTHING_PENDING, F.FEVER: True, F.MYALGIA: True, F.HEADACHE: True}
 
 
 def test_fever_without_two_criteria_is_not_suspected_dengue() -> None:
@@ -44,10 +52,26 @@ def test_severity_sign_overrides_warning_sign() -> None:
     assert Conclusion.GROUP_C not in result.conclusions
 
 
-def test_unasked_alarm_signs_are_pending() -> None:
+def test_unasked_risk_findings_are_pending() -> None:
     data = ClinicalData({F.FEVER: True, F.RASH: True, F.HEADACHE: True})
     result = evaluate(data)
-    assert set(result.pending_findings) == set(SEVERITY_SIGNS + WARNING_SIGNS)
+    assert result.pending_findings == list(RISK_FINDINGS)
+
+
+def test_group_c_only_keeps_severity_signs_pending() -> None:
+    data = ClinicalData({F.FEVER: True, F.RASH: True, F.HEADACHE: True, F.LETHARGY: True})
+    result = evaluate(data)
+    assert Conclusion.GROUP_C in result.conclusions
+    assert result.pending_findings == list(SEVERITY_SIGNS)
+
+
+def test_group_d_has_nothing_pending() -> None:
+    data = ClinicalData({F.FEVER: True, F.RASH: True, F.HEADACHE: True, F.SHOCK_SIGNS: True})
+    assert evaluate(data).pending_findings == []
+
+
+def test_no_dengue_suspicion_has_nothing_pending() -> None:
+    assert evaluate(ClinicalData({F.COUGH: True, F.CORYZA: True})).pending_findings == []
 
 
 def test_trace_lists_fired_rules_in_order() -> None:
@@ -57,3 +81,24 @@ def test_trace_lists_fired_rules_in_order() -> None:
         "R9-grupo-A",
         "R10-contraindicacao-aine",
     ]
+
+
+def test_missing_suspicion_findings_skip_satisfied_criteria() -> None:
+    data = ClinicalData({F.FEVER: True, F.HEADACHE: True, F.RASH: False})
+    assert missing_suspicion_findings(data) == [
+        F.NAUSEA_VOMITING,
+        F.MYALGIA,
+        F.INTENSE_ARTHRALGIA,
+        F.PETECHIAE,
+        F.POSITIVE_TOURNIQUET_TEST,
+        F.LEUKOPENIA,
+    ]
+
+
+def test_missing_suspicion_findings_ask_fever_first_when_unknown() -> None:
+    assert missing_suspicion_findings(ClinicalData({F.RASH: True}))[0] is F.FEVER
+
+
+def test_no_suspicion_findings_without_fever_or_outside_window() -> None:
+    assert missing_suspicion_findings(ClinicalData({F.FEVER: False})) == []
+    assert missing_suspicion_findings(ClinicalData({F.FEVER: True}, fever_days=10)) == []

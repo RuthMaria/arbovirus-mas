@@ -17,7 +17,15 @@ from pathlib import Path
 from typing import Any
 
 from arbomas.agents.rules import Conclusion
-from arbomas.knowledge import SEVERITY_SIGNS, SYMPTOMS, WARNING_SIGNS, ClinicalData, Disease, Finding
+from arbomas.knowledge import (
+    SEVERITY_SIGNS,
+    SKIN_BLEEDING_SIGNS,
+    SYMPTOMS,
+    WARNING_SIGNS,
+    ClinicalData,
+    Disease,
+    Finding,
+)
 
 ALWAYS = 1.0
 FREQUENT = 0.7
@@ -60,15 +68,13 @@ DENGUE_FREQUENCIES = {
     Finding.LYMPHADENOPATHY: OCCASIONAL,
 }
 
-SKIN_BLEEDING = (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)
-
 PROFILES = (
     Profile("dengue_group_a", Disease.DENGUE, DENGUE_FREQUENCIES, expected_group=Conclusion.GROUP_A),
     Profile(
         "dengue_group_b_skin_bleeding",
         Disease.DENGUE,
         DENGUE_FREQUENCIES,
-        required_any=(SKIN_BLEEDING,),
+        required_any=(SKIN_BLEEDING_SIGNS,),
         expected_group=Conclusion.GROUP_B,
     ),
     Profile(

@@ -13,6 +13,7 @@ from enum import StrEnum
 
 from arbomas.knowledge import (
     SEVERITY_SIGNS,
+    SKIN_BLEEDING_SIGNS,
     SPECIAL_CONDITIONS,
     WARNING_SIGNS,
     ClinicalData,
@@ -58,23 +59,42 @@ def _any(data: ClinicalData, findings: tuple[Finding, ...]) -> bool:
     return any(data.has(finding) for finding in findings)
 
 
+# Manifestações que, junto com a febre, definem caso suspeito; cada grupo conta um critério
+SUSPICION_CRITERIA: tuple[tuple[Finding, ...], ...] = (
+    (Finding.NAUSEA_VOMITING,),
+    (Finding.RASH,),
+    (Finding.MYALGIA, Finding.INTENSE_ARTHRALGIA),
+    (Finding.HEADACHE, Finding.RETRO_ORBITAL_PAIN),
+    SKIN_BLEEDING_SIGNS,
+    (Finding.LEUKOPENIA,),
+)
+
+
 def _dengue_suspicion_criteria(data: ClinicalData) -> int:
-    criteria = (
-        (Finding.NAUSEA_VOMITING,),
-        (Finding.RASH,),
-        (Finding.MYALGIA, Finding.INTENSE_ARTHRALGIA),
-        (Finding.HEADACHE, Finding.RETRO_ORBITAL_PAIN),
-        (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST),
-        (Finding.LEUKOPENIA,),
-    )
-    return sum(_any(data, group) for group in criteria)
+    return sum(_any(data, group) for group in SUSPICION_CRITERIA)
+
+
+def _fever_in_window(data: ClinicalData) -> bool:
+    return data.fever_days is None or data.fever_days <= MAX_DENGUE_FEVER_DAYS
+
+
+def missing_suspicion_findings(data: ClinicalData) -> list[Finding]:
+    """Achados ainda não investigados que podem confirmar a suspeita de dengue.
+
+    Vazio quando a suspeita já está descartada pela febre (ausente ou fora da janela).
+    """
+    if data.findings.get(Finding.FEVER) is False or not _fever_in_window(data):
+        return []
+    criteria = [
+        finding for group in SUSPICION_CRITERIA if not _any(data, group) for finding in data.unknown(group)
+    ]
+    return data.unknown((Finding.FEVER,)) + criteria
 
 
 def _is_suspected_dengue(data: ClinicalData, _: set[Conclusion]) -> bool:
-    fever_in_window = data.fever_days is None or data.fever_days <= MAX_DENGUE_FEVER_DAYS
     return (
         data.has(Finding.FEVER)
-        and fever_in_window
+        and _fever_in_window(data)
         and _dengue_suspicion_criteria(data) >= MIN_SUSPICION_CRITERIA
     )
 
@@ -112,7 +132,7 @@ RULES: list[Rule] = [
     Rule(
         "R5-sangramento-pele",
         "Petéquias ou prova do laço positiva indicam sangramento de pele.",
-        lambda data, _: _any(data, (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)),
+        lambda data, _: _any(data, SKIN_BLEEDING_SIGNS),
         Conclusion.SKIN_BLEEDING,
     ),
     Rule(
@@ -177,6 +197,19 @@ RECOMMENDATIONS: dict[Conclusion, str] = {
 }
 
 
+def _pending_findings(data: ClinicalData, conclusions: set[Conclusion]) -> list[Finding]:
+    """Achados que o protocolo exige conhecer para fechar a classificação de risco.
+
+    Gravidade e alarme decidem os grupos D e C; enquanto o caso não for C nem D,
+    sangramento de pele e condições especiais ainda podem colocá-lo no grupo B.
+    """
+    if Conclusion.SUSPECTED_DENGUE not in conclusions or Conclusion.GROUP_D in conclusions:
+        return []
+    if Conclusion.GROUP_C in conclusions:
+        return data.unknown(SEVERITY_SIGNS)
+    return data.unknown(SEVERITY_SIGNS + WARNING_SIGNS + SKIN_BLEEDING_SIGNS + SPECIAL_CONDITIONS)
+
+
 def evaluate(data: ClinicalData) -> RulesResult:
     conclusions: set[Conclusion] = set()
     fired_rules: list[Rule] = []
@@ -185,8 +218,4 @@ def evaluate(data: ClinicalData) -> RulesResult:
             conclusions.add(rule.conclusion)
             fired_rules.append(rule)
 
-    pending_findings: list[Finding] = []
-    if Conclusion.SUSPECTED_DENGUE in conclusions and Conclusion.GROUP_D not in conclusions:
-        pending_findings = data.unknown(SEVERITY_SIGNS + WARNING_SIGNS)
-
-    return RulesResult(conclusions, fired_rules, pending_findings)
+    return RulesResult(conclusions, fired_rules, _pending_findings(data, conclusions))
