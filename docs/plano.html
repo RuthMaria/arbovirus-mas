@@ -242,7 +242,8 @@
     sintomas presentes, a idade e os dias de febre e os escreve no quadro-negro.</li>
   <li><strong>Anamnese guiada.</strong> A <em>Rede Bayesiana</em> calcula o posterior e escolhe a pergunta mais
     informativa; o <em>Protocolar</em> cobra antes os achados que faltam para a classificação de risco (a segurança tem
-    prioridade). Se a Rede Bayesiana considera dengue plausível (≥ 20%) mas o protocolo ainda não confirmou a suspeita,
+    prioridade). Em seguida, os achados extraídos do relato que mais pesam entre as duas hipóteses líderes são
+    <strong>confirmados</strong> com o paciente, porque um erro de extração do LLM nunca mais seria perguntado. Se a Rede Bayesiana considera dengue plausível (≥ 20%) mas o protocolo ainda não confirmou a suspeita,
     o ciclo verifica os critérios de suspeita que faltam. O <em>Entrevistador</em> formula a pergunta e interpreta a
     resposta. O ciclo repete até a Rede Bayesiana ficar confiante (≥ 90%) ou acabar o orçamento de perguntas
     diagnósticas.</li>
@@ -350,7 +351,7 @@
     <tr><td>6 (padrão)</td><td>46/50</td><td>25/25</td><td>3,5</td></tr>
   </tbody>
 </table></div>
-<p>Dois problemas de cooperação foram descobertos e corrigidos durante a implementação, e ilustram por que os paradigmas
+<p>Problemas de cooperação descobertos e corrigidos durante a implementação, que ilustram por que os paradigmas
   precisam uns dos outros:</p>
 <ul>
   <li><strong>O protocolo não cobrava prova do laço nem condições especiais.</strong> Um caso do grupo B terminava
@@ -359,7 +360,21 @@
     cabeça e dor atrás dos olhos (um único critério do protocolo), a rede já estava confiante em dengue e encerrava a
     anamnese sem classificação de risco. Agora a hipótese probabilística plausível dispara a verificação simbólica dos
     critérios de suspeita.</li>
+  <li><strong>Um erro de extração do LLM decidia o diagnóstico sozinho.</strong> "Juntas doendo" foi lido como "juntas
+    inchadas", achado que pesa 10× mais para chikungunya; como achados do relato não eram perguntados de novo, a Rede
+    Bayesiana foi a 90% de chikungunya num caso de dengue grave. Agora a Rede Bayesiana escolhe quais achados extraídos
+    valem confirmar (peso alto entre as hipóteses líderes, no máximo 3 por caso).</li>
 </ul>
+<div class="table-wrap"><table>
+  <thead><tr><th>Anamnese a partir da extração real do LLM</th><th>Diagnóstico</th><th>Grupo de risco (dengue)</th><th>Custo</th></tr></thead>
+  <tbody>
+    <tr><td>Sem confirmação</td><td>44/50</td><td>25/25</td><td>—</td></tr>
+    <tr><td>Com confirmação</td><td>46/50</td><td>25/25</td><td>0,9 pergunta a mais por caso; 3 erros de extração corrigidos</td></tr>
+  </tbody>
+</table></div>
+<p>Com a confirmação, o sistema atinge o mesmo resultado obtido partindo do gabarito (46/50): os erros de extração que
+  importavam foram neutralizados. Os 4 erros restantes são confusões entre influenza e COVID-19, limitação da Rede
+  Bayesiana e não do LLM.</p>
 
 <h3>Agente neuro-simbólico: o que o LLM propõe sozinho e o que o verificador barra</h3>
 <p>Nos 50 casos, após a anamnese, o LLM recebeu os dados clínicos (sem a opinião dos outros agentes) e propôs hipóteses
@@ -442,9 +457,9 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     <tr><td>6</td><td>Ciclo de anamnese: a Rede Bayesiana escolhe a pergunta, o LLM formula, o paciente simulado responde</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>7</td><td>Agente neuro-simbólico (LLM propõe, verificador aceita ou rejeita)</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge done">concluído</span></td></tr>
-    <tr><td>9</td><td>Interface mínima (Streamlit ou linha de comando)</td><td><span class="badge todo">próximo</span></td></tr>
+    <tr><td>9</td><td>Interface em Streamlit: relato, anamnese em chat, probabilidades e conclusão com rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
-    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">próximo</span></td></tr>
     <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">a fazer</span></td></tr>
     <tr><td>12</td><td>Relatório e slides (com 2 a 3 dias de folga)</td><td><span class="badge todo">a fazer</span></td></tr>
   </tbody>
@@ -459,6 +474,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 │   ├── narratives.py       # queixa inicial em texto livre escrita pelo LLM, com validação
 │   ├── anamnesis.py        # ciclo de perguntas: protocolo + Rede Bayesiana, paciente simulado
 │   ├── coordinator.py      # pipeline completo, resolução de conflitos, rastro e explicação
+│   ├── app.py              # interface Streamlit
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
@@ -470,11 +486,20 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 
 <h3>Como executar</h3>
 <pre><code>python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev]"
+.venv/Scripts/python -m pip install -e ".[dev,ui]"
 .venv/Scripts/pytest                       # testes
 ollama pull qwen2.5:7b                     # LLM local
 python -m arbomas.cases                    # regenera os casos (zera as narrativas)
-python -m arbomas.narratives               # escreve as narrativas com o LLM</code></pre>
+python -m arbomas.narratives               # escreve as narrativas com o LLM
+streamlit run src/arbomas/app.py           # interface</code></pre>
+
+<h3>Interface</h3>
+<p>O relato é digitado livremente ou escolhido entre os 50 casos. A anamnese acontece em forma de chat: cada pergunta
+  mostra sua origem (protocolo, confirmação, suspeita de dengue ou Rede Bayesiana); sintomas são perguntados ao paciente
+  em texto livre, que o LLM interpreta, e achados de exame físico ou laboratorial são perguntados ao examinador, com
+  botões. Ao lado, o gráfico de probabilidades se atualiza a cada resposta. A conclusão mostra diagnóstico, risco,
+  conflitos resolvidos, condutas com sua origem, o que evitar, a explicação, o verificador e o rastro completo. No modo
+  de demonstração, o paciente simulado responde pelo gabarito.</p>
 <p>Ferramentas de qualidade: <code>ruff</code> (lint e formatação), <code>mypy</code> em modo estrito e
   <code>pytest</code>.</p>
 
@@ -496,7 +521,7 @@ python -m arbomas.narratives               # escreve as narrativas com o LLM</co
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 8.</footer>
+  etapa 9.</footer>
 </main>
 </body>
 </html>
