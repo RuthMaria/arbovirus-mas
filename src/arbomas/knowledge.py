@@ -96,6 +96,17 @@ SEVERITY_SIGNS = (Finding.SHOCK_SIGNS, Finding.SEVERE_BLEEDING, Finding.ORGAN_DY
 
 SKIN_BLEEDING_SIGNS = (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)
 
+# Achados de exame físico ou laboratorial: quem responde é o examinador, não o paciente
+EXAM_FINDINGS = (
+    Finding.POSITIVE_TOURNIQUET_TEST,
+    Finding.LEUKOPENIA,
+    Finding.FLUID_ACCUMULATION,
+    Finding.HEPATOMEGALY,
+    Finding.RISING_HEMATOCRIT,
+    Finding.SHOCK_SIGNS,
+    Finding.ORGAN_DYSFUNCTION,
+)
+
 SPECIAL_CONDITIONS = (Finding.PREGNANCY, Finding.COMORBIDITY, Finding.SOCIAL_RISK)
 
 # Descrição em português de cada achado, usada nos prompts, nas perguntas e nas explicações
