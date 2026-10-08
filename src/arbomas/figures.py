@@ -1,0 +1,353 @@
+"""Figuras da análise dos resultados da ablação (PNG para slides e relatório, SVG para o plano).
+
+Lê apenas resultados já salvos em results/ (nenhuma chamada ao LLM). A análise de orçamento de
+perguntas refaz as anamneses a partir das extrações em cache, que são determinísticas.
+
+Uso: python -m arbomas.figures
+"""
+
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any, Literal
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.axes import Axes  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
+from matplotlib.figure import Figure  # noqa: E402
+from matplotlib.ticker import PercentFormatter  # noqa: E402
+
+from arbomas.agents.bayesian import BayesianAgent  # noqa: E402
+from arbomas.agents.neurosymbolic import Check, Proposal, verify  # noqa: E402
+from arbomas.agents.rules import evaluate  # noqa: E402
+from arbomas.anamnesis import GroundTruthPatient, run_anamnesis  # noqa: E402
+from arbomas.cases import DEFAULT_OUTPUT, SyntheticCase, load_cases  # noqa: E402
+from arbomas.experiment import (  # noqa: E402
+    CONFIG_LABELS,
+    RESULTS_DIR,
+    Config,
+    Outcome,
+    data_from_dict,
+    summarize,
+)
+from arbomas.knowledge import DISEASE_LABELS, ClinicalData, Disease  # noqa: E402
+
+FIGURES_DIR = RESULTS_DIR / "figures"
+BUDGETS = (0, 1, 2, 3, 4, 6, 8)
+
+# Paleta de referência do guia de visualização (validada): ênfase no sistema completo, resto em cinza
+SURFACE = "#fcfcfb"
+TEXT = "#0b0b0b"
+TEXT_MUTED = "#52514e"
+GRID = "#e4e3df"
+ACCENT = "#2a78d6"
+SECOND_SERIES = "#eb6834"
+CONTEXT = "#bdbcb6"
+SEQUENTIAL = LinearSegmentedColormap.from_list("blue", ["#cde2fb", "#3987e5", "#0d366b"])
+BAR_HEIGHT = 0.55
+
+CHECK_LABELS = {
+    Check.UNSUPPORTED_HYPOTHESIS: "H2 · hipótese sem suporte",
+    Check.HALLUCINATED_EVIDENCE: "H1 · evidência alucinada",
+    Check.INSUFFICIENT_CARE: "V4 · cuidado insuficiente",
+    Check.NOT_INDICATED: "V2 · sem indicação",
+    Check.UNSUPPORTED_ANTIVIRAL: "V3 · antiviral sem suporte",
+    Check.CONTRAINDICATED: "V1 · contraindicação",
+}
+
+plt.rcParams.update(
+    {
+        "figure.facecolor": SURFACE,
+        "axes.facecolor": SURFACE,
+        "savefig.facecolor": SURFACE,
+        "text.color": TEXT,
+        "axes.labelcolor": TEXT_MUTED,
+        "xtick.color": TEXT_MUTED,
+        "ytick.color": TEXT,
+        "axes.edgecolor": GRID,
+        "font.size": 10,
+    }
+)
+
+
+# --- Dados ----------------------------------------------------------------------------
+
+
+def load_outcomes(path: Path) -> list[Outcome]:
+    return [Outcome.from_dict(raw) for raw in json.loads(path.read_text(encoding="utf-8"))]
+
+
+def load_initials(raw_dir: Path) -> dict[str, ClinicalData]:
+    """Dados iniciais extraídos pelo LLM (cache do experimento); falha de extração = caso vazio."""
+    raw = json.loads((raw_dir / "extractions.json").read_text(encoding="utf-8"))
+    return {
+        case_id: data_from_dict(item["value"]) if "value" in item else ClinicalData()
+        for case_id, item in raw.items()
+    }
+
+
+def confusion(outcomes: list[Outcome], cases: list[SyntheticCase], config: Config) -> list[list[int]]:
+    """Linhas: doença real; colunas: diagnóstico da configuração (na ordem de Disease)."""
+    truth = {case.case_id: case.disease for case in cases}
+    diseases = list(Disease)
+    matrix = [[0] * len(diseases) for _ in diseases]
+    for outcome in outcomes:
+        if outcome.config is config and outcome.diagnosis is not None:
+            matrix[diseases.index(truth[outcome.case_id])][diseases.index(outcome.diagnosis)] += 1
+    return matrix
+
+
+def accuracy_by_budget(
+    cases: list[SyntheticCase],
+    initials: dict[str, ClinicalData],
+    bayes: BayesianAgent,
+    budgets: tuple[int, ...],
+    bayes_only: bool,
+) -> list[float]:
+    accuracies = []
+    for budget in budgets:
+        correct = 0
+        for case in cases:
+            result = run_anamnesis(
+                initials[case.case_id],
+                GroundTruthPatient(case.data),
+                bayes,
+                max_diagnostic_questions=budget,
+                bayes_only=bayes_only,
+            )
+            correct += max(result.posterior, key=result.posterior.__getitem__) is case.disease
+        accuracies.append(correct / len(cases))
+    return accuracies
+
+
+def rejections_by_check(
+    cases: list[SyntheticCase],
+    initials: dict[str, ClinicalData],
+    proposals: dict[str, dict[str, Any]],
+    bayes: BayesianAgent,
+) -> Counter[Check]:
+    """Rejeições do verificador nas propostas do sistema completo (mesma anamnese do experimento)."""
+    counts: Counter[Check] = Counter()
+    for case in cases:
+        raw = proposals.get(case.case_id)
+        if raw is None or "value" not in raw:
+            continue
+        result = run_anamnesis(initials[case.case_id], GroundTruthPatient(case.data), bayes)
+        verification = verify(
+            Proposal.model_validate(raw["value"]),
+            result.data,
+            result.posterior,
+            evaluate(result.data).conclusions,
+        )
+        rejected = [v.rejection for v in verification.hypotheses] + [
+            v.rejection for v in verification.recommendations
+        ]
+        counts.update(rejection.check for rejection in rejected if rejection is not None)
+    return counts
+
+
+# --- Gráficos -------------------------------------------------------------------------
+
+
+def _style(ax: Axes, axis: Literal["x", "y"] = "x") -> None:
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    ax.spines["left"].set_color(GRID)
+    ax.spines["bottom"].set_color(GRID)
+    ax.grid(axis=axis, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0)
+
+
+def _title(fig: Figure, title: str, subtitle: str) -> None:
+    fig.text(0.02, 0.97, title, fontsize=13, fontweight="bold", va="top")
+    fig.text(0.02, 0.905, subtitle, fontsize=9.5, color=TEXT_MUTED, va="top")
+
+
+def _save(fig: Figure, out_dir: Path, name: str) -> None:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for extension in ("png", "svg"):
+        fig.savefig(out_dir / f"{name}.{extension}", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def _colors(configs: list[Config]) -> list[str]:
+    return [ACCENT if config is Config.FULL else CONTEXT for config in configs]
+
+
+def plot_accuracy(rows: list[dict[str, Any]], out_dir: Path) -> None:
+    rows = list(reversed(rows))  # primeira configuração no topo
+    configs = [row["config"] for row in rows]
+    accuracy = [row["diagnosis_correct"] / row["cases"] for row in rows]
+    errors = [
+        [acc - row["diagnosis_ci_low"] for acc, row in zip(accuracy, rows, strict=True)],
+        [row["diagnosis_ci_high"] - acc for acc, row in zip(accuracy, rows, strict=True)],
+    ]
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    fig.subplots_adjust(top=0.78, left=0.27)
+    positions = range(len(rows))
+    ax.barh(positions, accuracy, height=BAR_HEIGHT, color=_colors(configs))
+    ax.errorbar(accuracy, positions, xerr=errors, fmt="none", ecolor=TEXT_MUTED, elinewidth=1, capsize=3)
+    for position, row in zip(positions, rows, strict=True):
+        ax.text(
+            row["diagnosis_ci_high"] + 0.02,
+            position,
+            f"{row['diagnosis_correct']}/{row['cases']}",
+            va="center",
+        )
+    ax.set_yticks(list(positions), [row["label"] for row in rows])
+    ax.set_xlim(0, 1.12)
+    ax.xaxis.set_major_formatter(PercentFormatter(1.0))
+    _style(ax)
+    _title(
+        fig,
+        "Acerto do diagnóstico por configuração",
+        "50 casos sintéticos · barras: intervalo de confiança de 95%",
+    )
+    _save(fig, out_dir, "1_acerto_diagnostico")
+
+
+def plot_safety(rows: list[dict[str, Any]], out_dir: Path) -> None:
+    rows = list(reversed(rows))
+    configs = [row["config"] for row in rows]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    fig.subplots_adjust(top=0.72, left=0.21, wspace=0.12)
+    panels = (
+        ("Subtriagem (de 25 casos de dengue)", "undertriage", "dengue_cases"),
+        ("Casos com conduta insegura (de 50)", "unsafe_cases", "cases"),
+    )
+    positions = range(len(rows))
+    for ax, (panel_title, key, total_key) in zip(axes, panels, strict=True):
+        values = [row[key] if row[key] is not None else 0 for row in rows]
+        ax.barh(positions, values, height=BAR_HEIGHT, color=_colors(configs))
+        for position, row in zip(positions, rows, strict=True):
+            label = "não se aplica" if row[key] is None else f"{row[key]}/{row[total_key]}"
+            ax.text(
+                (row[key] or 0) + 0.6,
+                position,
+                label,
+                va="center",
+                color=TEXT if row[key] is not None else TEXT_MUTED,
+            )
+        ax.set_title(panel_title, loc="left", fontsize=10.5, color=TEXT)
+        ax.set_xlim(0, 30)
+        _style(ax)
+    axes[0].set_yticks(list(positions), [row["label"] for row in rows])
+    _title(fig, "Segurança: subtriagem e condutas inseguras", "Comparado ao gabarito · quanto menor, melhor")
+    _save(fig, out_dir, "2_seguranca")
+
+
+def plot_confusions(outcomes: list[Outcome], cases: list[SyntheticCase], out_dir: Path) -> None:
+    labels = [DISEASE_LABELS[disease] for disease in Disease]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
+    fig.subplots_adjust(top=0.78, wspace=0.45)
+    for ax, config in zip(axes, (Config.LLM_ONLY, Config.FULL), strict=True):
+        matrix = confusion(outcomes, cases, config)
+        masked = [[value if value else float("nan") for value in row] for row in matrix]
+        ax.imshow(masked, cmap=SEQUENTIAL, vmin=0, vmax=10)
+        for i, row in enumerate(matrix):
+            for j, value in enumerate(row):
+                if value:
+                    ax.text(j, i, str(value), ha="center", va="center", color=SURFACE if value >= 5 else TEXT)
+        ax.set_xticks(range(len(labels)), labels, rotation=30, ha="right")
+        ax.set_yticks(range(len(labels)), labels)
+        ax.set_xlabel("Diagnóstico da configuração")
+        ax.set_title(CONFIG_LABELS[config], loc="left", fontsize=10.5)
+        ax.tick_params(length=0)
+        for spine in ax.spines.values():
+            spine.set_visible(False)
+    axes[0].set_ylabel("Doença real")
+    _title(fig, "Matrizes de confusão", "10 casos por doença · diagonal = acertos")
+    _save(fig, out_dir, "3_matrizes_confusao")
+
+
+def plot_budget(
+    budgets: tuple[int, ...], bayes_only: list[float], full_policy: list[float], out_dir: Path
+) -> None:
+    fig, ax = plt.subplots(figsize=(8, 4))
+    fig.subplots_adjust(top=0.8, right=0.78)
+    series = (
+        ("Só Rede Bayesiana", bayes_only, SECOND_SERIES),
+        ("Protocolo + confirmação + Rede Bayesiana", full_policy, ACCENT),
+    )
+    for label, values, color in series:
+        ax.plot(
+            budgets,
+            values,
+            color=color,
+            linewidth=2,
+            marker="o",
+            markersize=8,
+            label=label,
+            markeredgecolor=SURFACE,
+            markeredgewidth=2,
+            solid_capstyle="round",
+        )
+        ax.annotate(
+            f"{values[-1]:.0%}",
+            (budgets[-1], values[-1]),
+            xytext=(8, 0),
+            textcoords="offset points",
+            va="center",
+            color=TEXT,
+        )
+    ax.set_xticks(list(budgets))
+    ax.set_xlabel("Máximo de perguntas diagnósticas da Rede Bayesiana")
+    ax.yaxis.set_major_formatter(PercentFormatter(1.0))
+    ax.set_ylim(0.5, 1.0)
+    ax.legend(loc="lower right", frameon=False)
+    _style(ax, axis="y")
+    _title(
+        fig,
+        "Acerto do diagnóstico × perguntas feitas",
+        "50 casos, a partir da extração real do LLM · protocolo e confirmação não contam no limite",
+    )
+    _save(fig, out_dir, "4_acerto_por_perguntas")
+
+
+def plot_rejections(counts: Counter[Check], out_dir: Path) -> None:
+    checks = sorted(CHECK_LABELS, key=lambda check: counts[check])
+    fig, ax = plt.subplots(figsize=(8, 3.4))
+    fig.subplots_adjust(top=0.76, left=0.3)
+    positions = range(len(checks))
+    ax.barh(positions, [counts[check] for check in checks], height=BAR_HEIGHT, color=ACCENT)
+    for position, check in zip(positions, checks, strict=True):
+        ax.text(counts[check] + 0.8, position, str(counts[check]), va="center")
+    ax.set_yticks(list(positions), [CHECK_LABELS[check] for check in checks])
+    ax.set_xlim(0, max(counts.values(), default=1) * 1.12)
+    _style(ax)
+    total = sum(counts.values())
+    _title(
+        fig,
+        "Afirmações do LLM rejeitadas pelo verificador",
+        f"{total} rejeições nas propostas dos 50 casos do sistema completo",
+    )
+    _save(fig, out_dir, "5_rejeicoes_verificador")
+
+
+def build_figures(results_dir: Path = RESULTS_DIR, out_dir: Path = FIGURES_DIR) -> None:
+    cases = load_cases(Path(DEFAULT_OUTPUT))
+    outcomes = load_outcomes(results_dir / "outcomes.json")
+    rows = summarize(outcomes, cases)
+    initials = load_initials(results_dir / "raw")
+    proposals = json.loads((results_dir / "raw" / "proposals.json").read_text(encoding="utf-8"))
+    bayes = BayesianAgent()
+
+    plot_accuracy(rows, out_dir)
+    plot_safety(rows, out_dir)
+    plot_confusions(outcomes, cases, out_dir)
+    plot_budget(
+        BUDGETS,
+        accuracy_by_budget(cases, initials, bayes, BUDGETS, bayes_only=True),
+        accuracy_by_budget(cases, initials, bayes, BUDGETS, bayes_only=False),
+        out_dir,
+    )
+    plot_rejections(rejections_by_check(cases, initials, proposals, bayes), out_dir)
+    print(f"Figuras gravadas em {out_dir}")
+
+
+if __name__ == "__main__":
+    build_figures()

@@ -246,12 +246,12 @@ def _timed_llm_call(call: Any) -> dict[str, Any]:
     return {**result, "seconds": time.time() - start}
 
 
-def _data_to_dict(data: ClinicalData) -> dict[str, Any]:
+def data_to_dict(data: ClinicalData) -> dict[str, Any]:
     findings = {finding.value: present for finding, present in data.findings.items()}
     return {"findings": findings, "fever_days": data.fever_days, "age": data.age}
 
 
-def _data_from_dict(raw: dict[str, Any]) -> ClinicalData:
+def data_from_dict(raw: dict[str, Any]) -> ClinicalData:
     findings = {Finding(name): present for name, present in raw["findings"].items()}
     return ClinicalData(findings, fever_days=raw["fever_days"], age=raw["age"])
 
@@ -275,10 +275,10 @@ class Experiment:
 
     def _extraction(self, case: SyntheticCase) -> tuple[ClinicalData, float]:
         raw = self._cached(
-            self._extractions, case.case_id, lambda: _data_to_dict(self._interviewer.extract(case.narrative))
+            self._extractions, case.case_id, lambda: data_to_dict(self._interviewer.extract(case.narrative))
         )
         # Falha na extração: a anamnese começa do zero
-        data = _data_from_dict(raw["value"]) if "value" in raw else ClinicalData()
+        data = data_from_dict(raw["value"]) if "value" in raw else ClinicalData()
         return data, raw["seconds"]
 
     def _llm_only_outcome(self, case: SyntheticCase) -> Outcome:
