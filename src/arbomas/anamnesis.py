@@ -115,16 +115,21 @@ def next_step(
     bayes: BayesianAgent,
     max_diagnostic_questions: int = MAX_DIAGNOSTIC_QUESTIONS,
     stop_confidence: float = STOP_CONFIDENCE,
+    bayes_only: bool = False,
 ) -> tuple[Finding, QuestionSource] | StopReason:
-    """Próxima pergunta (achado e origem) ou o motivo de encerrar a anamnese."""
+    """Próxima pergunta (achado e origem) ou o motivo de encerrar a anamnese.
+
+    `bayes_only` desliga protocolo, confirmação e suspeita de dengue (configuração de ablação).
+    """
     asked_findings = {question.finding for question in asked}
     posterior = bayes.posterior(data.findings)
-    if (finding := _protocol_question(data, asked_findings)) is not None:
-        return finding, QuestionSource.PROTOCOL
-    if (finding := _confirmation_question(data, posterior, asked, bayes)) is not None:
-        return finding, QuestionSource.CONFIRMATION
-    if (finding := _suspicion_question(data, posterior, asked_findings)) is not None:
-        return finding, QuestionSource.DENGUE_SUSPICION
+    if not bayes_only:
+        if (finding := _protocol_question(data, asked_findings)) is not None:
+            return finding, QuestionSource.PROTOCOL
+        if (finding := _confirmation_question(data, posterior, asked, bayes)) is not None:
+            return finding, QuestionSource.CONFIRMATION
+        if (finding := _suspicion_question(data, posterior, asked_findings)) is not None:
+            return finding, QuestionSource.DENGUE_SUSPICION
     if max(posterior.values()) >= stop_confidence:
         return StopReason.CONFIDENT
     if sum(question.source is QuestionSource.BAYES for question in asked) >= max_diagnostic_questions:
@@ -156,11 +161,12 @@ def run_anamnesis(
     bayes: BayesianAgent,
     max_diagnostic_questions: int = MAX_DIAGNOSTIC_QUESTIONS,
     stop_confidence: float = STOP_CONFIDENCE,
+    bayes_only: bool = False,
 ) -> AnamnesisResult:
     data = initial
     questions: list[Question] = []
     while True:
-        step = next_step(data, questions, bayes, max_diagnostic_questions, stop_confidence)
+        step = next_step(data, questions, bayes, max_diagnostic_questions, stop_confidence, bayes_only)
         if isinstance(step, StopReason):
             return AnamnesisResult(data, questions, bayes.posterior(data.findings), step)
         finding, source = step

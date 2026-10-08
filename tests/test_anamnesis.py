@@ -148,3 +148,9 @@ def test_unsure_confirmation_makes_finding_unknown_again() -> None:
         MISREAD_COMPLAINT, [], Question(F.JOINT_SWELLING, QuestionSource.CONFIRMATION, None)
     )
     assert F.JOINT_SWELLING not in data.findings
+
+
+def test_bayes_only_policy_asks_no_protocol_questions(bayes: BayesianAgent) -> None:
+    result = run_anamnesis(DENGUE_COMPLAINT, AlwaysNo(), bayes, bayes_only=True)
+    assert result.questions
+    assert all(q.source is QuestionSource.BAYES for q in result.questions)
