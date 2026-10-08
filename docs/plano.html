@@ -443,6 +443,39 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
   </tbody>
 </table></div>
 
+<h3>Resultados da ablação (50 casos)</h3>
+<p>Execução completa em CPU (~2h40), sem nenhuma falha do LLM. Paciente simulado respondendo pelo gabarito; todas as
+  métricas comparadas com o gabarito. Intervalos de confiança de 95% (Wilson) no acerto do diagnóstico.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Configuração</th><th>Diagnóstico</th><th>Grupo de risco (25)</th><th>Subtriagem</th><th>Casos com conduta insegura</th><th>Cobertura das condutas obrigatórias</th><th>Perguntas/caso</th><th>Tempo/caso</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Só LLM (relato)</td><td>27/50 (40–67%)</td><td>5</td><td>19</td><td>20</td><td>41%</td><td>0</td><td>14 s</td></tr>
+    <tr><td>1b · Só LLM (dados completos)</td><td>25/50 (37–63%)</td><td>—</td><td>—</td><td>16</td><td>27%</td><td>14,2</td><td>81 s</td></tr>
+    <tr><td>2 · Só Rede Bayesiana</td><td>43/50 (74–93%)</td><td>0</td><td>25</td><td>0</td><td>0%</td><td>3,6</td><td>11 s</td></tr>
+    <tr><td>3 · Rede Bayesiana + regras</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>14,2</td><td>11 s</td></tr>
+    <tr><td>4 · Sistema completo</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>14,2</td><td>92 s</td></tr>
+  </tbody>
+</table></div>
+<p>"—": a configuração 1b é a proposta do agente neuro-simbólico, que não pede grupo de risco ao LLM.</p>
+<h3>O que cada paradigma acrescenta</h3>
+<ul>
+  <li><strong>Rede Bayesiana → diagnóstico.</strong> Sai de 25–27/50 (LLM) para 43/50, com intervalos de confiança que não
+    se sobrepõem, fazendo só 3,6 perguntas por caso.</li>
+  <li><strong>Regras do protocolo → segurança.</strong> Sem elas, nenhum caso de dengue é classificado (subtriagem em 25/25).
+    Com elas, 25/25 grupos corretos e zero subtriagem. As perguntas obrigatórias de segurança e a confirmação de achados
+    também levam o diagnóstico de 43 para 46/50.</li>
+  <li><strong>LLM sozinho é inseguro.</strong> Sem anamnese, não descobre sinais de alarme (que nunca aparecem no relato):
+    subtriou 19 dos 25 casos de dengue e todos os casos dos grupos C e D, e propôs nível de cuidado abaixo do necessário
+    em 20 casos. Mesmo com os dados completos, o raciocínio do LLM não melhora (25/50) e ainda propôs antibiótico 3 vezes.</li>
+  <li><strong>LLM + verificador → condutas mais completas, sem perder segurança.</strong> O sistema completo mantém o
+    desempenho da configuração 3 e acrescenta, em média, 2,3 condutas verificadas por caso (antitérmico em 33 casos,
+    orientação sobre sinais de alarme em 18, exames específicos em 24), além da explicação em linguagem natural. O custo
+    é tempo: 92 s por caso contra 11 s.</li>
+</ul>
+<p>Conclusão para a pergunta de pesquisa: os paradigmas são complementares e nenhum basta sozinho. O probabilístico
+  decide o diagnóstico e o que perguntar, o simbólico garante a segurança e a classificação, e o LLM faz a ponte com a
+  linguagem do paciente e enriquece as condutas e a explicação, mas só é seguro sob verificação simbólica.</p>
+
 <h2 id="cronograma">10. Cronograma e status</h2>
 <div class="table-wrap"><table>
   <thead><tr><th>#</th><th>Etapa</th><th>Status</th></tr></thead>
@@ -459,8 +492,8 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>9</td><td>Interface em Streamlit: relato, anamnese em chat, probabilidades e conclusão com rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
-    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge todo">próximo</span></td></tr>
-    <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">próximo</span></td></tr>
     <tr><td>12</td><td>Relatório e slides (com 2 a 3 dias de folga)</td><td><span class="badge todo">a fazer</span></td></tr>
   </tbody>
 </table></div>
@@ -475,6 +508,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 │   ├── anamnesis.py        # ciclo de perguntas: protocolo + Rede Bayesiana, paciente simulado
 │   ├── coordinator.py      # pipeline completo, resolução de conflitos, rastro e explicação
 │   ├── app.py              # interface Streamlit
+│   ├── experiment.py       # ablação: 5 configurações, métricas contra o gabarito, IC95%
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
@@ -482,6 +516,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 │       └── interviewer.py  # extração do relato, formulação de perguntas, interpretação de respostas
 ├── tests/                  # testes automatizados (LLM simulado, sem depender do Ollama)
 ├── data/cases.json         # 50 casos com gabarito e narrativa (versionado)
+├── results/                # saída do experimento: resumo (CSV), resultados por caso e respostas do LLM em cache
 └── docs/plano.html         # este documento</code></pre>
 
 <h3>Como executar</h3>
@@ -491,7 +526,8 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 ollama pull qwen2.5:7b                     # LLM local
 python -m arbomas.cases                    # regenera os casos (zera as narrativas)
 python -m arbomas.narratives               # escreve as narrativas com o LLM
-streamlit run src/arbomas/app.py           # interface</code></pre>
+streamlit run src/arbomas/app.py           # interface
+python -m arbomas.experiment               # ablação (~2h40 em CPU; retoma do cache)</code></pre>
 
 <h3>Interface</h3>
 <p>O relato é digitado livremente ou escolhido entre os 50 casos. A anamnese acontece em forma de chat: cada pergunta
@@ -521,7 +557,7 @@ streamlit run src/arbomas/app.py           # interface</code></pre>
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 9.</footer>
+  etapa 10.</footer>
 </main>
 </body>
 </html>
