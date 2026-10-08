@@ -142,3 +142,9 @@ def test_every_question_source_has_trace_label() -> None:
     from arbomas.coordinator import SOURCE_LABELS
 
     assert set(SOURCE_LABELS) == set(QuestionSource)
+
+
+def test_disagreement_message_names_both_probabilities(bayes: BayesianAgent) -> None:
+    conflict = _decide(bayes, INFLUENZA, _proposal(Disease.COVID19)).conflicts[0]
+    assert conflict.description.startswith("Divergência no diagnóstico: o LLM sugeriu COVID-19, mas, ")
+    assert "O sistema adota influenza (" in conflict.description

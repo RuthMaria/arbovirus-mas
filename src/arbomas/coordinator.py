@@ -114,9 +114,10 @@ def _conflicts(
         conflicts.append(
             Conflict(
                 ConflictKind.DIAGNOSIS_DISAGREEMENT,
-                f"O LLM indicou {DISEASE_LABELS[llm_top]} ({_percent(posterior[llm_top])} pela Rede "
-                f"Bayesiana); prevalece a Rede Bayesiana: {DISEASE_LABELS[diagnosis]} "
-                f"({_percent(posterior[diagnosis])}).",
+                f"Divergência no diagnóstico: o LLM sugeriu {DISEASE_LABELS[llm_top]}, mas, pelas evidências "
+                f"do caso, a Rede Bayesiana estima só {_percent(posterior[llm_top])} de chance para essa "
+                f"doença. O sistema adota {DISEASE_LABELS[diagnosis]} ({_percent(posterior[diagnosis])}), "
+                "porque as probabilidades da rede são calculadas a partir dos achados.",
             )
         )
     if manage_as_dengue and diagnosis is not Disease.DENGUE:
