@@ -41,6 +41,8 @@ from arbomas.llm import OllamaLLM
 
 ACCENT_COLOR = "#2a78d6"
 CONTEXT_COLOR = "#a3a29c"
+# Cor do rótulo de valor por tema: branco no escuro, tinta escura no claro
+LABEL_COLORS = {"dark": "#ffffff", "light": "#1f2328"}
 ANSWER_LABELS = {True: "Sim", False: "Não", None: "Não sei"}
 SOURCE_CAPTIONS = {
     QuestionSource.PROTOCOL: "Protocolo: achado necessário para a classificação de risco da dengue.",
@@ -104,7 +106,8 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
         color=alt.condition("datum.líder", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
         tooltip=[alt.Tooltip("doença:N"), alt.Tooltip("probabilidade:Q", format=".1%")],
     )
-    labels = base.mark_text(align="left", dx=6, fontWeight="bold").encode(text="rótulo:N")
+    label_color = LABEL_COLORS["dark" if st.context.theme.type == "dark" else "light"]
+    labels = base.mark_text(align="left", dx=6, fontWeight="bold", color=label_color).encode(text="rótulo:N")
     chart: alt.LayerChart = (bars + labels).properties(height=190)
     return chart
 
