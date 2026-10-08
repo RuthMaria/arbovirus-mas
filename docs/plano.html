@@ -75,6 +75,7 @@
   figure { margin: 18px 0; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
   figure svg { width: 100%; height: auto; display: block; }
   figcaption { font-size: .88rem; color: var(--muted); margin-top: 10px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 6px; background: #fcfcfb; }
   .svg-text { fill: var(--text); font: 600 13px system-ui, sans-serif; }
   .svg-sub { fill: var(--muted); font: 11px system-ui, sans-serif; }
   .svg-box { fill: var(--surface-2); stroke-width: 2; }
@@ -340,7 +341,7 @@
 </div>
 <p>A anamnese guiada parte só da queixa inicial (35/50) e chega a <strong>46/50 com 2 a 3 perguntas diagnósticas por
   caso</strong>, um resultado melhor do que o da Rede Bayesiana conhecendo todos os sintomas (45/50): perguntar o certo
-  vale mais do que saber tudo. Os erros restantes são confusões entre influenza e COVID-19. Nessas medições o paciente
+  vale mais do que saber tudo. Os erros restantes são COVID-19 atípica (sem sintomas respiratórios) diagnosticada como dengue e confusões entre influenza e COVID-19. Nessas medições o paciente
   simulado responde a partir do gabarito, o que isola o efeito da política de perguntas; o erro do LLM na conversa é
   medido à parte.</p>
 <div class="table-wrap"><table>
@@ -373,7 +374,7 @@
   </tbody>
 </table></div>
 <p>Com a confirmação, o sistema atinge o mesmo resultado obtido partindo do gabarito (46/50): os erros de extração que
-  importavam foram neutralizados. Os 4 erros restantes são confusões entre influenza e COVID-19, limitação da Rede
+  importavam foram neutralizados. Os 4 erros restantes — 2 casos de COVID-19 atípica diagnosticados como dengue e 2 confusões entre influenza e COVID-19 — são limitação da Rede
   Bayesiana e não do LLM.</p>
 
 <h3>Agente neuro-simbólico: o que o LLM propõe sozinho e o que o verificador barra</h3>
@@ -472,6 +473,28 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     orientação sobre sinais de alarme em 18, exames específicos em 24), além da explicação em linguagem natural. O custo
     é tempo: 92 s por caso contra 11 s.</li>
 </ul>
+<h3>Figuras</h3>
+<figure>
+  <img src="../results/figures/1_acerto_diagnostico.svg" alt="Figura 2">
+  <figcaption>Figura 2. Acerto do diagnóstico com intervalo de confiança de 95%. Os intervalos das configurações só com LLM não se sobrepõem aos das configurações com Rede Bayesiana.</figcaption>
+</figure>
+<figure>
+  <img src="../results/figures/2_seguranca.svg" alt="Figura 3">
+  <figcaption>Figura 3. Segurança. Só as configurações com o protocolo eliminam a subtriagem. Condutas inseguras aparecem apenas quando o LLM recomenda sem verificação; a Rede Bayesiana sozinha não tem condutas inseguras porque não recomenda conduta alguma.</figcaption>
+</figure>
+<figure>
+  <img src="../results/figures/3_matrizes_confusao.svg" alt="Figura 4">
+  <figcaption>Figura 4. Matrizes de confusão. Sozinho, o LLM nunca diagnostica zika e confunde COVID-19 com dengue em 6 casos. O sistema completo erra só 4 casos: 2 de COVID-19 atípica (sem sintomas respiratórios) tomados por dengue e 2 trocas entre influenza e COVID-19.</figcaption>
+</figure>
+<figure>
+  <img src="../results/figures/4_acerto_por_perguntas.svg" alt="Figura 5">
+  <figcaption>Figura 5. Acerto em função do limite de perguntas diagnósticas. No sistema com protocolo e confirmação, duas perguntas da Rede Bayesiana já levam o acerto a 90% (o máximo é 92%); protocolo e confirmação somam de 6 a 12 pontos percentuais sobre a Rede Bayesiana sozinha em todos os orçamentos.</figcaption>
+</figure>
+<figure>
+  <img src="../results/figures/5_rejeicoes_verificador.svg" alt="Figura 6">
+  <figcaption>Figura 6. Afirmações do LLM rejeitadas pelo verificador nos 50 casos do sistema completo. Os números diferem levemente da avaliação da etapa 7 porque aqui a anamnese parte da extração real do LLM, e não do gabarito.</figcaption>
+</figure>
+
 <p>Conclusão para a pergunta de pesquisa: os paradigmas são complementares e nenhum basta sozinho. O probabilístico
   decide o diagnóstico e o que perguntar, o simbólico garante a segurança e a classificação, e o LLM faz a ponte com a
   linguagem do paciente e enriquece as condutas e a explicação, mas só é seguro sob verificação simbólica.</p>
@@ -493,8 +516,8 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     <tr><td>9</td><td>Interface em Streamlit: relato, anamnese em chat, probabilidades e conclusão com rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
     <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge done">concluído</span></td></tr>
-    <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge todo">próximo</span></td></tr>
-    <tr><td>12</td><td>Relatório e slides (com 2 a 3 dias de folga)</td><td><span class="badge todo">a fazer</span></td></tr>
+    <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>12</td><td>Relatório e slides (com 2 a 3 dias de folga)</td><td><span class="badge todo">próximo</span></td></tr>
   </tbody>
 </table></div>
 
@@ -509,6 +532,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 │   ├── coordinator.py      # pipeline completo, resolução de conflitos, rastro e explicação
 │   ├── app.py              # interface Streamlit
 │   ├── experiment.py       # ablação: 5 configurações, métricas contra o gabarito, IC95%
+│   ├── figures.py          # figuras da análise (PNG e SVG em results/figures)
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
 │       ├── rules.py        # protocolo da dengue: regras R1–R10 e condutas
@@ -521,13 +545,14 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 
 <h3>Como executar</h3>
 <pre><code>python -m venv .venv
-.venv/Scripts/python -m pip install -e ".[dev,ui]"
+.venv/Scripts/python -m pip install -e ".[dev,ui,analysis]"
 .venv/Scripts/pytest                       # testes
 ollama pull qwen2.5:7b                     # LLM local
 python -m arbomas.cases                    # regenera os casos (zera as narrativas)
 python -m arbomas.narratives               # escreve as narrativas com o LLM
 streamlit run src/arbomas/app.py           # interface
-python -m arbomas.experiment               # ablação (~2h40 em CPU; retoma do cache)</code></pre>
+python -m arbomas.experiment               # ablação (~2h40 em CPU; retoma do cache)
+python -m arbomas.figures                  # figuras da análise (a partir de results/)</code></pre>
 
 <h3>Interface</h3>
 <p>O relato é digitado livremente ou escolhido entre os 50 casos. A anamnese acontece em forma de chat: cada pergunta
@@ -557,7 +582,7 @@ python -m arbomas.experiment               # ablação (~2h40 em CPU; retoma do 
 </ul>
 
 <footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 10.</footer>
+  etapa 11.</footer>
 </main>
 </body>
 </html>
