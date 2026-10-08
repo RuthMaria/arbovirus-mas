@@ -1,0 +1,601 @@
+{
+  "dengue_group_a-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "coryza": true
+      },
+      "fever_days": 4,
+      "age": 23
+    },
+    "seconds": 41.05553317070007
+  },
+  "dengue_group_a-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "headache": true
+      },
+      "fever_days": 5,
+      "age": 38
+    },
+    "seconds": 12.466062068939209
+  },
+  "dengue_group_a-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "pruritus": true,
+        "anosmia": true,
+        "myalgia": true,
+        "headache": true
+      },
+      "fever_days": 4,
+      "age": 18
+    },
+    "seconds": 13.449576616287231
+  },
+  "dengue_group_a-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "headache": true
+      },
+      "fever_days": 2,
+      "age": 37
+    },
+    "seconds": 9.83975625038147
+  },
+  "dengue_group_a-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 4,
+      "age": 39
+    },
+    "seconds": 9.653817415237427
+  },
+  "dengue_group_b_skin_bleeding-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "pruritus": true,
+        "myalgia": true,
+        "coryza": true
+      },
+      "fever_days": 5,
+      "age": 52
+    },
+    "seconds": 10.31358551979065
+  },
+  "dengue_group_b_skin_bleeding-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "anosmia": true
+      },
+      "fever_days": 2,
+      "age": 40
+    },
+    "seconds": 9.07088828086853
+  },
+  "dengue_group_b_skin_bleeding-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "retro_orbital_pain": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 5,
+      "age": 18
+    },
+    "seconds": 11.415006399154663
+  },
+  "dengue_group_b_skin_bleeding-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": 4,
+      "age": 32
+    },
+    "seconds": 10.679407119750977
+  },
+  "dengue_group_b_skin_bleeding-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "headache": true
+      },
+      "fever_days": 3,
+      "age": 45
+    },
+    "seconds": 9.72623062133789
+  },
+  "dengue_group_b_elderly-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 2,
+      "age": 75
+    },
+    "seconds": 10.300467014312744
+  },
+  "dengue_group_b_elderly-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 4,
+      "age": 83
+    },
+    "seconds": 9.730212688446045
+  },
+  "dengue_group_b_elderly-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "nausea_vomiting": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": 4,
+      "age": 83
+    },
+    "seconds": 11.236555814743042
+  },
+  "dengue_group_b_elderly-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "retro_orbital_pain": true
+      },
+      "fever_days": 1,
+      "age": 66
+    },
+    "seconds": 10.369767904281616
+  },
+  "dengue_group_b_elderly-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "nausea_vomiting": true,
+        "myalgia": true
+      },
+      "fever_days": 3,
+      "age": 68
+    },
+    "seconds": 10.780936002731323
+  },
+  "dengue_group_c-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true
+      },
+      "fever_days": 7,
+      "age": 18
+    },
+    "seconds": 9.846895933151245
+  },
+  "dengue_group_c-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "joint_swelling": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": 5,
+      "age": 32
+    },
+    "seconds": 12.589776754379272
+  },
+  "dengue_group_c-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "headache": true
+      },
+      "fever_days": 5,
+      "age": 55
+    },
+    "seconds": 10.380268335342407
+  },
+  "dengue_group_c-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "headache": true,
+        "nausea_vomiting": true,
+        "anosmia": true
+      },
+      "fever_days": 6,
+      "age": 25
+    },
+    "seconds": 13.215407133102417
+  },
+  "dengue_group_c-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true
+      },
+      "fever_days": 7,
+      "age": 20
+    },
+    "seconds": 8.55868411064148
+  },
+  "dengue_group_d-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "joint_swelling": true,
+        "headache": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 7,
+      "age": 35
+    },
+    "seconds": 12.81867241859436
+  },
+  "dengue_group_d-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 4,
+      "age": 49
+    },
+    "seconds": 12.52610445022583
+  },
+  "dengue_group_d-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "retro_orbital_pain": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": 4,
+      "age": 37
+    },
+    "seconds": 11.154437065124512
+  },
+  "dengue_group_d-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "myalgia": true
+      },
+      "fever_days": 7,
+      "age": 36
+    },
+    "seconds": 10.35910177230835
+  },
+  "dengue_group_d-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "intense_arthralgia": true,
+        "headache": true
+      },
+      "fever_days": 4,
+      "age": 34
+    },
+    "seconds": 13.328342914581299
+  },
+  "zika_typical-01": {
+    "value": {
+      "findings": {
+        "pruritus": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": null,
+      "age": 20
+    },
+    "seconds": 10.566890478134155
+  },
+  "zika_typical-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "pruritus": true
+      },
+      "fever_days": 1,
+      "age": 21
+    },
+    "seconds": 8.247357606887817
+  },
+  "zika_typical-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true
+      },
+      "fever_days": 3,
+      "age": 20
+    },
+    "seconds": 9.246517419815063
+  },
+  "zika_typical-04": {
+    "value": {
+      "findings": {
+        "rash": true,
+        "headache": true
+      },
+      "fever_days": null,
+      "age": 45
+    },
+    "seconds": 8.83885383605957
+  },
+  "zika_typical-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "lymphadenopathy": true
+      },
+      "fever_days": 3,
+      "age": 57
+    },
+    "seconds": 10.096090078353882
+  },
+  "chikungunya_typical-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "joint_swelling": true,
+        "intense_arthralgia": true,
+        "headache": true
+      },
+      "fever_days": 5,
+      "age": 25
+    },
+    "seconds": 11.336131811141968
+  },
+  "chikungunya_typical-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "joint_swelling": true
+      },
+      "fever_days": 3,
+      "age": 28
+    },
+    "seconds": 8.7006676197052
+  },
+  "chikungunya_typical-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "joint_swelling": true,
+        "intense_arthralgia": true
+      },
+      "fever_days": 5,
+      "age": 38
+    },
+    "seconds": 11.454012632369995
+  },
+  "chikungunya_typical-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "intense_arthralgia": true,
+        "headache": true
+      },
+      "fever_days": 4,
+      "age": 46
+    },
+    "seconds": 11.452523469924927
+  },
+  "chikungunya_typical-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "rash": true,
+        "joint_swelling": true
+      },
+      "fever_days": 4,
+      "age": 50
+    },
+    "seconds": 10.90569019317627
+  },
+  "influenza_typical-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true
+      },
+      "fever_days": 4,
+      "age": 30
+    },
+    "seconds": 8.111377000808716
+  },
+  "influenza_typical-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true,
+        "myalgia": true
+      },
+      "fever_days": 2,
+      "age": 19
+    },
+    "seconds": 10.096654415130615
+  },
+  "influenza_typical-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true
+      },
+      "fever_days": 2,
+      "age": 54
+    },
+    "seconds": 8.084379196166992
+  },
+  "influenza_typical-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "myalgia": true,
+        "headache": true,
+        "dyspnea": true
+      },
+      "fever_days": 1,
+      "age": 36
+    },
+    "seconds": 10.89917516708374
+  },
+  "influenza_typical-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "joint_swelling": true,
+        "lymphadenopathy": true,
+        "coryza": true
+      },
+      "fever_days": 4,
+      "age": 56
+    },
+    "seconds": 13.291918516159058
+  },
+  "covid19_typical-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "pruritus": true
+      },
+      "fever_days": 2,
+      "age": 25
+    },
+    "seconds": 8.533003568649292
+  },
+  "covid19_typical-02": {
+    "value": {
+      "findings": {
+        "myalgia": true,
+        "headache": true
+      },
+      "fever_days": null,
+      "age": 49
+    },
+    "seconds": 8.516294956207275
+  },
+  "covid19_typical-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true
+      },
+      "fever_days": 3,
+      "age": 23
+    },
+    "seconds": 8.132994413375854
+  },
+  "covid19_typical-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "cough": true
+      },
+      "fever_days": 2,
+      "age": 46
+    },
+    "seconds": 8.314637184143066
+  },
+  "covid19_typical-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "sore_throat": true,
+        "lymphadenopathy": true,
+        "dyspnea": true
+      },
+      "fever_days": 2,
+      "age": 31
+    },
+    "seconds": 11.891252279281616
+  },
+  "covid19_atypical-01": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "headache": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 1,
+      "age": 26
+    },
+    "seconds": 10.287731170654297
+  },
+  "covid19_atypical-02": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "headache": true,
+        "anosmia": true
+      },
+      "fever_days": 7,
+      "age": 42
+    },
+    "seconds": 10.700172901153564
+  },
+  "covid19_atypical-03": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "anosmia": true
+      },
+      "fever_days": 3,
+      "age": 36
+    },
+    "seconds": 9.339699983596802
+  },
+  "covid19_atypical-04": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "anosmia": true
+      },
+      "fever_days": 4,
+      "age": 39
+    },
+    "seconds": 9.381088495254517
+  },
+  "covid19_atypical-05": {
+    "value": {
+      "findings": {
+        "fever": true,
+        "headache": true,
+        "nausea_vomiting": true
+      },
+      "fever_days": 1,
+      "age": 39
+    },
+    "seconds": 11.555152416229248
+  }
+}

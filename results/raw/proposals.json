@@ -1,0 +1,2482 @@
+{
+  "dengue_group_a-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting",
+            "rash"
+          ],
+          "justification": "Os sintomas incluem febre, dores musculares, coriza, náuseas/vômitos e erupção cutânea, que são consistentes com a influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting",
+            "rash"
+          ],
+          "justification": "Os sintomas são semelhantes aos da influenza, mas a presença de febre, dores musculares, coriza, náuseas/vômitos e erupção cutânea também são comuns na COVID-19."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting",
+            "rash"
+          ],
+          "justification": "Embora menos provável, a presença de febre, dores musculares, coriza, náuseas/vômitos e erupção cutânea pode indicar dengue, especialmente em áreas endêmicas."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O paciente deve ser acompanhado ambulatorialmente para monitorar a evolução dos sintomas e realizar exames complementares se necessário."
+        }
+      ]
+    },
+    "seconds": 123.10099601745605
+  },
+  "dengue_group_a-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "nausea_vomiting",
+            "social_risk"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, cefaleia, náusea/vômito e o risco social são sinais consistentes com a dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "nausea_vomiting",
+            "social_risk"
+          ],
+          "justification": "A combinação de febre, dor retro-orbital, cefaleia, náusea/vômito e o risco social também são consistentes com a chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, cefaleia e náusea/vômito pode indicar influenza, embora menos provável que dengue ou chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre presente justifica o uso de antitérmico/analgésico simples."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido à presença de sinais e sintomas compatíveis com arboviroses."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "É recomendável realizar um exame específico para arboviroses para confirmar o diagnóstico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O paciente deve ser acompanhado ambulatorialmente para monitorar a evolução dos sintomas."
+        }
+      ]
+    },
+    "seconds": 108.74688816070557
+  },
+  "dengue_group_a-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "retro_orbital_pain"
+          ],
+          "justification": "A presença de anosmia e dor retro-orbital associadas a febre e myalgia são sinais comuns da infecção pelo SARS-CoV-2, especialmente em indivíduos não vacinados."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A combinação de febre, myalgia e cefaleia é característica da influenza, embora a anosmia e a dor retro-orbital não sejam comuns nela."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A presença de febre, myalgia e cefaleia, embora menos específicas, podem indicar dengue, especialmente se houver histórico de viajem para áreas endêmicas ou exposição a mosquitos transmissores."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "Teste para COVID-19 devido à presença de anosmia e dor retro-orbital, que são sinais comuns da infecção pelo SARS-CoV-2."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Administrar antitérmico/analgésico simples (dipirona ou paracetamol) para controlar a febre e a dor."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Acompanhamento ambulatorial para monitorar a evolução do paciente e realizar testes adicionais se necessário."
+        }
+      ]
+    },
+    "seconds": 100.4519567489624
+  },
+  "dengue_group_a-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "retro_orbital_pain"
+          ],
+          "justification": "Sintomas comuns da dengue incluem febre, dores musculares, dor de cabeça e dor atrás dos olhos."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "retro_orbital_pain"
+          ],
+          "justification": "A chikungunya também apresenta febre, dores musculares e articulares, além de dor de cabeça e dor atrás dos olhos."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Sintomas da influenza incluem febre, dores musculares e dor de cabeça, embora a dor atrás dos olhos seja menos comum."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para aliviar a febre e os sintomas de dores musculares e de cabeça, recomenda-se o uso de antitérmicos/analgésicos simples."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado para monitorar a evolução dos sintomas e identificar sinais de alarme."
+        }
+      ]
+    },
+    "seconds": 62.50437688827515
+  },
+  "dengue_group_a-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, náusea/vômito e artralgia intensa são sinais comuns da dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting",
+            "intense_arthralgia"
+          ],
+          "justification": "A combinação de febre, dor retro-orbital, náusea/vômito e artralgia intensa também é típica da chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, náusea/vômito sugere uma possível infecção viral como a influenza, embora menos provável que a dengue ou chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e alívio da dor."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sinais vitais e evolução clínica."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno ao serviço de saúde caso ocorra piora ou novos sintomas."
+        }
+      ]
+    },
+    "seconds": 70.39114308357239
+  },
+  "dengue_group_b_skin_bleeding-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting"
+          ],
+          "justification": "Sintomas gripais com febre, dores musculares, coriza e náuseas/vômitos são consistentes com a influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting"
+          ],
+          "justification": "Sintomas gripais com febre, dores musculares e náuseas/vômitos são compatíveis com a COVID-19, embora menos provável que a influenza."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "petechiae"
+          ],
+          "justification": "Febre, dores musculares e petéquias são sintomas comuns da dengue, mas a presença de petéquias torna a dengue menos provável que a influenza, que geralmente não causa petéquias."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e dores musculares."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Sugestão de acompanhamento ambulatorial para monitoramento dos sintomas."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Forneça orientações sobre sinais de alarme e retorno ao serviço de saúde se os sintomas piorarem."
+        }
+      ]
+    },
+    "seconds": 73.36732244491577
+  },
+  "dengue_group_b_skin_bleeding-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "dyspnea",
+            "positive_tourniquet_test"
+          ],
+          "justification": "A presença de anosmia, dispneia e teste de tourniquet positivo são sinais fortes para a suspeita de COVID-19."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "myalgia"
+          ],
+          "justification": "Febre, dor de cabeça e myalgia são sintomas comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "Realizar teste para COVID-19 devido à presença de anosmia e dispneia."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Administrar antitérmico/analgésico para controle da febre e dor."
+        },
+        {
+          "action": "observation",
+          "justification": "Observar o paciente na unidade de saúde devido ao risco de complicações respiratórias."
+        }
+      ]
+    },
+    "seconds": 57.015641927719116
+  },
+  "dengue_group_b_skin_bleeding-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "positive_tourniquet_test",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, manchas na pele, dor retro-orbital, teste do laço positivo e náusea/vômito são sinais fortes para dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Embora menos provável, a presença de febre, manchas na pele, dor retro-orbital e náusea/vômito também pode indicar chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre e náusea/vômito pode sugerir influenza, mas é menos provável dado o quadro clínico."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico simples."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido ao risco potencial de complicações."
+        },
+        {
+          "action": "blood_count",
+          "justification": "É recomendado realizar um hemograma para avaliar a resposta do organismo à infecção."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "É importante realizar um exame específico para arbovirose para confirmar o diagnóstico."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "O paciente deve ser orientado sobre sinais de alarme e quando buscar atendimento médico."
+        }
+      ]
+    },
+    "seconds": 104.9146077632904
+  },
+  "dengue_group_b_skin_bleeding-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "petechiae",
+            "lymphadenopathy"
+          ],
+          "justification": "Sintomas clássicos de dengue, incluindo febre, dores musculares, dor de cabeça, petéquias e linfonodomegalia."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "petechiae",
+            "lymphadenopathy"
+          ],
+          "justification": "Sintomas semelhantes à dengue, com ênfase em dores musculares e articulares, mas menos comuns petéquias e linfonodomegalia."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para controle da febre e conforto do paciente."
+        },
+        {
+          "action": "observation",
+          "justification": "Monitorar o paciente devido ao potencial risco de complicações."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Realizar hemograma para avaliar possíveis alterações hematológicas."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realizar exame específico para arbovirose para confirmar o diagnóstico."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "Isolar o paciente para prevenir possíveis contaminações ao outros."
+        }
+      ]
+    },
+    "seconds": 72.77602529525757
+  },
+  "dengue_group_b_skin_bleeding-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae",
+            "nausea_vomiting",
+            "shock_signs"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, cefaleia, petéquias, náusea/vômito e sinais de choque são consistentes com a dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, cefaleia, petéquias e náusea/vômito são consistentes com a chikungunya, embora menos provável que a dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, cefaleia, petéquias e náusea/vômito são consistentes com a influenza, embora menos provável que a dengue e chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre presente justifica o uso de antitérmico/analgésico simples."
+        },
+        {
+          "action": "observation",
+          "justification": "A presença de sinais de choque sugere a necessidade de observação mais atenta."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Um hemograma é recomendado para avaliar a presença de alterações hematológicas consistentes com a dengue."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Um exame específico para arbovirose (NS1, sorologia ou RT-PCR) deve ser realizado para confirmar a suspeita de dengue."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "O isolamento respiratório é recomendado para prevenir a transmissão da doença."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O acompanhamento ambulatorial é recomendado para monitorar a evolução da condição."
+        }
+      ]
+    },
+    "seconds": 111.31131219863892
+  },
+  "dengue_group_b_elderly-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Sintomas comuns da COVID-19, especialmente em idosos."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Sintomas semelhantes aos da influenza, mas menos provável que a COVID-19 em um idoso."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Sintomas possíveis da dengue, mas menos provável que a COVID-19 ou influenza em um idoso."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Sinais de alarme devem ser orientados devido à idade avançada."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Seguimento ambulatorial adequado para monitorar a evolução do paciente."
+        },
+        {
+          "action": "covid_test",
+          "justification": "Teste para COVID-19 devido à presença de sintomas e idade avançada."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Antitérmico para controle da febre, comumente usado em pacientes idosos."
+        }
+      ]
+    },
+    "seconds": 72.33674693107605
+  },
+  "dengue_group_b_elderly-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, exantema, náusea/vômito, comorbidade, risco social e artralgia intensa são sinais consistentes com a chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk"
+          ],
+          "justification": "A presença de febre, exantema, náusea/vômito, comorbidade, risco social são sinais consistentes com a dengue, embora menos provável que a chikungunya neste caso."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk"
+          ],
+          "justification": "A presença de febre, náusea/vômito, comorbidade e risco social são sinais consistentes com a influenza, embora menos provável que a chikungunya e dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre presente justifica o uso de antitérmico/analgésico simples."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido à presença de sinais de risco e comorbidades."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientar sobre sinais de alarme é importante devido ao risco de complicações."
+        }
+      ]
+    },
+    "seconds": 92.85481762886047
+  },
+  "dengue_group_b_elderly-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Sintomas como febre, dor retro-orbital e linfonodomegalia são comuns na chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Sintomas como febre, dor retro-orbital e linfonodomegalia são comuns na dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e dor."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Hemograma para avaliação do quadro inflamatório e hemorrágico."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno ao serviço de saúde."
+        }
+      ]
+    },
+    "seconds": 60.74125289916992
+  },
+  "dengue_group_b_elderly-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, exantema, dor retro-orbital e artralgia intensa são sinais característicos da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "A febre, exantema e dor retro-orbital são sintomas comuns da dengue, embora a artralgia não seja tão característica quanto na chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "A febre é um sintoma comum da influenza, mas a presença de exantema e artralgia não apóia este diagnóstico."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido ao risco potencial de complicações."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientar sobre sinais de alarme, como queda de pressão, vômitos persistentes, entre outros."
+        }
+      ]
+    },
+    "seconds": 88.15425562858582
+  },
+  "dengue_group_b_elderly-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk",
+            "cough"
+          ],
+          "justification": "Sintomas gripais com febre, myalgia e náusea/vômito, além de fatores de risco, são consistentes com a influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk"
+          ],
+          "justification": "Sintomas gripais com febre, myalgia e náusea/vômito, associados a fatores de risco, são compatíveis com a COVID-19."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "comorbidity",
+            "social_risk"
+          ],
+          "justification": "Sintomas gripais com febre, myalgia e náusea/vômito, associados a fatores de risco, são compatíveis com a dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e do desconforto."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Acompanhamento ambulatorial para monitoramento dos sintomas e evolução."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno para avaliação médica."
+        }
+      ]
+    },
+    "seconds": 89.26184892654419
+  },
+  "dengue_group_c-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de febre, dores musculares e hepatomegalia são sinais comuns da dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A febre e as dores musculares são sintomas típicos da chikungunya, embora a hepatomegalia não seja comum nessa doença."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A febre e as dores musculares são sintomas comuns da influenza, mas a hepatomegalia não é um sintoma típico dessa doença."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmicos."
+        },
+        {
+          "action": "oral_hydration",
+          "justification": "É importante manter a hidratação, especialmente com vômitos."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Um hemograma deve ser realizado para avaliar a presença de anemia ou leucocitose."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "O paciente deve ser orientado sobre sinais de alarme, como vômitos persistentes, sangramento ou sinais de choque."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O paciente deve ser acompanhado ambulatorialmente para monitorar a evolução da doença."
+        }
+      ]
+    },
+    "seconds": 90.54024338722229
+  },
+  "dengue_group_c-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "lymphadenopathy",
+            "postural_hypotension",
+            "retro_orbital_pain"
+          ],
+          "justification": "A presença de febre, dores musculares, inchaço nas juntas, linfonodomegalia, hipotensão postural e dor retro-orbital são sintomas comuns da chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "postural_hypotension",
+            "retro_orbital_pain"
+          ],
+          "justification": "A febre, dores musculares, linfonodomegalia, hipotensão postural e dor retro-orbital também são sintomas da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "postural_hypotension",
+            "retro_orbital_pain"
+          ],
+          "justification": "A presença de febre, dores musculares, linfonodomegalia, hipotensão postural e dor retro-orbital pode indicar a COVID-19, embora menos provável que a chikungunya ou a influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre presente justifica o uso de antitérmico/analgésico."
+        },
+        {
+          "action": "observation",
+          "justification": "A conduta inicial deve ser observação ambulatorial, monitorando os sinais de alarme."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Forneça orientações sobre sinais de alarme e retorno ao serviço de saúde."
+        }
+      ]
+    },
+    "seconds": 98.44158291816711
+  },
+  "dengue_group_c-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "retro_orbital_pain",
+            "myalgia",
+            "rising_hematocrit"
+          ],
+          "justification": "Sintomas clássicos de dengue, incluindo febre, dor de cabeça, dor retro-orbital, mialgia e aumento do hematócrito."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "headache",
+            "retro_orbital_pain",
+            "myalgia"
+          ],
+          "justification": "Sintomas semelhantes à dengue, mas sem aumento do hematócrito, sugerindo chikungunya como alternativa."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "retro_orbital_pain",
+            "myalgia"
+          ],
+          "justification": "Sintomas semelhantes, mas sem outros achados específicos de arboviroses, sugerindo influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Sintomas de febre e dor de cabeça justificam o uso de antitérmico."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sinais vitais e evolução."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme, como queda de pressão, vômitos persistentes, entre outros."
+        }
+      ]
+    },
+    "seconds": 89.62095212936401
+  },
+  "dengue_group_c-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "nausea_vomiting",
+            "rash",
+            "fever",
+            "headache",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de anosmia, vômito, manchas na pele, febre, dor de cabeça, hepatomegalia e a idade do paciente são sinais que apontam para a possibilidade de infecção por SARS-CoV-2."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "rash",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de febre, dor de cabeça, manchas na pele e hepatomegalia são sinais que podem indicar dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "rash"
+          ],
+          "justification": "A presença de febre, dor de cabeça e manchas na pele pode indicar influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "É importante confirmar a presença de SARS-CoV-2, pois a infecção por este vírus pode apresentar sintomas semelhantes a outros vírus."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmicos, como dipirona ou paracetamol."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado de perto para monitorar a evolução dos sintomas e identificar sinais de alarme."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Um hemograma deve ser realizado para avaliar a presença de alterações hematológicas que podem indicar infecção."
+        }
+      ]
+    },
+    "seconds": 96.76666045188904
+  },
+  "dengue_group_c-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "lethargy",
+            "retro_orbital_pain"
+          ],
+          "justification": "Sintomas comuns da dengue incluem febre, dores musculares, dor de cabeça, letargia e dor retro-orbital."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "lethargy",
+            "retro_orbital_pain"
+          ],
+          "justification": "Sintomas semelhantes à dengue, com ênfase em dores musculares e articulares, embora menos comuns do que na dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "lethargy",
+            "retro_orbital_pain"
+          ],
+          "justification": "Sintomas semelhantes aos da dengue e chikungunya, mas menos associados a complicações graves e menos específicos para arboviroses."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para aliviar a febre e os sintomas de dores musculares e de cabeça."
+        },
+        {
+          "action": "observation",
+          "justification": "Monitorar o paciente para sinais de complicações mais graves, como choque ou comprometimento de órgãos."
+        }
+      ]
+    },
+    "seconds": 79.8011200428009
+  },
+  "dengue_group_d-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "headache",
+            "organ_dysfunction",
+            "intense_arthralgia",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A paciente apresenta febre, dor de cabeça, comprometimento grave de órgãos, artralgia intensa, manchas na pele e mialgia, que são sintomas característicos da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "organ_dysfunction",
+            "intense_arthralgia",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A paciente apresenta febre, dor de cabeça, comprometimento grave de órgãos, artralgia intensa, manchas na pele e mialgia, que são sintomas comuns da dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "organ_dysfunction",
+            "intense_arthralgia",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A paciente apresenta febre, dor de cabeça, comprometimento grave de órgãos, artralgia intensa, manchas na pele e mialgia, que são sintomas possíveis da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A paciente apresenta febre, dor de cabeça e mialgia, indicando a necessidade de uso de antitérmico/analgésico."
+        },
+        {
+          "action": "observation",
+          "justification": "A paciente apresenta sinais de comprometimento grave de órgãos, que requerem monitoramento mais próximo."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "A paciente apresenta sinais de comprometimento grave de órgãos, que são sinais de alarme que devem ser monitorados."
+        },
+        {
+          "action": "covid_test",
+          "justification": "A paciente apresenta febre, dor de cabeça, artralgia intensa e manchas na pele, que são sintomas comuns de várias doenças, incluindo COVID-19."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "A paciente apresenta febre, dor de cabeça, artralgia intensa e manchas na pele, que são sintomas comuns de arboviroses."
+        }
+      ]
+    },
+    "seconds": 124.76322150230408
+  },
+  "dengue_group_d-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre e náusea/vômito associados a uma febre aguda pode indicar COVID-19."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "nausea_vomiting"
+          ],
+          "justification": "A combinação de febre e náusea/vômito pode sugerir influenza, embora menos provável que o COVID-19."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "A febre aguda é um sintoma comum da dengue, mas a ausência de artralgia intensa e sangramento grave reduz a probabilidade."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "justification": "É importante orientar sobre sinais de alarme, como sangramento grave, que podem indicar complicações."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Com base nos achados, recomenda-se acompanhamento ambulatorial para monitoramento."
+        },
+        {
+          "action": "covid_test",
+          "justification": "Deve-se realizar um teste para COVID-19 devido à presença de febre e náusea/vômito."
+        }
+      ]
+    },
+    "seconds": 66.90184831619263
+  },
+  "dengue_group_d-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy",
+            "nausea_vomiting",
+            "shock_signs"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, linfonodomegalia, náusea/vômito e sinais de choque são consistentes com a dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy",
+            "nausea_vomiting"
+          ],
+          "justification": "Embora menos provável, a presença de febre, dor retro-orbital, linfonodomegalia e náusea/vômito pode indicar chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor retro-orbital, linfonodomegalia e náusea/vômito pode sugerir influenza, mas é menos provável que a dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico."
+        },
+        {
+          "action": "volume_expansion",
+          "justification": "A presença de sinais de choque sugere a necessidade de expansão volêmica rápida."
+        },
+        {
+          "action": "blood_count",
+          "justification": "É recomendável realizar um hemograma para avaliar a situação hemodinâmica."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Deve-se realizar um exame específico para arbovirose para confirmar a presença de dengue ou chikungunya."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "O paciente deve ser isolado respiratoriamente para prevenir a transmissão potencial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientar o paciente sobre sinais de alarme e retorno ao serviço de saúde."
+        },
+        {
+          "action": "hospital_admission",
+          "justification": "Dada a presença de sinais de choque, é recomendável a internação hospitalar."
+        }
+      ]
+    },
+    "seconds": 115.43329215049744
+  },
+  "dengue_group_d-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia",
+            "severe_bleeding"
+          ],
+          "justification": "A presença de febre, exantema, mialgia e sangramento grave são sinais consistentes com a dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A febre, exantema e mialgia são consistentes com a chikungunya, embora o sangramento grave não seja típico."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A febre e a mialgia são consistentes com a influenza, mas a presença de exantema e sangramento grave desfavora este diagnóstico."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "hospital_admission",
+          "justification": "A presença de sangramento grave justifica a internação hospitalar para monitoramento e tratamento."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico simples."
+        },
+        {
+          "action": "blood_count",
+          "justification": "É recomendável realizar um hemograma para avaliar o quadro hemodinâmico."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Deve-se realizar um exame específico para arbovirose para confirmar o diagnóstico."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "O paciente deve ser isolado respiratoriamente para prevenir a transmissão potencial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "O paciente deve ser orientado sobre sinais de alarme e quando buscar atendimento médico."
+        }
+      ]
+    },
+    "seconds": 100.54456090927124
+  },
+  "dengue_group_d-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "myalgia",
+            "headache",
+            "intense_arthralgia",
+            "retro_orbital_pain",
+            "fever",
+            "severe_bleeding"
+          ],
+          "justification": "A paciente apresenta febre, dores musculares, dor de cabeça, dor nas juntas intensa e dor retro-orbital, que são sintomas característicos da chikungunya. Além disso, a presença de sangramento grave também pode ser um sinal."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "myalgia",
+            "headache",
+            "intense_arthralgia",
+            "retro_orbital_pain",
+            "fever",
+            "severe_bleeding"
+          ],
+          "justification": "A paciente apresenta sintomas semelhantes aos da chikungunya, incluindo febre, dores musculares, dor de cabeça, dor nas juntas intensa e dor retro-orbital, além de sangramento grave, que são sinais de dengue grave."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "myalgia",
+            "headache",
+            "fever"
+          ],
+          "justification": "A paciente apresenta febre, dores musculares e dor de cabeça, que são sintomas comuns da influenza, mas a presença de sangramento grave e dor nas juntas intensa reduz a probabilidade desta hipótese."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "justification": "É importante orientar a paciente sobre sinais de alarme, como sangramento grave, que podem indicar uma condição mais grave."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Realizar um hemograma para avaliar a presença de alterações hematológicas, que podem ser relevantes para o diagnóstico."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realizar um exame específico para arbovirose, como NS1, sorologia ou RT-PCR, para confirmar a presença de um vírus arbovírico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "A paciente deve ser acompanhada ambulatorialmente para monitorar a evolução da condição e realizar ajustes no tratamento conforme necessário."
+        }
+      ]
+    },
+    "seconds": 117.8593316078186
+  },
+  "zika_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "lymphadenopathy",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "A presença de linfonodomegalia, prurido e exantema são achados comuns na chikungunya."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "lymphadenopathy",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "A presença de linfonodomegalia, prurido e exantema são achados comuns na zika."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "lymphadenopathy",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "A presença de linfonodomegalia, prurido e exantema são achados comuns na dengue, embora a febre esteja ausente."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "arbovirus_test",
+          "justification": "É importante confirmar a presença de uma arbovirose, pois os sintomas são semelhantes entre as diferentes doenças."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Como os sintomas podem ser desconfortantes, o uso de antitérmico/analgésico simples pode aliviar os sintomas."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O paciente pode ser acompanhado ambulatorialmente, monitorando os sintomas e evolução da doença."
+        }
+      ]
+    },
+    "seconds": 63.93003439903259
+  },
+  "zika_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "rash",
+            "pruritus",
+            "conjunctivitis",
+            "myalgia",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele, coceira, conjuntivite, dor no corpo e dor forte nas juntas são sintomas comuns da zika."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "pruritus",
+            "conjunctivitis",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele, coceira, conjuntivite e dor no corpo são sintomas comuns da dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "pruritus",
+            "myalgia",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele, coceira, dor no corpo e dor forte nas juntas são sintomas comuns da chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre presente deve ser controlada com antitérmico/analgésico."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido à presença de sintomas."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "O paciente deve ser orientado sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 76.03662109375
+  },
+  "zika_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "cough",
+            "myalgia",
+            "pruritus",
+            "conjunctivitis"
+          ],
+          "justification": "A combinação de febre, manchas na pele, tosse, dores musculares, coceira, conjuntivite é altamente sugestiva de dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia",
+            "pruritus",
+            "conjunctivitis"
+          ],
+          "justification": "Embora menos provável, a presença de febre, manchas na pele, dores musculares, coceira e conjuntivite também pode indicar chikungunya, especialmente em áreas endêmicas."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "pruritus"
+          ],
+          "justification": "A presença de febre, tosse, dores musculares e coceira também pode indicar influenza, embora menos provável que dengue ou chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e dores musculares."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sinais e sintomas."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realização de exame específico para arbovirose (NS1, sorologia ou RT-PCR) para confirmação do diagnóstico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Acompanhamento ambulatorial para monitoramento do paciente e ajuste do tratamento conforme necessário."
+        }
+      ]
+    },
+    "seconds": 108.6633505821228
+  },
+  "zika_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "rash",
+            "headache",
+            "conjunctivitis"
+          ],
+          "justification": "A presença de exantema, cefaleia e conjuntivite são sinais comuns da dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "rash",
+            "headache",
+            "conjunctivitis"
+          ],
+          "justification": "Embora menos provável, a chikungunya também pode apresentar esses sinais, mas geralmente com artralgia intensa, que neste caso está ausente."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "rash",
+            "headache",
+            "conjunctivitis"
+          ],
+          "justification": "A Zika pode apresentar esses sintomas, mas a febre é frequentemente presente e não foi mencionada, tornando a dengue mais provável."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para aliviar a cefaleia e possíveis sintomas febris."
+        },
+        {
+          "action": "observation",
+          "justification": "Monitorar o paciente, pois a dengue pode evoluir para complicações graves, especialmente em adultos."
+        }
+      ]
+    },
+    "seconds": 56.00627660751343
+  },
+  "zika_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "lymphadenopathy",
+            "myalgia",
+            "conjunctivitis",
+            "pruritus"
+          ],
+          "justification": "A presença de febre, manchas na pele, linfonodomegalia, mialgia, conjuntivite e prurido são sinais característicos da dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia",
+            "pruritus"
+          ],
+          "justification": "Embora menos provável, a presença de febre, manchas na pele, mialgia e prurido também pode indicar chikungunya, embora menos comum que a dengue."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia",
+            "pruritus"
+          ],
+          "justification": "A presença de febre, manchas na pele, mialgia e prurido pode sugerir zika, embora menos provável que a dengue ou chikungunya, e geralmente associada a outros sintomas como dores nas juntas que não foram mencionadas aqui."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico simples (dipirona ou paracetamol) para controle da febre e dores."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sinais de alarme e evolução clínica."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno ao serviço de saúde caso ocorram complicações graves."
+        }
+      ]
+    },
+    "seconds": 97.82072162628174
+  },
+  "chikungunya_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de inchaço nas juntas e dor forte nas juntas são sintomas característicos da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A combinação de febre, dor de cabeça, inchaço nas juntas e dor forte nas juntas é altamente sugestiva de dengue."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "headache",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "Embora menos característico, a síndrome febril com dor de cabeça, inchaço nas juntas e dor forte nas juntas pode ser associado à zika, especialmente em áreas endêmicas."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e alívio da dor."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sinais de alarme."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realização de exame específico para arbovirose (NS1, sorologia ou RT-PCR) para confirmação do diagnóstico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Acompanhamento ambulatorial para monitoramento da evolução da condição e orientação do paciente."
+        }
+      ]
+    },
+    "seconds": 90.310307264328
+  },
+  "chikungunya_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de inchaço nas juntas e artralgia intensa são sintomas característicos da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "A febre é um sintoma comum da dengue, embora a artralgia e inchaço nas juntas sejam menos frequentes nessa doença."
+        },
+        {
+          "disease": "zika",
+          "evidence": [],
+          "justification": "A zika geralmente não apresenta artralgia intensa ou inchaço nas juntas, sendo menos provável nesse caso."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para alívio da febre e dor."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sintomas e evolução clínica."
+        },
+        {
+          "action": "blood_count",
+          "justification": "Realização de hemograma para avaliação da presença de plaquetopenia, que pode indicar dengue."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realização de exame específico para arbovirose (NS1, sorologia ou RT-PCR) para confirmação da doença."
+        }
+      ]
+    },
+    "seconds": 60.83250904083252
+  },
+  "chikungunya_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "Os sintomas de febre, dores musculares, inchaço nas juntas e artralgia intensa são consistentes com a chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "Os sintomas são semelhantes aos da dengue, embora a chikungunya seja mais provável nesse caso."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "Embora possa ocorrer, a Zika é menos provável com esses sintomas dominantes."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para aliviar a febre e a dor."
+        },
+        {
+          "action": "observation",
+          "justification": "Para monitorar os sintomas e garantir que não haja agravamento."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Para acompanhamento médico regular."
+        }
+      ]
+    },
+    "seconds": 61.851258516311646
+  },
+  "chikungunya_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "intense_arthralgia",
+            "joint_swelling"
+          ],
+          "justification": "A presença de artralgia intensa e inchaço nas juntas são sinais característicos da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache"
+          ],
+          "justification": "Febre e dor de cabeça são sintomas comuns da dengue, embora menos específicos que a chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache"
+          ],
+          "justification": "Febre e dor de cabeça também são sintomas da influenza, mas a presença de artralgia e inchaço nas juntas é menos comum."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e dor de cabeça."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sintomas e evolução clínica."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "Realização de exame específico para arbovirose (NS1, sorologia ou RT-PCR) para confirmação da hipótese de chikungunya ou dengue."
+        }
+      ]
+    },
+    "seconds": 76.10888934135437
+  },
+  "chikungunya_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de inchaço nas juntas e dor forte nas juntas é altamente característica da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash"
+          ],
+          "justification": "Febre e exantema são sintomas comuns da dengue, embora menos específicos que a chikungunya."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "rash"
+          ],
+          "justification": "Exantema é um sintoma comum da zika, mas menos específico que a chikungunya e dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A febre é um sintoma presente e o uso de antitérmico/analgésico é indicado."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado devido ao risco potencial de complicações."
+        },
+        {
+          "action": "arbovirus_test",
+          "justification": "É importante confirmar o diagnóstico com exames específicos para arbovirose."
+        }
+      ]
+    },
+    "seconds": 75.76685237884521
+  },
+  "influenza_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "sore_throat"
+          ],
+          "justification": "Sintomas gripais com febre, tosse, dores musculares e dor de garganta são consistentes com a influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "sore_throat"
+          ],
+          "justification": "Sintomas semelhantes podem ocorrer em infecções por SARS-CoV-2, embora menos provável sem outros fatores de risco ou exposição."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "sore_throat"
+          ],
+          "justification": "Sintomas podem ocorrer em dengue, mas a ausência de erupção cutânea diminui a probabilidade."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Sintomas gripais incluem febre, que deve ser controlada com antitérmico."
+        },
+        {
+          "action": "antibiotic",
+          "justification": "Sem sinais de infecção bacteriana, não há indicação de antibiótico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Sintomas leves a moderados podem ser acompanhados ambulatorialmente, com monitoramento dos sinais de alarme."
+        }
+      ]
+    },
+    "seconds": 68.12353444099426
+  },
+  "influenza_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "coryza",
+            "headache"
+          ],
+          "justification": "Os sintomas clínicos são consistentes com a influenza, incluindo febre, tosse, dores musculares, coriza e dor de cabeça."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e alívio da dor."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Sugestão de acompanhamento ambulatorial para monitoramento dos sintomas."
+        }
+      ]
+    },
+    "seconds": 50.50960326194763
+  },
+  "influenza_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "coryza"
+          ],
+          "justification": "A paciente apresenta febre, tosse e coriza, que são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough",
+            "coryza"
+          ],
+          "justification": "Os sintomas apresentados são semelhantes aos da COVID-19, embora menos específicos."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "cough",
+            "coryza"
+          ],
+          "justification": "Os sintomas são semelhantes aos da dengue, mas a ausência de manchas vermelhas na pele reduz a probabilidade."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A paciente apresenta febre, e o antitérmico/analgésico simples é indicado para alívio dos sintomas."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Os sintomas são leves e não indicam necessidade de internação, mas acompanhamento ambulatorial é recomendado."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "Para prevenir a propagação de qualquer vírus, recomenda-se isolamento respiratório."
+        }
+      ]
+    },
+    "seconds": 66.13686227798462
+  },
+  "influenza_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "dyspnea",
+            "cough",
+            "coryza"
+          ],
+          "justification": "Sintomas comuns da COVID-19, incluindo febre, dores musculares, dor de cabeça, dispneia, tosse e coriza."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "dyspnea",
+            "cough",
+            "coryza"
+          ],
+          "justification": "Sintomas semelhantes aos da influenza, embora menos específicos que a COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Sinais de alarme presentes, como dispneia, justificam orientação sobre sinais de emergência."
+        },
+        {
+          "action": "oseltamivir",
+          "justification": "Em caso de influenza, o antiviral oseltamivir pode ser indicado para reduzir a gravidade e a duração da doença."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Antitérmico/analgésico simples (dipirona ou paracetamol) para controle da febre e dores musculares."
+        }
+      ]
+    },
+    "seconds": 74.03116655349731
+  },
+  "influenza_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "coryza",
+            "cough",
+            "lymphadenopathy",
+            "intense_arthralgia",
+            "joint_swelling"
+          ],
+          "justification": "A paciente apresenta febre, coriza, tosse, linfonodomegalia, artralgia intensa e inchaço nas juntas, o que é compatível com a síndrome gripal da influenza."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "coryza",
+            "cough",
+            "lymphadenopathy",
+            "intense_arthralgia",
+            "joint_swelling"
+          ],
+          "justification": "Embora a paciente não apresente manchas vermelhas na pele, outros sintomas como febre, coriza, tosse, linfonodomegalia, artralgia intensa e inchaço nas juntas são compatíveis com a dengue."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "coryza",
+            "cough",
+            "lymphadenopathy",
+            "intense_arthralgia",
+            "joint_swelling"
+          ],
+          "justification": "A paciente apresenta sintomas respiratórios e febris, mas não há evidências de perda do olfato ou paladar, o que torna menos provável a COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A paciente apresenta febre, e o uso de antitérmico/analgésico é indicado para alívio dos sintomas."
+        },
+        {
+          "action": "antibiotic",
+          "justification": "Não há evidências de infecção bacteriana, então o uso de antibiótico não é indicado."
+        },
+        {
+          "action": "observation",
+          "justification": "A paciente pode ser observada em um ambiente ambulatorial, com acompanhamento médico."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "É importante orientar a paciente sobre sinais de alarme que indicariam a necessidade de retorno médico."
+        }
+      ]
+    },
+    "seconds": 97.7866735458374
+  },
+  "covid19_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "cough",
+            "myalgia",
+            "joint_swelling"
+          ],
+          "justification": "A paciente apresenta febre, coceira, tosse, dores musculares e articulares, o que é compatível com a chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A paciente apresenta febre, coceira, tosse e dores musculares, o que é compatível com a dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "cough"
+          ],
+          "justification": "A paciente apresenta febre, coceira e tosse, o que é compatível com a influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "A paciente apresenta febre, indicando a necessidade de uso de antitérmico/analgésico."
+        },
+        {
+          "action": "observation",
+          "justification": "A paciente deve ser observada devido à presença de febre e outros sintomas."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "A paciente deve ser orientada sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 76.35102605819702
+  },
+  "covid19_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "cough"
+          ],
+          "justification": "A tosse é um sintoma comum da influenza, embora possa ocorrer em outras doenças."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "cough"
+          ],
+          "justification": "A tosse é um sintoma comum da COVID-19, embora possa ocorrer em outras doenças."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Dor no corpo e dor de cabeça são sintomas comuns da dengue, embora possam ocorrer em outras doenças."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Para aliviar a cefaleia e a mialgia."
+        },
+        {
+          "action": "antibiotic",
+          "justification": "Como precaução, pois a tosse pode indicar uma infecção respiratória."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Para monitorar o paciente e ajustar o tratamento conforme necessário."
+        }
+      ]
+    },
+    "seconds": 54.09381723403931
+  },
+  "covid19_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "coryza",
+            "myalgia"
+          ],
+          "justification": "Os sintomas clínicos (febre, tosse, coriza e mialgia) são consistentes com a influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e alívio da mialgia."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Aconselhamento para acompanhamento ambulatorial, monitorando os sintomas."
+        }
+      ]
+    },
+    "seconds": 36.77046871185303
+  },
+  "covid19_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "Sintomas gripais presentes, sem manchas cutâneas ou perda do olfato."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "Sintomas gripais presentes, sem manchas cutâneas ou perda do olfato, mas considerando a atualidade da pandemia."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "Sintomas gripais presentes, mas sem manchas cutâneas ou perda do olfato, que são mais característicos de dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Sintomas gripais presentes, indicando uso de antitérmico."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "Sintomas leves, sem sinais de alarme, indicando acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 56.063356161117554
+  },
+  "covid19_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "sore_throat",
+            "lymphadenopathy",
+            "dyspnea",
+            "cough",
+            "anosmia"
+          ],
+          "justification": "A presença de febre, dor de garganta, linfonodomegalia, dispneia, tosse e perda do olfato são sinais comuns da COVID-19."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "sore_throat",
+            "lymphadenopathy",
+            "dyspnea",
+            "cough"
+          ],
+          "justification": "Embora menos provável, a influenza pode apresentar alguns desses sintomas, mas a perda do olfato é mais comum na COVID-19."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "sore_throat",
+            "lymphadenopathy",
+            "cough"
+          ],
+          "justification": "A dengue pode apresentar febre, dor de garganta e linfonodomegalia, mas a dispneia e a perda do olfato são menos comuns."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "É importante confirmar a presença de SARS-CoV-2, dada a presença de perda do olfato e dispneia."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmicos."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "O paciente deve ser isolado para prevenir a propagação do vírus, se confirmado."
+        },
+        {
+          "action": "outpatient_followup",
+          "justification": "O paciente deve ser monitorado em ambulatório, dado o quadro clínico."
+        }
+      ]
+    },
+    "seconds": 86.73567342758179
+  },
+  "covid19_atypical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "headache",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, dor de cabeça e artralgia intensa são sintomas comuns da chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "intense_arthralgia"
+          ],
+          "justification": "A combinação de febre, dor de cabeça e artralgia intensa também é típica da dengue, embora menos específica que a chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache"
+          ],
+          "justification": "A febre e a dor de cabeça são sintomas comuns da influenza, mas a artralgia intensa é menos comum nessa condição."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Indicação de antitérmico/analgésico para controle da febre e dor de cabeça."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sintomas e evolução."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno ao serviço de saúde se os sintomas piorarem ou se surgirem novos sintomas graves."
+        }
+      ]
+    },
+    "seconds": 82.69526481628418
+  },
+  "covid19_atypical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "fever",
+            "headache",
+            "myalgia"
+          ],
+          "justification": "A presença de anosmia, febre, cefaleia e mialgia, associadas a um período de 7 dias, são sinais comuns da COVID-19, especialmente em adultos."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "myalgia"
+          ],
+          "justification": "A combinação de febre, cefaleia e mialgia é típica da influenza, embora menos provável que a COVID-19 neste caso."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "É importante confirmar a presença de SARS-CoV-2, pois a COVID-19 é uma emergência de saúde pública."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmicos simples, como paracetamol ou dipirona."
+        },
+        {
+          "action": "observation",
+          "justification": "O paciente deve ser observado na unidade de saúde para monitorar sinais de alarme."
+        }
+      ]
+    },
+    "seconds": 75.8093421459198
+  },
+  "covid19_atypical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, myalgia e anosmia, sem outros sintomas de arboviroses ou influenza, sugere uma possível infecção por SARS-CoV-2."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A febre e a myalgia são sintomas comuns da influenza, mas a ausência de outros sintomas como tosse ou náusea/vômito reduz a probabilidade."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "É importante confirmar a presença de SARS-CoV-2, especialmente com a presença de anosmia e myalgia."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "A febre deve ser controlada com antitérmicos simples como dipirona ou paracetamol."
+        },
+        {
+          "action": "respiratory_isolation",
+          "justification": "O paciente deve ser isolado respiratoriamente para prevenir a possível transmissão do vírus."
+        }
+      ]
+    },
+    "seconds": 58.395604372024536
+  },
+  "covid19_atypical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "fever"
+          ],
+          "justification": "A presença de anosmia e febre são sintomas comuns da COVID-19."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "A febre é um sintoma comum da influenza, embora a anosmia não seja típico."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "covid_test",
+          "justification": "Deve-se realizar um teste para COVID-19 devido à presença de anosmia e febre."
+        },
+        {
+          "action": "antipyretic",
+          "justification": "Deve-se administrar um antitérmico/analgésico simples (dipirona ou paracetamol) para controlar a febre."
+        }
+      ]
+    },
+    "seconds": 56.62974715232849
+  },
+  "covid19_atypical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, cefaleia e náusea/vômito são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, cefaleia e náusea/vômito são sintomas da COVID-19."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, cefaleia e náusea/vômito são sintomas da dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "justification": "Sintomas de febre devem ser controlados com antitérmico."
+        },
+        {
+          "action": "observation",
+          "justification": "Observação na unidade de saúde para monitoramento dos sintomas."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "justification": "Orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 70.43668699264526
+  }
+}

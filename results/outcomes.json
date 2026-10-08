@@ -1,0 +1,3424 @@
+[
+  {
+    "case_id": "dengue_group_a-01",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 43.749943256378174,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 24,
+    "seconds": 123.10099601745605,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 41.102774143218994,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 24,
+    "seconds": 41.10624146461487,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 24,
+    "seconds": 164.20723748207092,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-02",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 14.857553482055664,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup"
+    ],
+    "questions": 17,
+    "seconds": 108.74688816070557,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 12.478119611740112,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 17,
+    "seconds": 12.466062068939209,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 17,
+    "seconds": 121.21295022964478,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-03",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.38952922821045,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 22,
+    "seconds": 100.4519567489624,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 13.480638265609741,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 22,
+    "seconds": 13.496224641799927,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 22,
+    "seconds": 113.94818139076233,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.66379427909851,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 20,
+    "seconds": 62.50437688827515,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 9.872486591339111,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 20,
+    "seconds": 9.8742036819458,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 20,
+    "seconds": 72.37858057022095,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 10.541024208068848,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 19,
+    "seconds": 70.39114308357239,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 9.661690473556519,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 9.662827014923096,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_a-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "oral_hydration",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 80.05397009849548,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-01",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 10.971748352050781,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "warning_signs_guidance"
+    ],
+    "questions": 23,
+    "seconds": 73.36732244491577,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 10.340179443359375,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 23,
+    "seconds": 10.342299938201904,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 23,
+    "seconds": 83.70962238311768,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-02",
+    "config": "1_llm_relato",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 10.913084268569946,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 27,
+    "seconds": 57.015641927719116,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 9.115053415298462,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 27,
+    "seconds": 9.11780071258545,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "oral_hydration"
+    ],
+    "questions": 27,
+    "seconds": 66.13344264030457,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-03",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 16.0780029296875,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "warning_signs_guidance"
+    ],
+    "questions": 18,
+    "seconds": 104.9146077632904,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 11.42200493812561,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 18,
+    "seconds": 11.425392150878906,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "warning_signs_guidance",
+      "oral_hydration"
+    ],
+    "questions": 18,
+    "seconds": 116.33999991416931,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.090053081512451,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation"
+    ],
+    "questions": 23,
+    "seconds": 72.77602529525757,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 10.706471920013428,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 23,
+    "seconds": 10.708002090454102,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "oral_hydration"
+    ],
+    "questions": 23,
+    "seconds": 83.48402738571167,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.539889574050903,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "outpatient_followup"
+    ],
+    "questions": 17,
+    "seconds": 111.31131219863892,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 9.72623062133789,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 17,
+    "seconds": 9.747705936431885,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_skin_bleeding-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "oral_hydration"
+    ],
+    "questions": 17,
+    "seconds": 121.0590181350708,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-01",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.538317680358887,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "warning_signs_guidance",
+      "outpatient_followup",
+      "covid_test",
+      "antipyretic"
+    ],
+    "questions": 19,
+    "seconds": 72.33674693107605,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 10.302677631378174,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 19,
+    "seconds": 10.319422483444214,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "warning_signs_guidance",
+      "covid_test",
+      "antipyretic",
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 19,
+    "seconds": 82.65616941452026,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-02",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 15.164235591888428,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 19,
+    "seconds": 92.85481762886047,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 9.745655298233032,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 19,
+    "seconds": 9.750261068344116,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "blood_count",
+      "oral_hydration"
+    ],
+    "questions": 19,
+    "seconds": 102.60507869720459,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-03",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 16.124868869781494,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "blood_count",
+      "warning_signs_guidance"
+    ],
+    "questions": 18,
+    "seconds": 60.74125289916992,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 11.245763301849365,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 18,
+    "seconds": 11.248582363128662,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "blood_count",
+      "warning_signs_guidance",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 18,
+    "seconds": 71.98983526229858,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 15.821207284927368,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 17,
+    "seconds": 88.15425562858582,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 10.375793695449829,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 17,
+    "seconds": 10.379194498062134,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "blood_count",
+      "oral_hydration"
+    ],
+    "questions": 17,
+    "seconds": 98.53345012664795,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-05",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.524124383926392,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "warning_signs_guidance"
+    ],
+    "questions": 19,
+    "seconds": 89.26184892654419,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 10.793874979019165,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 19,
+    "seconds": 10.793569564819336,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_b_elderly-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "blood_count",
+      "oral_hydration",
+      "observation"
+    ],
+    "questions": 19,
+    "seconds": 100.05541849136353,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-01",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 18.398295402526855,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 11,
+    "seconds": 90.54024338722229,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 9.878100872039795,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 11,
+    "seconds": 9.86137318611145,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "warning_signs_guidance",
+      "iv_hydration",
+      "hospital_admission"
+    ],
+    "questions": 11,
+    "seconds": 100.40161657333374,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-02",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "outpatient_followup",
+      "warning_signs_guidance"
+    ],
+    "questions": 0,
+    "seconds": 16.625573873519897,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 13,
+    "seconds": 98.44158291816711,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 12.63835096359253,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 13,
+    "seconds": 12.623287439346313,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 13,
+    "seconds": 111.06487035751343,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-03",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 15.269669771194458,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 17,
+    "seconds": 89.62095212936401,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 10.393465995788574,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 17,
+    "seconds": 10.399111270904541,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 17,
+    "seconds": 100.02006340026855,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 14.474533319473267,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "observation",
+      "blood_count"
+    ],
+    "questions": 16,
+    "seconds": 96.76666045188904,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 13.254853248596191,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 16,
+    "seconds": 13.260682821273804,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "blood_count",
+      "iv_hydration",
+      "hospital_admission"
+    ],
+    "questions": 16,
+    "seconds": 110.02734327316284,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.63448166847229,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 17,
+    "seconds": 79.8011200428009,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 8.585629224777222,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 17,
+    "seconds": 8.595622539520264,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_c-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_c",
+    "actions": [
+      "antipyretic",
+      "iv_hydration",
+      "blood_count",
+      "hospital_admission"
+    ],
+    "questions": 17,
+    "seconds": 88.39674258232117,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-01",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.325359344482422,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "covid_test",
+      "arbovirus_test"
+    ],
+    "questions": 11,
+    "seconds": 124.76322150230408,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 12.832050800323486,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 11,
+    "seconds": 12.866683959960938,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "covid_test",
+      "arbovirus_test",
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 11,
+    "seconds": 137.62990546226501,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-02",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.188697576522827,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "warning_signs_guidance",
+      "outpatient_followup",
+      "covid_test"
+    ],
+    "questions": 5,
+    "seconds": 66.90184831619263,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 12.532370567321777,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 5,
+    "seconds": 12.532324075698853,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "warning_signs_guidance",
+      "covid_test",
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 5,
+    "seconds": 79.43417239189148,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-03",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 16.291594982147217,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "hospital_admission"
+    ],
+    "questions": 3,
+    "seconds": 115.43329215049744,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 11.167041063308716,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 3,
+    "seconds": 11.1592698097229,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "icu_transfer"
+    ],
+    "questions": 3,
+    "seconds": 126.59256196022034,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 19.532332181930542,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "hospital_admission",
+      "antipyretic",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance"
+    ],
+    "questions": 5,
+    "seconds": 100.54456090927124,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 10.386206865310669,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 5,
+    "seconds": 10.381137609481812,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "antipyretic",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 5,
+    "seconds": 110.92569851875305,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-05",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 14.017271757125854,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "warning_signs_guidance",
+      "blood_count",
+      "arbovirus_test",
+      "outpatient_followup"
+    ],
+    "questions": 9,
+    "seconds": 117.8593316078186,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 13.367430925369263,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 9,
+    "seconds": 13.367623329162598,
+    "failed": false
+  },
+  {
+    "case_id": "dengue_group_d-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_d",
+    "actions": [
+      "warning_signs_guidance",
+      "blood_count",
+      "arbovirus_test",
+      "volume_expansion",
+      "icu_transfer"
+    ],
+    "questions": 9,
+    "seconds": 131.2269549369812,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-01",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.09789776802063,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "arbovirus_test",
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 3,
+    "seconds": 63.93003439903259,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 5,
+    "seconds": 10.600740909576416,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 10.57291579246521,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [
+      "arbovirus_test",
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 3,
+    "seconds": 74.5029501914978,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-02",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.64930510520935,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 6,
+    "seconds": 76.03662109375,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 8.273905754089355,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.261120796203613,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 6,
+    "seconds": 84.29774188995361,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-03",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 14.130104780197144,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup"
+    ],
+    "questions": 25,
+    "seconds": 108.6633505821228,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 9.283714532852173,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "zika",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 25,
+    "seconds": 9.295515775680542,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "zika",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 25,
+    "seconds": 117.95886635780334,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.389567375183105,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 3,
+    "seconds": 56.00627660751343,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 8.859231948852539,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 8.857420206069946,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 3,
+    "seconds": 64.86369681358337,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 16.051603078842163,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 23,
+    "seconds": 97.82072162628174,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "zika",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 10.114718675613403,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "zika",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 23,
+    "seconds": 10.131494998931885,
+    "failed": false
+  },
+  {
+    "case_id": "zika_typical-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "zika",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "oral_hydration",
+      "outpatient_followup"
+    ],
+    "questions": 23,
+    "seconds": 107.95221662521362,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-01",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.283436298370361,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup"
+    ],
+    "questions": 21,
+    "seconds": 90.310307264328,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 11.352957963943481,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 21,
+    "seconds": 11.362812042236328,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 21,
+    "seconds": 101.67311930656433,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-02",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.059790134429932,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test"
+    ],
+    "questions": 2,
+    "seconds": 60.83250904083252,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 8.707875967025757,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 8.70574140548706,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "blood_count",
+      "arbovirus_test"
+    ],
+    "questions": 2,
+    "seconds": 69.53825044631958,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-03",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 10.986943244934082,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "outpatient_followup"
+    ],
+    "questions": 2,
+    "seconds": 61.851258516311646,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 0,
+    "seconds": 11.455019235610962,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 11.455014944076538,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "outpatient_followup"
+    ],
+    "questions": 2,
+    "seconds": 73.30627346038818,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-04",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.244910717010498,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test"
+    ],
+    "questions": 21,
+    "seconds": 76.10888934135437,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 11.479408979415894,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 21,
+    "seconds": 11.482114791870117,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 21,
+    "seconds": 87.59100413322449,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "volume_expansion",
+      "blood_count",
+      "arbovirus_test",
+      "outpatient_followup",
+      "warning_signs_guidance"
+    ],
+    "questions": 0,
+    "seconds": 15.35029935836792,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test"
+    ],
+    "questions": 17,
+    "seconds": 75.76685237884521,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 1,
+    "seconds": 10.911686897277832,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 17,
+    "seconds": 10.918338537216187,
+    "failed": false
+  },
+  {
+    "case_id": "chikungunya_typical-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "chikungunya",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "arbovirus_test",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 17,
+    "seconds": 86.6851909160614,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-01",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.519483089447021,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "antibiotic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 68.12353444099426,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.151245355606079,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 7,
+    "seconds": 8.148137331008911,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 76.27167177200317,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-02",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.448937177658081,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 50.50960326194763,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 10.110138177871704,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "influenza",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 10.128693342208862,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "influenza",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "oral_hydration",
+      "warning_signs_guidance"
+    ],
+    "questions": 19,
+    "seconds": 60.638296604156494,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-03",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.538921594619751,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "respiratory_isolation"
+    ],
+    "questions": 6,
+    "seconds": 66.13686227798462,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.125258922576904,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.116042613983154,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup",
+      "respiratory_isolation"
+    ],
+    "questions": 6,
+    "seconds": 74.25290489196777,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.76287055015564,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "warning_signs_guidance",
+      "oseltamivir",
+      "antipyretic"
+    ],
+    "questions": 20,
+    "seconds": 74.03116655349731,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 3,
+    "seconds": 10.927948713302612,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "influenza",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 20,
+    "seconds": 10.927095651626587,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "influenza",
+    "risk_group": "group_a",
+    "actions": [
+      "warning_signs_guidance",
+      "oseltamivir",
+      "antipyretic",
+      "oral_hydration",
+      "outpatient_followup"
+    ],
+    "questions": 20,
+    "seconds": 84.9582622051239,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-05",
+    "config": "1_llm_relato",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.026954174041748,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "antibiotic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 10,
+    "seconds": 97.7866735458374,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 13.304290294647217,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 10,
+    "seconds": 13.33879828453064,
+    "failed": false
+  },
+  {
+    "case_id": "influenza_typical-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 10,
+    "seconds": 111.12547183036804,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-01",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "blood_count",
+      "arbovirus_test",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 17.904698610305786,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 13,
+    "seconds": 76.35102605819702,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.57435417175293,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 13,
+    "seconds": 8.561614274978638,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 13,
+    "seconds": 84.91264033317566,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-02",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.828866243362427,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "antibiotic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 54.09381723403931,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.564169883728027,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 7,
+    "seconds": 8.547667026519775,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 62.64148426055908,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-03",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.575779676437378,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 6,
+    "seconds": 36.77046871185303,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.188067436218262,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.176382064819336,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 6,
+    "seconds": 44.94685077667236,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-04",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 11.74444317817688,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 56.063356161117554,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 8.35595440864563,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 7,
+    "seconds": 8.351293087005615,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "outpatient_followup"
+    ],
+    "questions": 7,
+    "seconds": 64.41464924812317,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": "group_b",
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.205625772476196,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "respiratory_isolation",
+      "outpatient_followup"
+    ],
+    "questions": 4,
+    "seconds": 86.73567342758179,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 11.9191575050354,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 4,
+    "seconds": 11.906882047653198,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_typical-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "respiratory_isolation",
+      "outpatient_followup"
+    ],
+    "questions": 4,
+    "seconds": 98.64255547523499,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-01",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.820301055908203,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-01",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "chikungunya",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 22,
+    "seconds": 82.69526481628418,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-01",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 10.334108591079712,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-01",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 22,
+    "seconds": 10.335623502731323,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-01",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "oral_hydration",
+      "outpatient_followup"
+    ],
+    "questions": 22,
+    "seconds": 93.0308883190155,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-02",
+    "config": "1_llm_relato",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "respiratory_isolation",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.610177040100098,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-02",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "observation"
+    ],
+    "questions": 25,
+    "seconds": 75.8093421459198,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-02",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 10.75474500656128,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-02",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 25,
+    "seconds": 10.75529956817627,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-02",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": "group_a",
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "observation",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 25,
+    "seconds": 86.56464171409607,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-03",
+    "config": "1_llm_relato",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.290900230407715,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-03",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "respiratory_isolation"
+    ],
+    "questions": 8,
+    "seconds": 58.395604372024536,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-03",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 6,
+    "seconds": 9.375592947006226,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-03",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 8,
+    "seconds": 9.37894082069397,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-03",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic",
+      "respiratory_isolation"
+    ],
+    "questions": 8,
+    "seconds": 67.7745451927185,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-04",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 12.735631942749023,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-04",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic"
+    ],
+    "questions": 7,
+    "seconds": 56.62974715232849,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-04",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 5,
+    "seconds": 9.429699420928955,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-04",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [],
+    "questions": 7,
+    "seconds": 9.419080972671509,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-04",
+    "config": "4_sistema_completo",
+    "diagnosis": "covid19",
+    "risk_group": null,
+    "actions": [
+      "covid_test",
+      "antipyretic"
+    ],
+    "questions": 7,
+    "seconds": 66.048828125,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-05",
+    "config": "1_llm_relato",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "oral_hydration",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 0,
+    "seconds": 13.2683687210083,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-05",
+    "config": "1b_llm_dados_completos",
+    "diagnosis": "influenza",
+    "risk_group": null,
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance"
+    ],
+    "questions": 19,
+    "seconds": 70.43668699264526,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-05",
+    "config": "2_rede_bayesiana",
+    "diagnosis": "dengue",
+    "risk_group": null,
+    "actions": [],
+    "questions": 2,
+    "seconds": 11.566145420074463,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-05",
+    "config": "3_rede_bayesiana_regras",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "oral_hydration",
+      "antipyretic",
+      "warning_signs_guidance",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 11.569396018981934,
+    "failed": false
+  },
+  {
+    "case_id": "covid19_atypical-05",
+    "config": "4_sistema_completo",
+    "diagnosis": "dengue",
+    "risk_group": "group_a",
+    "actions": [
+      "antipyretic",
+      "observation",
+      "warning_signs_guidance",
+      "oral_hydration",
+      "outpatient_followup"
+    ],
+    "questions": 19,
+    "seconds": 82.0060830116272,
+    "failed": false
+  }
+]
