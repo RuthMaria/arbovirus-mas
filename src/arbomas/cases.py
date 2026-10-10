@@ -5,6 +5,10 @@ de forma independente das CPTs da Rede Bayesiana — gerá-los a partir da próp
 vencer o experimento por construção. Cada caso traz todos os achados definidos (o gabarito
 completo), que o agente entrevistador revela aos poucos durante a anamnese.
 
+Fluxo de preparação dos dados: este módulo sorteia os casos e grava `data/cases.json`; depois,
+`narratives.py` acrescenta a queixa inicial em texto livre de cada caso. O sorteio usa semente fixa,
+então rodar de novo produz exatamente os mesmos casos (reprodutibilidade do experimento).
+
 Casos fictícios para fins educacionais — não representam pacientes reais.
 """
 
@@ -27,6 +31,9 @@ from arbomas.knowledge import (
     Finding,
 )
 
+# Escala qualitativa de frequência convertida em probabilidade de o achado estar presente no caso.
+# Valores redondos e grosseiros de propósito: refletem a descrição clínica em palavras, não números
+# estimados de dados, e por isso não coincidem com as probabilidades usadas na Rede Bayesiana.
 ALWAYS = 1.0
 FREQUENT = 0.7
 OCCASIONAL = 0.3
@@ -36,26 +43,41 @@ ABSENT = 0.0
 DEFAULT_SEED = 42
 # Parte dos sintomas presentes contada na queixa inicial; o resto só aparece na anamnese
 REVEALED_FRACTION = 0.5
+# Mínimo de sintomas na queixa inicial, para o relato não ficar vago demais
 MIN_REVEALED = 2
 CASES_PER_PROFILE = 5
 DEFAULT_OUTPUT = Path("data/cases.json")
 
+# Apelido de tipo: um grupo de achados alternativos (ex.: os sinais de alarme)
 FindingGroup = tuple[Finding, ...]
 
 
 @dataclass(frozen=True)
 class Profile:
+    """Receita de um tipo de paciente: doença verdadeira, frequência dos achados e restrições.
+
+    Cada perfil gera `CASES_PER_PROFILE` casos. Os perfis de dengue compartilham as mesmas
+    frequências de sintomas e diferem nas restrições que os levam a cada grupo de risco (A a D) do
+    protocolo do Ministério da Saúde; os demais perfis cobrem os diagnósticos diferenciais.
+    """
+
+    # Identificador do perfil (vira prefixo do `case_id`)
     name: str
+    # Diagnóstico verdadeiro do caso (gabarito do diagnóstico diferencial)
     disease: Disease
     # Frequência de cada achado; sintoma não listado = RARE, demais achados = ABSENT
     frequencies: dict[Finding, float]
     # De cada grupo, exatamente um achado sorteado é marcado como presente
     required_any: tuple[FindingGroup, ...] = ()
+    # Grupo de risco esperado pelo protocolo (gabarito da classificação); None para doenças não-dengue
     expected_group: Conclusion | None = None
+    # Faixas (inclusive) das quais a idade e os dias de febre são sorteados
     age_range: tuple[int, int] = (18, 60)
     fever_days_range: tuple[int, int] = (1, 5)
 
 
+# Quadro típico de dengue: febre, cefaleia e mialgia quase sempre, dor retro-orbital e leucopenia
+# frequentes. Reaproveitado por todos os perfis de dengue, que só mudam o que define o grupo de risco.
 DENGUE_FREQUENCIES = {
     Finding.FEVER: ALWAYS,
     Finding.HEADACHE: ALWAYS,
@@ -68,8 +90,12 @@ DENGUE_FREQUENCIES = {
     Finding.LYMPHADENOPATHY: OCCASIONAL,
 }
 
+# Catálogo de perfis do experimento: cinco cenários de dengue (um por grupo de risco, sendo dois para
+# o grupo B) e um ou dois perfis para cada diagnóstico diferencial.
 PROFILES = (
+    # Grupo A: dengue sem sinais de alarme, sem sangramento de pele e sem condição especial
     Profile("dengue_group_a", Disease.DENGUE, DENGUE_FREQUENCIES, expected_group=Conclusion.GROUP_A),
+    # Grupo B por sangramento de pele: força petéquias ou prova do laço positiva
     Profile(
         "dengue_group_b_skin_bleeding",
         Disease.DENGUE,
@@ -77,6 +103,7 @@ PROFILES = (
         required_any=(SKIN_BLEEDING_SIGNS,),
         expected_group=Conclusion.GROUP_B,
     ),
+    # Grupo B por condição especial: idade avançada (acima de 65 anos) já eleva o risco
     Profile(
         "dengue_group_b_elderly",
         Disease.DENGUE,
@@ -84,6 +111,8 @@ PROFILES = (
         expected_group=Conclusion.GROUP_B,
         age_range=(66, 85),
     ),
+    # Grupo C: força ao menos um sinal de alarme; febre mais longa porque os sinais de alarme
+    # costumam surgir na fase crítica, por volta da defervescência (3º ao 7º dia)
     Profile(
         "dengue_group_c",
         Disease.DENGUE,
@@ -92,6 +121,7 @@ PROFILES = (
         expected_group=Conclusion.GROUP_C,
         fever_days_range=(3, 7),
     ),
+    # Grupo D: força um sinal de gravidade e também um de alarme, como costuma ocorrer na dengue grave
     Profile(
         "dengue_group_d",
         Disease.DENGUE,
@@ -100,6 +130,7 @@ PROFILES = (
         expected_group=Conclusion.GROUP_D,
         fever_days_range=(3, 7),
     ),
+    # Zika: exantema com prurido e conjuntivite; febre baixa e curta, nem sempre presente
     Profile(
         "zika_typical",
         Disease.ZIKA,
@@ -115,6 +146,7 @@ PROFILES = (
         },
         fever_days_range=(1, 3),
     ),
+    # Chikungunya: febre alta com artralgia intensa, muitas vezes com edema articular
     Profile(
         "chikungunya_typical",
         Disease.CHIKUNGUNYA,
@@ -129,6 +161,7 @@ PROFILES = (
             Finding.NAUSEA_VOMITING: OCCASIONAL,
         },
     ),
+    # Influenza: febre com sintomas respiratórios (tosse, coriza, dor de garganta)
     Profile(
         "influenza_typical",
         Disease.INFLUENZA,
@@ -142,6 +175,7 @@ PROFILES = (
             Finding.DYSPNEA: OCCASIONAL,
         },
     ),
+    # COVID-19 típica: quadro respiratório, com anosmia como pista mais específica
     Profile(
         "covid19_typical",
         Disease.COVID19,
@@ -158,6 +192,7 @@ PROFILES = (
         fever_days_range=(1, 7),
     ),
     # Caso difícil: sem sintomas respiratórios, confunde-se com arbovirose
+    # (ABSENT explícito impede que tosse, coriza e dor de garganta apareçam até como sintoma raro)
     Profile(
         "covid19_atypical",
         Disease.COVID19,
@@ -178,20 +213,31 @@ PROFILES = (
 
 @dataclass(frozen=True)
 class SyntheticCase:
+    """Um paciente fictício com gabarito completo, usado no experimento de ablação.
+
+    `data` guarda TODOS os achados (presentes e ausentes): é a "verdade" que o paciente simulado
+    usa para responder às perguntas da anamnese. Já `revealed` e `narrative` representam só o que
+    o paciente conta espontaneamente no início do atendimento.
+    """
+
     case_id: str
     profile: str
+    # Gabaritos: diagnóstico verdadeiro e grupo de risco esperado (None quando não é dengue)
     disease: Disease
     expected_group: Conclusion | None
     data: ClinicalData = field(default_factory=ClinicalData)
     # Achados contados espontaneamente na queixa inicial (narrative)
     revealed: tuple[Finding, ...] = ()
+    # Queixa inicial em texto livre, escrita depois pelo LLM em `narratives.py` (vazia até lá)
     narrative: str = ""
 
     def to_dict(self) -> dict[str, Any]:
+        """Converte o caso para tipos simples de JSON (enums viram strings) para gravar em arquivo."""
         return {
             "case_id": self.case_id,
             "profile": self.profile,
             "disease": self.disease.value,
+            # `x and x.value`: mantém None quando não há grupo esperado, senão grava o valor do enum
             "expected_group": self.expected_group and self.expected_group.value,
             "age": self.data.age,
             "fever_days": self.data.fever_days,
@@ -202,6 +248,7 @@ class SyntheticCase:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "SyntheticCase":
+        """Operação inversa de `to_dict`: reconstrói o caso (e os enums) a partir do JSON lido."""
         return cls(
             case_id=raw["case_id"],
             profile=raw["profile"],
@@ -217,32 +264,53 @@ class SyntheticCase:
         )
 
     def with_narrative(self, narrative: str) -> "SyntheticCase":
+        """Cópia do caso com a narrativa preenchida (o objeto é imutável, então não se altera no lugar)."""
         return replace(self, narrative=narrative)
 
 
 def _default_frequency(finding: Finding) -> float:
+    """Frequência de um achado não listado no perfil.
+
+    Sintomas recebem RARE (ruído realista: qualquer paciente pode ter um sintoma inesperado), mas
+    sinais de alarme, gravidade, exames e condições especiais ficam ABSENT, para não mudar sem querer
+    o grupo de risco que o perfil quer representar.
+    """
     return RARE if finding in SYMPTOMS else ABSENT
 
 
 def _sample_revealed(findings: dict[Finding, bool], rng: random.Random) -> tuple[Finding, ...]:
-    """Febre (se houver) mais um sorteio dos demais sintomas presentes, na ordem de SYMPTOMS."""
+    """Febre (se houver) mais um sorteio dos demais sintomas presentes, na ordem de SYMPTOMS.
+
+    Quantidade revelada: metade dos sintomas presentes (arredondada para cima), com mínimo de
+    MIN_REVEALED, mas nunca mais do que os presentes. A febre sempre entra porque é a queixa
+    principal de quem procura atendimento por essas doenças. Só sintomas são revelados: sinais de
+    alarme, exames e condições especiais precisam ser investigados ativamente na anamnese.
+    """
     present = [symptom for symptom in SYMPTOMS if findings[symptom]]
     count = min(len(present), max(MIN_REVEALED, math.ceil(len(present) * REVEALED_FRACTION)))
     has_fever = Finding.FEVER in present
     others = [symptom for symptom in present if symptom is not Finding.FEVER]
     chosen = {Finding.FEVER} if has_fever else set()
+    # `has_fever` (bool) vale 1 ou 0 na subtração: desconta a vaga já ocupada pela febre
     chosen |= set(rng.sample(others, count - has_fever))
+    # Devolve na ordem fixa de SYMPTOMS (e não na ordem do conjunto) para o resultado ser reprodutível
     return tuple(symptom for symptom in SYMPTOMS if symptom in chosen)
 
 
 def _sample_case(profile: Profile, index: int, rng: random.Random) -> SyntheticCase:
+    """Sorteia um caso do perfil: cada achado é um "lançamento de moeda" com a sua frequência."""
+    # Amostragem independente (Bernoulli) de cada achado: presente se o número aleatório em [0, 1)
+    # cair abaixo da frequência. Todos os achados ficam definidos, formando o gabarito completo.
     findings = {
         finding: rng.random() < profile.frequencies.get(finding, _default_frequency(finding))
         for finding in Finding
     }
+    # Restrições do perfil: garante ao menos um achado de cada grupo exigido (ex.: um sinal de alarme
+    # no grupo C), pois o sorteio sozinho, com frequência ABSENT, nunca os produziria.
     for group in profile.required_any:
         findings[rng.choice(group)] = True
 
+    # Dias de febre só fazem sentido se o caso tem febre; sem febre, fica None (não informado)
     fever_days = rng.randint(*profile.fever_days_range) if findings[Finding.FEVER] else None
     data = ClinicalData(findings, fever_days=fever_days, age=rng.randint(*profile.age_range))
     return SyntheticCase(
@@ -258,6 +326,11 @@ def _sample_case(profile: Profile, index: int, rng: random.Random) -> SyntheticC
 def generate_cases(
     cases_per_profile: int = CASES_PER_PROFILE, seed: int = DEFAULT_SEED
 ) -> list[SyntheticCase]:
+    """Gera todos os casos do experimento, `cases_per_profile` por perfil, de forma reprodutível.
+
+    Um único gerador aleatório com semente fixa é compartilhado por todos os sorteios, na mesma
+    ordem a cada execução: a mesma semente sempre produz o mesmo conjunto de casos.
+    """
     rng = random.Random(seed)
     return [
         _sample_case(profile, index, rng) for profile in PROFILES for index in range(1, cases_per_profile + 1)
@@ -265,15 +338,18 @@ def generate_cases(
 
 
 def load_cases(path: Path) -> list[SyntheticCase]:
+    """Lê o arquivo JSON de casos (gerado por `save_cases`)."""
     return [SyntheticCase.from_dict(raw) for raw in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def save_cases(cases: list[SyntheticCase], path: Path) -> None:
+    """Grava os casos em JSON legível (indentado e com acentos preservados por `ensure_ascii=False`)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     content = json.dumps([case.to_dict() for case in cases], ensure_ascii=False, indent=2)
     path.write_text(content, encoding="utf-8")
 
 
+# Uso: python -m arbomas.cases [caminho/cases.json] — gera os casos (ainda sem narrativa) e grava o arquivo
 if __name__ == "__main__":
     output = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUTPUT
     generated = generate_cases()

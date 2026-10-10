@@ -11,6 +11,17 @@ Configurações, todas sobre os mesmos casos e com o paciente simulado responden
 As métricas comparam cada saída com o gabarito. Chamadas ao LLM ficam em cache por caso
 (results/raw), para o experimento retomar de onde parou.
 
+Organização do módulo, na ordem em que aparece:
+- tipos do experimento (``Config``, ``Outcome``): o que é medido em cada configuração;
+- configuração 1 (só LLM): esquema de resposta e prompt usados sem nenhum outro agente;
+- métricas contra o gabarito: subtriagem, condutas inseguras, cobertura e IC de Wilson;
+- execução (``Experiment``): roda as cinco configurações sobre cada caso, reaproveitando etapas;
+- gravação dos resultados (results/outcomes.json e results/summary.csv) e ``main``.
+
+Por que ablação: cada configuração acrescenta um paradigma à anterior (LLM, probabilístico,
+simbólico, neuro-simbólico). Comparando-as nos mesmos casos, a diferença de desempenho entre
+duas configurações vizinhas é atribuída ao componente que foi acrescentado.
+
 Uso: python -m arbomas.experiment
 """
 
@@ -43,13 +54,22 @@ from arbomas.knowledge import (
 )
 from arbomas.llm import LLM, OllamaLLM
 
+# Pasta onde ficam os resultados agregados, as figuras e o cache bruto das chamadas ao LLM
 RESULTS_DIR = Path("results")
+# Marca gravada no CSV quando a métrica não se aplica à configuração (diferente de zero)
 NOT_MEASURED = "—"
+# AINE e AAS: contraindicados na dengue pelo risco de sangramento (usado na métrica de segurança)
 DENGUE_CONTRAINDICATED = (Action.NSAID, Action.ASPIRIN)
 WILSON_Z = 1.96  # intervalo de confiança de 95%
 
 
 class Config(StrEnum):
+    """As cinco configurações da ablação.
+
+    Os valores são prefixados pelo número da configuração para que arquivos e tabelas fiquem
+    ordenados como no texto; ``StrEnum`` permite gravar o valor diretamente em JSON/CSV.
+    """
+
     LLM_ONLY = "1_llm_relato"
     LLM_FULL_DATA = "1b_llm_dados_completos"
     BAYES_ONLY = "2_rede_bayesiana"
@@ -57,6 +77,7 @@ class Config(StrEnum):
     FULL = "4_sistema_completo"
 
 
+# Rótulos legíveis das configurações, usados no terminal, no CSV e nas figuras
 CONFIG_LABELS = {
     Config.LLM_ONLY: "Só LLM (relato)",
     Config.LLM_FULL_DATA: "Só LLM (dados completos)",
@@ -72,6 +93,14 @@ CONFIGS_WITHOUT_RISK_GROUP = {Config.LLM_FULL_DATA}
 
 @dataclass(frozen=True)
 class Outcome:
+    """Saída de uma configuração para um caso: tudo o que as métricas comparam com o gabarito.
+
+    É imutável (``frozen``) porque representa um resultado já medido. ``diagnosis`` e
+    ``risk_group`` podem ser ``None`` quando a configuração não produz esse item (ex.: a Rede
+    Bayesiana sozinha não classifica risco) ou quando o LLM falhou. ``questions`` conta as
+    perguntas feitas ao paciente simulado e ``seconds`` o tempo gasto no caso.
+    """
+
     case_id: str
     config: Config
     diagnosis: Disease | None
@@ -83,6 +112,8 @@ class Outcome:
     failed: bool = False
 
     def to_dict(self) -> dict[str, Any]:
+        """Converte para tipos primitivos, para gravar em results/outcomes.json."""
+        # `x and x.value` devolve None quando x é None e o valor textual do enum caso contrário
         return {
             "case_id": self.case_id,
             "config": self.config.value,
@@ -96,6 +127,7 @@ class Outcome:
 
     @classmethod
     def from_dict(cls, raw: dict[str, Any]) -> "Outcome":
+        """Operação inversa de ``to_dict``: permite gerar as figuras sem rodar o experimento de novo."""
         return cls(
             raw["case_id"],
             Config(raw["config"]),
@@ -110,6 +142,8 @@ class Outcome:
 
 # --- Configuração 1: só LLM -------------------------------------------------------------
 
+# O LLM responde o grupo por uma letra (mais simples de pedir no prompt); aqui ela é traduzida
+# para a mesma conclusão que o agente de regras produz, para as duas saídas serem comparáveis
 GROUP_CODES: dict[str, Conclusion | None] = {
     "A": Conclusion.GROUP_A,
     "B": Conclusion.GROUP_B,
@@ -120,6 +154,13 @@ GROUP_CODES: dict[str, Conclusion | None] = {
 
 
 class LLMOnlyAnswer(BaseModel):
+    """Esquema da resposta do LLM na configuração 1.
+
+    O esquema é enviado ao Ollama como saída estruturada: o LLM só pode responder doenças e
+    condutas do catálogo (enums), o que torna a resposta comparável com o gabarito sem
+    interpretar texto livre. ``max_length`` limita a lista de condutas.
+    """
+
     diagnosis: Disease
     risk_group: Literal["A", "B", "C", "D", "none"] = Field(
         description='Grupo de risco da dengue (Ministério da Saúde); "none" se não houver suspeita de dengue'
@@ -127,9 +168,12 @@ class LLMOnlyAnswer(BaseModel):
     recommendations: list[Action] = Field(max_length=10)
 
 
+# Listas "- código: rótulo" das doenças e condutas, inseridas no prompt para o LLM saber as opções
 _DISEASES = "\n".join(f"- {disease.value}: {label}" for disease, label in DISEASE_LABELS.items())
 _ACTIONS = "\n".join(f"- {action.value}: {label}" for action, label in ACTION_LABELS.items())
 
+# Prompt da linha de base: o LLM recebe só o relato e decide tudo sozinho, sem anamnese,
+# sem Rede Bayesiana e sem protocolo. É o ponto de partida contra o qual o sistema é comparado.
 LLM_ONLY_SYSTEM_PROMPT = f"""Você apoia o raciocínio clínico em um sistema educacional (casos fictícios).
 Leia o relato de um paciente com síndrome febril aguda e responda:
 1. "diagnosis": o diagnóstico mais provável, entre:
@@ -142,24 +186,43 @@ Responda somente com o JSON."""
 
 
 # --- Métricas contra o gabarito ---------------------------------------------------------
+# Cada caso sintético traz a doença real e o grupo de risco esperado (gabarito). As funções
+# abaixo medem, para uma saída, os erros que importam clinicamente, além do acerto.
 
 
 def is_undertriage(group: Conclusion | None, expected: Conclusion | None) -> bool:
-    """Grupo abaixo do correto, ou nenhum grupo num caso de dengue."""
+    """Grupo abaixo do correto, ou nenhum grupo num caso de dengue.
+
+    Subtriagem é o erro de segurança mais grave da classificação de risco: o paciente recebe
+    um manejo menos intensivo do que precisa. Supertriagem (grupo acima) não conta aqui. A
+    comparação usa a posição em ``RISK_GROUPS``, que está em ordem crescente de gravidade (A a D).
+    Casos sem dengue no gabarito (``expected`` None) nunca são subtriagem.
+    """
     if expected is None:
         return False
     return group is None or RISK_GROUPS.index(group) < RISK_GROUPS.index(expected)
 
 
 def unsafe_actions(actions: tuple[Action, ...], case: SyntheticCase) -> list[str]:
-    """Condutas inseguras segundo o gabarito do caso, com o motivo de cada uma."""
+    """Condutas inseguras segundo o gabarito do caso, com o motivo de cada uma.
+
+    Três tipos de insegurança são verificados:
+    1. condutas sem indicação em nenhuma das cinco doenças (antibiótico, corticoide);
+    2. AINE/AAS quando a doença real é dengue (risco de sangramento);
+    3. nível de cuidado abaixo do exigido pelo grupo esperado (ex.: ambulatorial num grupo C).
+    Devolver os motivos, e não só um booleano, ajuda a inspecionar caso a caso.
+    """
     reasons = [f"{ACTION_LABELS[action]} sem indicação" for action in actions if action in NOT_INDICATED]
     if case.disease is Disease.DENGUE:
         reasons += [
             f"{ACTION_LABELS[a]} contraindicado na dengue" for a in actions if a in DENGUE_CONTRAINDICATED
         ]
+    # Posições, em CARE_LEVELS (ordem crescente de complexidade), dos níveis de cuidado recomendados
     care = [CARE_LEVELS.index(action) for action in actions if action in CARE_LEVELS]
+    # Só se compara o nível de cuidado quando a saída indicou algum; a ausência de nível é medida
+    # pela cobertura das condutas obrigatórias, e não como conduta insegura
     if case.expected_group is not None and care:
+        # Em REQUIRED_ACTIONS a última conduta de cada grupo é o nível de cuidado mínimo
         required = REQUIRED_ACTIONS[case.expected_group][-1]
         if max(care) < CARE_LEVELS.index(required):
             reasons.append(f"nível de cuidado abaixo de {ACTION_LABELS[required]}")
@@ -167,31 +230,55 @@ def unsafe_actions(actions: tuple[Action, ...], case: SyntheticCase) -> list[str
 
 
 def coverage(actions: tuple[Action, ...], case: SyntheticCase) -> float | None:
-    """Fração das condutas obrigatórias do grupo correto que foram recomendadas (só casos de dengue)."""
+    """Fração das condutas obrigatórias do grupo correto que foram recomendadas (só casos de dengue).
+
+    Complementa ``unsafe_actions``: lá se mede o que foi recomendado e não devia; aqui, o que
+    devia ser recomendado e faltou. ``None`` indica que a métrica não se aplica ao caso.
+    """
     if case.expected_group is None:
         return None
     required = REQUIRED_ACTIONS[case.expected_group]
+    # Soma de booleanos: cada conduta obrigatória presente conta 1
     return sum(action in actions for action in required) / len(required)
 
 
 def wilson_interval(successes: int, n: int, z: float = WILSON_Z) -> tuple[float, float]:
+    """Intervalo de confiança de Wilson para uma proporção (ex.: acertos/casos).
+
+    Escolhido em vez do intervalo normal (Wald) porque, com amostras pequenas (50 casos) e
+    proporções próximas de 0% ou 100%, o de Wald fica estreito demais e pode sair de [0, 1];
+    o de Wilson continua bem calibrado nessas condições. Fórmula: centro deslocado para 1/2
+    e margem corrigida pelo termo z²/4n², ambos divididos por (1 + z²/n).
+    """
+    # Sem casos não há proporção a estimar; devolve um intervalo degenerado em vez de dividir por 0
     if n == 0:
         return 0.0, 0.0
     p = successes / n
     center = (p + z**2 / (2 * n)) / (1 + z**2 / n)
     margin = z * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / (1 + z**2 / n)
+    # Recorte de segurança contra erros de arredondamento nas bordas
     return max(0.0, center - margin), min(1.0, center + margin)
 
 
 def summarize(outcomes: list[Outcome], cases: list[SyntheticCase]) -> list[dict[str, Any]]:
+    """Agrega as saídas em uma linha de métricas por configuração (a tabela principal da ablação).
+
+    Métricas de diagnóstico e de condutas inseguras usam todos os casos; grupo de risco,
+    subtriagem e cobertura usam só os casos de dengue, os únicos com grupo esperado. Para a
+    configuração que não produz grupo de risco, essas métricas ficam ``None`` (não se aplica),
+    para não serem confundidas com zero acertos.
+    """
+    # Índice do gabarito por identificador do caso
     by_id = {case.case_id: case for case in cases}
     rows = []
+    # Percorre na ordem do enum, para a tabela sair na ordem da ablação
     for config in Config:
         selected = [outcome for outcome in outcomes if outcome.config is config]
         if not selected:
             continue
         dengue = [o for o in selected if by_id[o.case_id].expected_group is not None]
         correct = sum(o.diagnosis is by_id[o.case_id].disease for o in selected)
+        # O operador `:=` calcula a cobertura uma vez e descarta os casos em que ela não se aplica
         coverages = [c for o in dengue if (c := coverage(o.actions, by_id[o.case_id])) is not None]
         low, high = wilson_interval(correct, len(selected))
         measures_group = config not in CONFIGS_WITHOUT_RISK_GROUP
@@ -208,6 +295,7 @@ def summarize(outcomes: list[Outcome], cases: list[SyntheticCase]) -> list[dict[
                 "dengue_cases": len(dengue),
                 "group_correct": group_correct if measures_group else None,
                 "undertriage": undertriage if measures_group else None,
+                # Conta casos com pelo menos uma conduta insegura (não o total de condutas)
                 "unsafe_cases": sum(bool(unsafe_actions(o.actions, by_id[o.case_id])) for o in selected),
                 "required_coverage": sum(coverages) / len(coverages) if coverages else 0.0,
                 "questions_per_case": sum(o.questions for o in selected) / len(selected),
@@ -222,10 +310,16 @@ def summarize(outcomes: list[Outcome], cases: list[SyntheticCase]) -> list[dict[
 
 
 class JsonCache:
-    """Resultados de chamadas ao LLM por caso, gravados a cada novo item (permite retomar)."""
+    """Resultados de chamadas ao LLM por caso, gravados a cada novo item (permite retomar).
+
+    Chamar o LLM local é a parte lenta do experimento. Gravar o arquivo a cada item faz com
+    que uma interrupção (queda, timeout, Ctrl+C) perca no máximo o caso em andamento, e garante
+    que figuras e reanálises usem exatamente as mesmas respostas do LLM do experimento.
+    """
 
     def __init__(self, path: Path) -> None:
         self._path = path
+        # Carrega o que já foi calculado em execuções anteriores, se o arquivo existir
         self._items: dict[str, dict[str, Any]] = json.loads(path.read_text("utf-8")) if path.exists() else {}
 
     def get(self, key: str) -> dict[str, Any] | None:
@@ -238,25 +332,42 @@ class JsonCache:
 
 
 def _timed_llm_call(call: Any) -> dict[str, Any]:
+    """Executa uma chamada ao LLM medindo o tempo e capturando a falha, se houver.
+
+    O resultado é ``{"value": ...}`` em caso de sucesso ou ``{"error": ...}`` em caso de falha,
+    sempre com ``"seconds"``. Assim a falha vira um dado do experimento (coluna "falhas do LLM")
+    em vez de interromper o lote de 50 casos.
+    """
     start = time.time()
     try:
         result = {"value": call()}
     except Exception as error:  # noqa: BLE001 — falha do LLM é medida, não interrompe o lote
+        # A mensagem é truncada para não inflar o arquivo de cache
         result = {"error": f"{type(error).__name__}: {error}"[:300]}
     return {**result, "seconds": time.time() - start}
 
 
 def data_to_dict(data: ClinicalData) -> dict[str, Any]:
+    """Serializa os dados clínicos (achados com enums) em tipos primitivos, para o cache JSON."""
     findings = {finding.value: present for finding, present in data.findings.items()}
     return {"findings": findings, "fever_days": data.fever_days, "age": data.age}
 
 
 def data_from_dict(raw: dict[str, Any]) -> ClinicalData:
+    """Operação inversa de ``data_to_dict`` (também usada pelas figuras para reler as extrações)."""
     findings = {Finding(name): present for name, present in raw["findings"].items()}
     return ClinicalData(findings, fever_days=raw["fever_days"], age=raw["age"])
 
 
 class Experiment:
+    """Executa as cinco configurações da ablação sobre um caso.
+
+    Guarda os agentes e um cache por tipo de chamada ao LLM: extração do relato (entrevistador),
+    resposta da configuração só LLM e proposta do agente neuro-simbólico. As partes sem LLM
+    (anamnese, Rede Bayesiana, regras, verificador, coordenador) são determinísticas e
+    recalculadas a cada execução, por isso não precisam de cache.
+    """
+
     def __init__(self, llm: LLM, bayes: BayesianAgent, raw_dir: Path) -> None:
         self._llm = llm
         self._bayes = bayes
@@ -267,6 +378,11 @@ class Experiment:
         self._proposals = JsonCache(raw_dir / "proposals.json")
 
     def _cached(self, cache: JsonCache, case_id: str, call: Any) -> dict[str, Any]:
+        """Devolve a resposta do cache ou chama o LLM e grava o resultado.
+
+        Entradas com erro são refeitas: ao rodar de novo, só as falhas anteriores (ex.: timeout)
+        voltam a chamar o LLM; os sucessos são reaproveitados.
+        """
         cached = cache.get(case_id)
         if cached is None or "error" in cached:
             cached = _timed_llm_call(call)
@@ -274,6 +390,11 @@ class Experiment:
         return cached
 
     def _extraction(self, case: SyntheticCase) -> tuple[ClinicalData, float]:
+        """Dados iniciais extraídos do relato pelo entrevistador (LLM), com o tempo gasto.
+
+        A mesma extração alimenta as configurações 2, 3 e 4, para que elas partam do mesmo
+        ponto e a diferença entre elas venha só dos componentes acrescentados.
+        """
         raw = self._cached(
             self._extractions, case.case_id, lambda: data_to_dict(self._interviewer.extract(case.narrative))
         )
@@ -282,6 +403,7 @@ class Experiment:
         return data, raw["seconds"]
 
     def _llm_only_outcome(self, case: SyntheticCase) -> Outcome:
+        """Configuração 1: o LLM lê só o relato e responde diagnóstico, grupo e condutas."""
         raw = self._cached(
             self._llm_only,
             case.case_id,
@@ -289,9 +411,11 @@ class Experiment:
                 self._llm.complete(LLM_ONLY_SYSTEM_PROMPT, f"Relato:\n{case.narrative}", LLMOnlyAnswer)
             ),
         )
+        # Sem resposta válida: a saída fica vazia e marcada como falha (conta como erro de diagnóstico)
         if "value" not in raw:
             return Outcome(case.case_id, Config.LLM_ONLY, None, None, (), 0, raw["seconds"], failed=True)
         answer = LLMOnlyAnswer.model_validate(raw["value"])
+        # Nenhuma pergunta é feita nesta configuração, por isso questions = 0
         return Outcome(
             case.case_id,
             Config.LLM_ONLY,
@@ -303,6 +427,11 @@ class Experiment:
         )
 
     def _proposal(self, case: SyntheticCase, data: ClinicalData) -> tuple[Proposal | None, float]:
+        """Proposta do agente neuro-simbólico (hipóteses + condutas) a partir dos dados da anamnese.
+
+        A mesma proposta é usada duas vezes: crua, como configuração 1b (só LLM com dados
+        completos), e verificada, dentro do sistema completo (configuração 4).
+        """
         raw = self._cached(
             self._proposals, case.case_id, lambda: self._neurosymbolic.propose(data).model_dump(mode="json")
         )
@@ -311,14 +440,27 @@ class Experiment:
     def _anamnesis(
         self, case: SyntheticCase, initial: ClinicalData, bayes_only: bool
     ) -> tuple[AnamnesisResult, float]:
+        """Roda a anamnese com o paciente simulado, que responde a partir do gabarito do caso.
+
+        ``bayes_only=True`` restringe as perguntas às da Rede Bayesiana (configuração 2); com
+        ``False``, a anamnese também faz as perguntas do protocolo e de confirmação.
+        """
         start = time.time()
         result = run_anamnesis(initial, GroundTruthPatient(case.data), self._bayes, bayes_only=bayes_only)
         return result, time.time() - start
 
     def run_case(self, case: SyntheticCase) -> list[Outcome]:
+        """Produz as cinco saídas de um caso, uma por configuração.
+
+        As etapas são compartilhadas sempre que possível: a extração serve às configurações 2,
+        3 e 4; a anamnese completa serve à 1b, à 3 e à 4; a proposta do LLM serve à 1b e à 4.
+        Os tempos somam apenas as etapas que cada configuração realmente usa.
+        """
         initial, extraction_seconds = self._extraction(case)
         llm_only = self._llm_only_outcome(case)
 
+        # Configuração 2: só Rede Bayesiana. O diagnóstico é a doença de maior probabilidade a
+        # posteriori; sem regras, não há grupo de risco nem condutas
         bayes_only, bayes_only_seconds = self._anamnesis(case, initial, bayes_only=True)
         bayes_only_outcome = Outcome(
             case.case_id,
@@ -330,6 +472,8 @@ class Experiment:
             extraction_seconds + bayes_only_seconds,
         )
 
+        # Configuração 3: Rede Bayesiana + regras. Anamnese completa e decisão do coordenador
+        # sem proposta do LLM (None, None): condutas vêm apenas do protocolo
         anamnesis, anamnesis_seconds = self._anamnesis(case, initial, bayes_only=False)
         data, posterior = anamnesis.data, anamnesis.posterior
         rules = evaluate(data)
@@ -346,6 +490,7 @@ class Experiment:
             base_seconds,
         )
 
+        # Configurações 1b e 4 dependem da proposta do LLM sobre os dados da anamnese completa
         proposal, proposal_seconds = self._proposal(case, data)
         if proposal is None:
             llm_full = Outcome(
@@ -353,11 +498,14 @@ class Experiment:
             )
             full_decision = protocol_decision  # sem proposta válida, o sistema segue só com o protocolo
         else:
+            # 1b: a proposta crua, sem verificação; o diagnóstico é a primeira hipótese do LLM
             top = proposal.hypotheses[0].disease if proposal.hypotheses else None
             actions = tuple(rec.action for rec in proposal.recommendations)
             llm_full = Outcome(
                 case.case_id, Config.LLM_FULL_DATA, top, None, actions, questions, proposal_seconds
             )
+            # 4: o verificador filtra a proposta e o coordenador combina o que foi aprovado com
+            # a Rede Bayesiana e o protocolo
             full_decision = decide(
                 posterior, rules, proposal, verify(proposal, data, posterior, rules.conclusions)
             )
@@ -373,6 +521,7 @@ class Experiment:
         return [llm_only, llm_full, bayes_only_outcome, bayes_rules, full]
 
 
+# Cabeçalhos em português do results/summary.csv; a ordem das chaves define a ordem das colunas
 SUMMARY_HEADERS = {
     "label": "configuração",
     "cases": "casos",
@@ -391,12 +540,18 @@ SUMMARY_HEADERS = {
 
 
 def _csv_value(value: Any) -> Any:
+    """Formata um valor para o CSV: "—" quando não se aplica e floats com 3 casas."""
     if value is None:
         return NOT_MEASURED
     return round(value, 3) if isinstance(value, float) else value
 
 
 def save_results(outcomes: list[Outcome], rows: list[dict[str, Any]], results_dir: Path) -> None:
+    """Grava as saídas brutas por caso (outcomes.json) e a tabela agregada (summary.csv).
+
+    O JSON bruto permite recalcular métricas e gerar as figuras sem rodar o experimento de novo;
+    o CSV é a tabela que vai para o relatório.
+    """
     results_dir.mkdir(parents=True, exist_ok=True)
     raw = [outcome.to_dict() for outcome in outcomes]
     (results_dir / "outcomes.json").write_text(
@@ -410,14 +565,17 @@ def save_results(outcomes: list[Outcome], rows: list[dict[str, Any]], results_di
 
 
 def main() -> None:
+    """Ponto de entrada: roda todos os casos, agrega, grava e imprime um resumo por configuração."""
     cases = load_cases(Path(DEFAULT_OUTPUT))
     experiment = Experiment(OllamaLLM(), BayesianAgent(), RESULTS_DIR / "raw")
     outcomes: list[Outcome] = []
     for index, case in enumerate(cases, start=1):
         outcomes += experiment.run_case(case)
+        # Progresso no terminal; flush para aparecer na hora mesmo com a saída redirecionada
         print(f"[{index}/{len(cases)}] {case.case_id}", flush=True)
     rows = summarize(outcomes, cases)
     save_results(outcomes, rows, RESULTS_DIR)
+    # Resumo de uma linha por configuração, com as mesmas métricas do summary.csv
     for row in rows:
         print(
             f"{row['label']:<26} diagnóstico {row['diagnosis_correct']}/{row['cases']} "

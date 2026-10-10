@@ -11,6 +11,11 @@ A decisão é determinística, com regras explícitas de resolução de conflito
 
 A explicação é ancorada no rastro: uma lista determinística de fatos produzidos pelos agentes,
 que o LLM apenas redige em texto corrido, sem acrescentar fatos.
+
+Papel no sistema multiagente: os agentes não conversam entre si; cada um lê o estado do caso e
+publica o seu resultado, e o coordenador reúne tudo num único registro (`CaseReport`), que faz
+o papel de quadro-negro compartilhado. Só o coordenador decide, e sempre pelas mesmas regras,
+o que torna o resultado reprodutível e auditável.
 """
 
 from dataclasses import dataclass
@@ -47,27 +52,38 @@ from arbomas.knowledge import (
 )
 from arbomas.llm import LLM
 
+# Quantos achados, no máximo, o rastro cita como os que mais favorecem a doença líder
 TOP_CONTRAST_FINDINGS = 3
 
 
 class ConflictKind(StrEnum):
+    """Tipos de conflito entre agentes que o coordenador resolve e registra."""
+
+    # O LLM propôs como principal uma doença diferente da líder na Rede Bayesiana
     DIAGNOSIS_DISAGREEMENT = "diagnosis_disagreement"
+    # Outra doença é a mais provável, mas a dengue não foi excluída e o manejo segue o protocolo dela
     DENGUE_SAFETY = "dengue_safety"
 
 
 class RecommendationOrigin(StrEnum):
+    """De onde veio cada conduta final: do LLM (após aprovação do verificador) ou do protocolo."""
+
     LLM_VERIFIED = "llm_verified"
     PROTOCOL = "protocol"
 
 
 @dataclass(frozen=True)
 class Conflict:
+    """Conflito resolvido, com a descrição em linguagem natural exibida ao usuário e no rastro."""
+
     kind: ConflictKind
     description: str
 
 
 @dataclass(frozen=True)
 class Recommendation:
+    """Conduta final, com a origem e a justificativa (do LLM ou do protocolo)."""
+
     action: Action
     origin: RecommendationOrigin
     justification: str
@@ -75,8 +91,11 @@ class Recommendation:
 
 @dataclass(frozen=True)
 class Decision:
+    """Decisão final do sistema: diagnóstico, risco, condutas, condutas a evitar e conflitos."""
+
     diagnosis: Disease
     posterior: Posterior
+    # Grupo de risco da dengue (A a D) pelo protocolo; None quando não há suspeita de dengue
     risk_group: Conclusion | None
     # Dengue não excluída: manejo pelo protocolo da dengue e contraindicações valendo
     manage_as_dengue: bool
@@ -87,6 +106,12 @@ class Decision:
 
 @dataclass(frozen=True)
 class CaseReport:
+    """Registro completo do caso: o que cada agente produziu, a decisão, o rastro e a explicação.
+
+    Guardar todas as etapas (e não só a decisão) permite auditar o raciocínio na interface e
+    avaliar cada agente separadamente no experimento.
+    """
+
     initial: ClinicalData
     anamnesis: AnamnesisResult
     rules: RulesResult
@@ -94,22 +119,31 @@ class CaseReport:
     verification: Verification
     decision: Decision
     trace: list[str]
+    # None quando a explicação em texto não foi pedida (ela custa uma chamada extra ao LLM)
     explanation: str | None
 
 
 def _ranking(posterior: Posterior) -> list[Disease]:
+    """Doenças da mais à menos provável segundo a Rede Bayesiana."""
     return sorted(posterior, key=posterior.__getitem__, reverse=True)
 
 
 def _percent(probability: float) -> str:
+    """Probabilidade formatada como porcentagem inteira (ex.: 0.734 → "73%")."""
     return f"{probability:.0%}"
+
+
+# --- Decisão: regras determinísticas de resolução de conflitos ------------------------------------
 
 
 def _conflicts(
     diagnosis: Disease, posterior: Posterior, proposal: Proposal | None, manage_as_dengue: bool
 ) -> list[Conflict]:
+    """Detecta e descreve os conflitos entre os agentes e como cada um foi resolvido."""
     conflicts = []
+    # Hipótese principal do LLM (a primeira, pois ele as lista em ordem decrescente de probabilidade)
     llm_top = proposal.hypotheses[0].disease if proposal and proposal.hypotheses else None
+    # Conflito 1: LLM e Rede Bayesiana discordam; prevalece a rede, cujas probabilidades vêm dos achados
     if llm_top is not None and llm_top is not diagnosis:
         conflicts.append(
             Conflict(
@@ -120,6 +154,7 @@ def _conflicts(
                 "porque as probabilidades da rede são calculadas a partir dos achados.",
             )
         )
+    # Conflito 2: probabilidade x segurança; o manejo da dengue prevalece enquanto ela não for excluída
     if manage_as_dengue and diagnosis is not Disease.DENGUE:
         conflicts.append(
             Conflict(
@@ -133,6 +168,12 @@ def _conflicts(
 
 
 def _recommendations(group: Conclusion | None, verification: Verification | None) -> list[Recommendation]:
+    """Condutas finais: as do LLM aprovadas pelo verificador, completadas pelas do protocolo.
+
+    O LLM contribui com condutas e justificativas, mas o protocolo garante o mínimo: toda conduta
+    exigida pelo grupo de risco que o LLM não propôs (ou que foi rejeitada) é acrescentada.
+    """
+    # Condutas propostas pelo LLM que passaram por todas as checagens do verificador
     accepted = [
         Recommendation(
             verdict.proposal.action, RecommendationOrigin.LLM_VERIFIED, verdict.proposal.justification
@@ -140,8 +181,10 @@ def _recommendations(group: Conclusion | None, verification: Verification | None
         for verdict in (verification.recommendations if verification else [])
         if verdict.rejection is None
     ]
+    # Condutas exigidas pelo grupo de risco (nenhuma quando não há suspeita de dengue)
     required = REQUIRED_ACTIONS[group] if group is not None else ()
     already = {recommendation.action for recommendation in accepted}
+    # "group_b" → "B", para a justificativa legível
     group_label = group.value.removeprefix("group_").upper() if group else ""
     completed = [
         Recommendation(
@@ -156,23 +199,36 @@ def _recommendations(group: Conclusion | None, verification: Verification | None
 def decide(
     posterior: Posterior, rules: RulesResult, proposal: Proposal | None, verification: Verification | None
 ) -> Decision:
+    """Combina os resultados dos agentes numa decisão única, sempre pelas mesmas regras.
+
+    `proposal` e `verification` aceitam None para que a decisão também funcione sem o LLM
+    (no experimento, a configuração "só protocolo" decide com `decide(posterior, rules, None, None)`).
+    """
+    # Regra 1: o diagnóstico é a doença líder da Rede Bayesiana, não a sugestão do LLM
     diagnosis = _ranking(posterior)[0]
     group = risk_group(rules.conclusions)
+    # Regra 2 (segurança acima da probabilidade): dengue suspeita pelo protocolo OU ainda plausível
+    # pela rede basta para manejar como dengue
     manage_as_dengue = (
         Conclusion.SUSPECTED_DENGUE in rules.conclusions or posterior[Disease.DENGUE] >= DENGUE_PLAUSIBLE
     )
+    # Manejo como dengue implica evitar anti-inflamatórios e ácido acetilsalicílico (risco de sangramento)
     avoid = list(CONTRAINDICATED_ACTIONS[Conclusion.NSAID_CONTRAINDICATED]) if manage_as_dengue else []
     return Decision(
         diagnosis=diagnosis,
         posterior=posterior,
         risk_group=group,
         manage_as_dengue=manage_as_dengue,
+        # Regra 3: condutas do LLM verificadas + condutas obrigatórias do protocolo
         recommendations=_recommendations(group, verification),
         avoid=avoid,
         conflicts=_conflicts(diagnosis, posterior, proposal, manage_as_dengue),
     )
 
 
+# --- Rastro: fatos em texto, gerados de forma determinística a partir dos resultados dos agentes ---
+
+# Rótulos em português usados nas frases do rastro e na interface
 SOURCE_LABELS = {
     QuestionSource.PROTOCOL: "do protocolo",
     QuestionSource.CONFIRMATION: "de confirmação de achados do relato",
@@ -191,11 +247,14 @@ ORIGIN_LABELS = {
 
 
 def _findings_text(findings: list[Finding]) -> str:
+    """Lista de achados em português, separada por vírgulas ("nenhum" se vazia)."""
     return ", ".join(FINDING_LABELS[finding] for finding in findings) or "nenhum"
 
 
 def _anamnesis_trace(anamnesis: AnamnesisResult) -> list[str]:
+    """Resumo da anamnese: quantas perguntas de cada origem, motivo da parada e respostas positivas."""
     counts = {source: sum(q.source is source for q in anamnesis.questions) for source in QuestionSource}
+    # Só as origens que de fato geraram perguntas aparecem no resumo
     summary = "; ".join(f"{count} {SOURCE_LABELS[source]}" for source, count in counts.items() if count)
     positives = [q.finding for q in anamnesis.questions if q.answer is True]
     return [
@@ -206,7 +265,13 @@ def _anamnesis_trace(anamnesis: AnamnesisResult) -> list[str]:
 
 
 def _bayes_trace(bayes: BayesianAgent, data: ClinicalData, posterior: Posterior) -> str:
+    """Explica a Rede Bayesiana: as duas líderes e os achados que mais favorecem a primeira.
+
+    Usa o contraste por razão de verossimilhança entre a primeira e a segunda colocadas, que é a
+    pergunta que um estudante faria: "por que esta doença e não aquela?".
+    """
     first, second = _ranking(posterior)[:2]
+    # Só pesos positivos (a favor da líder), já ordenados por influência, limitados aos mais fortes
     weights = [(f, w) for f, w in bayes.contrast(data.findings, first, second) if w > 0][
         :TOP_CONTRAST_FINDINGS
     ]
@@ -224,11 +289,14 @@ def _bayes_trace(bayes: BayesianAgent, data: ClinicalData, posterior: Posterior)
 
 
 def _rules_trace(rules: RulesResult) -> str:
+    """Regras do protocolo que dispararam, com nome e descrição (encadeamento para a frente)."""
     fired = "; ".join(f"{rule.name} ({rule.description})" for rule in rules.fired_rules)
     return f"Protocolo: {fired or 'nenhuma regra disparada (sem suspeita de dengue)'}."
 
 
 def _verifier_trace(verification: Verification) -> list[str]:
+    """Saldo do verificador neuro-simbólico: afirmações do LLM aceitas, rejeitadas e por quê."""
+    # Hipóteses e condutas são tratadas juntas como "afirmações" do LLM sujeitas a verificação
     verdicts: list[HypothesisVerdict | ActionVerdict] = [
         *verification.hypotheses,
         *verification.recommendations,
@@ -236,6 +304,7 @@ def _verifier_trace(verification: Verification) -> list[str]:
     rejected = [verdict.rejection for verdict in verdicts if verdict.rejection is not None]
     accepted_count = len(verdicts) - len(rejected)
     lines = [f"Verificador: {accepted_count} afirmação(ões) do LLM aceitas, {len(rejected)} rejeitadas."]
+    # Uma linha por rejeição, com o código da checagem violada (ex.: V1-contraindicacao)
     lines += [f"Verificador — rejeitado ({rejection.check}): {rejection.reason}" for rejection in rejected]
     if verification.dengue_omitted:
         lines.append("Verificador: o LLM omitiu a dengue, embora o protocolo a considere suspeita.")
@@ -243,6 +312,7 @@ def _verifier_trace(verification: Verification) -> list[str]:
 
 
 def _decision_trace(decision: Decision) -> list[str]:
+    """Conflitos resolvidos, condutas finais (com origem) e condutas a evitar."""
     actions = "; ".join(
         f"{ACTION_LABELS[rec.action]} ({ORIGIN_LABELS[rec.origin]})" for rec in decision.recommendations
     )
@@ -261,6 +331,13 @@ def build_trace(
     verification: Verification,
     decision: Decision,
 ) -> list[str]:
+    """Monta o rastro completo, na ordem do pipeline: relato, anamnese, rede, protocolo,
+    verificador e decisão.
+
+    Cada linha é um fato gerado por código a partir dos resultados dos agentes (nada vem do
+    LLM), por isso o rastro é a fonte de verdade da explicação.
+    """
+    # Achados positivos extraídos do relato inicial (antes de qualquer pergunta)
     reported = [finding for finding, present in initial.findings.items() if present]
     return [
         f"Queixa inicial: {_findings_text(reported)} "
@@ -273,6 +350,8 @@ def build_trace(
     ]
 
 
+# Prompt da explicação: o LLM só reescreve o rastro em prosa, proibido de acrescentar fatos
+# (mitigação de alucinação na etapa final)
 EXPLANATION_SYSTEM_PROMPT = """Você explica a conclusão de um sistema educacional de apoio ao diagnóstico
 (casos fictícios) para um estudante de medicina. Escreva em português do Brasil, em 2 ou 3 parágrafos curtos:
 o diagnóstico mais provável e por quê, a classificação de risco e as condutas, e os conflitos resolvidos.
@@ -280,12 +359,21 @@ Use SOMENTE os fatos do rastro abaixo; não acrescente sintomas, exames, probabi
 
 
 class Coordinator:
+    """Orquestra os agentes de um caso, do relato livre ao relatório final.
+
+    Mantém uma única instância de cada agente: o LLM é compartilhado pelo Entrevistador e pelo
+    agente neuro-simbólico, e a Rede Bayesiana é construída uma vez (a construção tem custo).
+    O agente de regras não precisa de instância: é a função pura `evaluate`.
+    """
+
     def __init__(self, llm: LLM, bayes: BayesianAgent | None = None) -> None:
         self._llm = llm
+        # Permite injetar uma rede já construída (ex.: compartilhada no experimento); senão cria uma
         self._bayes = bayes or BayesianAgent()
         self._interviewer = InterviewerAgent(llm)
         self._neurosymbolic = NeuroSymbolicAgent(llm)
 
+    # Expostos para a interface, que conduz a anamnese passo a passo fora de `run`
     @property
     def interviewer(self) -> InterviewerAgent:
         return self._interviewer
@@ -295,15 +383,23 @@ class Coordinator:
         return self._bayes
 
     def run(self, narrative: str, respondent: Respondent, explain: bool = True) -> CaseReport:
+        """Pipeline completo e não interativo: extração do relato, anamnese e conclusão."""
         initial = self._interviewer.extract(narrative)
         anamnesis = run_anamnesis(initial, respondent, self._bayes)
         return self.conclude(initial, anamnesis, explain)
 
     def conclude(self, initial: ClinicalData, anamnesis: AnamnesisResult, explain: bool = True) -> CaseReport:
-        """Etapas após a anamnese: protocolo, proposta verificada, decisão e explicação."""
+        """Etapas após a anamnese: protocolo, proposta verificada, decisão e explicação.
+
+        Separada de `run` porque a interface faz a anamnese interativamente e só depois chama esta
+        etapa; o experimento em lote usa `run`, que encadeia as duas.
+        """
         data, posterior = anamnesis.data, anamnesis.posterior
+        # Agente de regras: classificação de risco pelo protocolo com o caso já completado
         rules = evaluate(data)
+        # Agente neuro-simbólico: o LLM propõe hipóteses e condutas...
         proposal = self._neurosymbolic.propose(data)
+        # ...e o verificador simbólico as confere contra o caso, a Rede Bayesiana e o protocolo
         verification = verify(proposal, data, posterior, rules.conclusions)
         decision = decide(posterior, rules, proposal, verification)
         trace = build_trace(self._bayes, initial, anamnesis, rules, verification, decision)
@@ -311,4 +407,5 @@ class Coordinator:
         return CaseReport(initial, anamnesis, rules, proposal, verification, decision, trace, explanation)
 
     def _explain(self, trace: list[str]) -> str:
+        """Pede ao LLM a explicação em prosa, passando apenas o rastro como fonte de fatos."""
         return self._llm.complete(EXPLANATION_SYSTEM_PROMPT, "Rastro:\n" + "\n".join(trace)).strip()

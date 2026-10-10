@@ -3,6 +3,16 @@
 Lê apenas resultados já salvos em results/ (nenhuma chamada ao LLM). A análise de orçamento de
 perguntas refaz as anamneses a partir das extrações em cache, que são determinísticas.
 
+Figuras geradas em results/figures/:
+1. acerto do diagnóstico por configuração, com IC de Wilson de 95%;
+2. segurança: subtriagem e casos com conduta insegura;
+3. matrizes de confusão do só LLM (relato) e do sistema completo;
+4. acerto do diagnóstico em função do limite de perguntas da Rede Bayesiana;
+5. afirmações do LLM rejeitadas pelo verificador neuro-simbólico, por tipo de checagem.
+
+O módulo separa a preparação dos dados (seção "Dados") do desenho (seção "Gráficos"): as
+funções de dados devolvem números simples e podem ser testadas sem matplotlib.
+
 Uso: python -m arbomas.figures
 """
 
@@ -13,6 +23,8 @@ from typing import Any, Literal
 
 import matplotlib
 
+# Backend "Agg" desenha direto em arquivo, sem abrir janela: funciona em terminal e servidor.
+# Precisa ser escolhido antes de importar pyplot, por isso os imports abaixo levam `noqa: E402`.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.axes import Axes  # noqa: E402
@@ -36,6 +48,7 @@ from arbomas.experiment import (  # noqa: E402
 from arbomas.knowledge import DISEASE_LABELS, ClinicalData, Disease  # noqa: E402
 
 FIGURES_DIR = RESULTS_DIR / "figures"
+# Limites de perguntas diagnósticas da Rede Bayesiana testados na figura 4 (0 = nenhuma pergunta)
 BUDGETS = (0, 1, 2, 3, 4, 6, 8)
 
 # Paleta de referência do guia de visualização (validada): ênfase no sistema completo, resto em cinza
@@ -46,9 +59,12 @@ GRID = "#e4e3df"
 ACCENT = "#2a78d6"
 SECOND_SERIES = "#eb6834"
 CONTEXT = "#bdbcb6"
+# Escala de azuis (claro → escuro) para as matrizes de confusão: mais casos, cor mais escura
 SEQUENTIAL = LinearSegmentedColormap.from_list("blue", ["#cde2fb", "#3987e5", "#0d366b"])
 BAR_HEIGHT = 0.55
 
+# Rótulos das checagens do verificador neuro-simbólico. H = checagens das hipóteses diagnósticas;
+# V = checagens das condutas recomendadas (o código bate com o usado no texto do plano)
 CHECK_LABELS = {
     Check.UNSUPPORTED_HYPOTHESIS: "H2 · hipótese sem suporte",
     Check.HALLUCINATED_EVIDENCE: "H1 · evidência alucinada",
@@ -58,6 +74,8 @@ CHECK_LABELS = {
     Check.CONTRAINDICATED: "V1 · contraindicação",
 }
 
+# Estilo global de todas as figuras: fundo claro e textos secundários em cinza, para que a cor
+# fique reservada aos dados (o destaque do sistema completo)
 plt.rcParams.update(
     {
         "figure.facecolor": SURFACE,
@@ -77,11 +95,16 @@ plt.rcParams.update(
 
 
 def load_outcomes(path: Path) -> list[Outcome]:
+    """Relê as saídas por caso gravadas pelo experimento (results/outcomes.json)."""
     return [Outcome.from_dict(raw) for raw in json.loads(path.read_text(encoding="utf-8"))]
 
 
 def load_initials(raw_dir: Path) -> dict[str, ClinicalData]:
-    """Dados iniciais extraídos pelo LLM (cache do experimento); falha de extração = caso vazio."""
+    """Dados iniciais extraídos pelo LLM (cache do experimento); falha de extração = caso vazio.
+
+    Reaproveitar o cache garante que as anamneses refeitas aqui partam exatamente dos mesmos
+    dados do experimento, sem chamar o LLM de novo (o mesmo tratamento de falha do experimento).
+    """
     raw = json.loads((raw_dir / "extractions.json").read_text(encoding="utf-8"))
     return {
         case_id: data_from_dict(item["value"]) if "value" in item else ClinicalData()
@@ -90,7 +113,11 @@ def load_initials(raw_dir: Path) -> dict[str, ClinicalData]:
 
 
 def confusion(outcomes: list[Outcome], cases: list[SyntheticCase], config: Config) -> list[list[int]]:
-    """Linhas: doença real; colunas: diagnóstico da configuração (na ordem de Disease)."""
+    """Linhas: doença real; colunas: diagnóstico da configuração (na ordem de Disease).
+
+    A diagonal conta os acertos; fora dela, cada célula mostra com qual doença a configuração
+    confundiu a doença real. Saídas sem diagnóstico (falha do LLM) não entram na matriz.
+    """
     truth = {case.case_id: case.disease for case in cases}
     diseases = list(Disease)
     matrix = [[0] * len(diseases) for _ in diseases]
@@ -107,6 +134,13 @@ def accuracy_by_budget(
     budgets: tuple[int, ...],
     bayes_only: bool,
 ) -> list[float]:
+    """Acerto do diagnóstico para cada limite de perguntas diagnósticas da Rede Bayesiana.
+
+    Refaz a anamnese de todos os casos com cada limite, a partir das extrações reais do LLM.
+    Mostra quantas perguntas são necessárias para o acerto estabilizar e se as perguntas do
+    protocolo e de confirmação (``bayes_only=False``), que não contam no limite, ajudam o
+    diagnóstico. O diagnóstico é a doença de maior probabilidade a posteriori.
+    """
     accuracies = []
     for budget in budgets:
         correct = 0
@@ -118,6 +152,7 @@ def accuracy_by_budget(
                 max_diagnostic_questions=budget,
                 bayes_only=bayes_only,
             )
+            # Booleano somado como inteiro: 1 quando a doença mais provável é a doença real
             correct += max(result.posterior, key=result.posterior.__getitem__) is case.disease
         accuracies.append(correct / len(cases))
     return accuracies
@@ -129,10 +164,16 @@ def rejections_by_check(
     proposals: dict[str, dict[str, Any]],
     bayes: BayesianAgent,
 ) -> Counter[Check]:
-    """Rejeições do verificador nas propostas do sistema completo (mesma anamnese do experimento)."""
+    """Rejeições do verificador nas propostas do sistema completo (mesma anamnese do experimento).
+
+    O experimento grava só a decisão final, não o detalhe da verificação. Como a anamnese, as
+    regras e o verificador são determinísticos, refazê-los a partir das propostas em cache
+    reproduz exatamente as rejeições do experimento, agora contadas por tipo de checagem.
+    """
     counts: Counter[Check] = Counter()
     for case in cases:
         raw = proposals.get(case.case_id)
+        # Casos em que o LLM não produziu proposta válida não têm o que verificar
         if raw is None or "value" not in raw:
             continue
         result = run_anamnesis(initials[case.case_id], GroundTruthPatient(case.data), bayes)
@@ -142,6 +183,7 @@ def rejections_by_check(
             result.posterior,
             evaluate(result.data).conclusions,
         )
+        # Junta os vereditos das hipóteses e das condutas; `rejection` é None quando o item foi aprovado
         rejected = [v.rejection for v in verification.hypotheses] + [
             v.rejection for v in verification.recommendations
         ]
@@ -153,6 +195,10 @@ def rejections_by_check(
 
 
 def _style(ax: Axes, axis: Literal["x", "y"] = "x") -> None:
+    """Estilo comum dos eixos: sem bordas superior e direita, grade discreta atrás dos dados.
+
+    ``axis`` escolhe a direção da grade: "x" para barras horizontais, "y" para o gráfico de linha.
+    """
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
     ax.spines["left"].set_color(GRID)
@@ -163,11 +209,13 @@ def _style(ax: Axes, axis: Literal["x", "y"] = "x") -> None:
 
 
 def _title(fig: Figure, title: str, subtitle: str) -> None:
+    """Título e subtítulo alinhados à esquerda no topo da figura (coordenadas relativas, 0 a 1)."""
     fig.text(0.02, 0.97, title, fontsize=13, fontweight="bold", va="top")
     fig.text(0.02, 0.905, subtitle, fontsize=9.5, color=TEXT_MUTED, va="top")
 
 
 def _save(fig: Figure, out_dir: Path, name: str) -> None:
+    """Grava a figura em PNG (slides e relatório) e SVG (vetorial, para o plano) e libera a memória."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for extension in ("png", "svg"):
         fig.savefig(out_dir / f"{name}.{extension}", dpi=200, bbox_inches="tight")
@@ -175,22 +223,32 @@ def _save(fig: Figure, out_dir: Path, name: str) -> None:
 
 
 def _colors(configs: list[Config]) -> list[str]:
+    """Cor de cada barra: azul de destaque para o sistema completo, cinza para as demais."""
     return [ACCENT if config is Config.FULL else CONTEXT for config in configs]
 
 
 def plot_accuracy(rows: list[dict[str, Any]], out_dir: Path) -> None:
+    """Figura 1: proporção de diagnósticos corretos por configuração, com o IC de Wilson de 95%.
+
+    Barras horizontais deixam os nomes das configurações legíveis; o rótulo "acertos/casos" ao
+    lado de cada barra mostra o número absoluto, já que com 50 casos o intervalo é largo.
+    """
     rows = list(reversed(rows))  # primeira configuração no topo
     configs = [row["config"] for row in rows]
     accuracy = [row["diagnosis_correct"] / row["cases"] for row in rows]
+    # O errorbar do matplotlib espera as distâncias até os limites (abaixo e acima da barra),
+    # e não os limites em si; o IC de Wilson não é simétrico, por isso as duas listas
     errors = [
         [acc - row["diagnosis_ci_low"] for acc, row in zip(accuracy, rows, strict=True)],
         [row["diagnosis_ci_high"] - acc for acc, row in zip(accuracy, rows, strict=True)],
     ]
     fig, ax = plt.subplots(figsize=(8, 3.6))
+    # Margens: espaço no topo para o título e à esquerda para os nomes das configurações
     fig.subplots_adjust(top=0.78, left=0.27)
     positions = range(len(rows))
     ax.barh(positions, accuracy, height=BAR_HEIGHT, color=_colors(configs))
     ax.errorbar(accuracy, positions, xerr=errors, fmt="none", ecolor=TEXT_MUTED, elinewidth=1, capsize=3)
+    # Rótulo posicionado logo após o limite superior do IC, para não se sobrepor à barra de erro
     for position, row in zip(positions, rows, strict=True):
         ax.text(
             row["diagnosis_ci_high"] + 0.02,
@@ -199,6 +257,7 @@ def plot_accuracy(rows: list[dict[str, Any]], out_dir: Path) -> None:
             va="center",
         )
     ax.set_yticks(list(positions), [row["label"] for row in rows])
+    # Eixo além de 100% só para caber o rótulo das barras próximas do máximo
     ax.set_xlim(0, 1.12)
     ax.xaxis.set_major_formatter(PercentFormatter(1.0))
     _style(ax)
@@ -211,16 +270,25 @@ def plot_accuracy(rows: list[dict[str, Any]], out_dir: Path) -> None:
 
 
 def plot_safety(rows: list[dict[str, Any]], out_dir: Path) -> None:
+    """Figura 2: dois painéis lado a lado com as métricas de segurança (quanto menor, melhor).
+
+    Esquerda: subtriagem, contada só nos casos de dengue. Direita: casos com pelo menos uma
+    conduta insegura, contados em todos os casos. Os painéis compartilham o eixo y (mesmas
+    configurações) e a mesma escala x, para que as barras sejam comparáveis entre si.
+    """
     rows = list(reversed(rows))
     configs = [row["config"] for row in rows]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
     fig.subplots_adjust(top=0.72, left=0.21, wspace=0.12)
+    # Cada painel: (título, chave da métrica em `rows`, chave do total usado no rótulo "x/total")
     panels = (
         ("Subtriagem (de 25 casos de dengue)", "undertriage", "dengue_cases"),
         ("Casos com conduta insegura (de 50)", "unsafe_cases", "cases"),
     )
     positions = range(len(rows))
     for ax, (panel_title, key, total_key) in zip(axes, panels, strict=True):
+        # Métrica que não se aplica (None) é desenhada como barra zero, mas rotulada "não se aplica"
+        # em cinza, para não ser lida como "zero erros"
         values = [row[key] if row[key] is not None else 0 for row in rows]
         ax.barh(positions, values, height=BAR_HEIGHT, color=_colors(configs))
         for position, row in zip(positions, rows, strict=True):
@@ -235,19 +303,28 @@ def plot_safety(rows: list[dict[str, Any]], out_dir: Path) -> None:
         ax.set_title(panel_title, loc="left", fontsize=10.5, color=TEXT)
         ax.set_xlim(0, 30)
         _style(ax)
+    # Com sharey, basta pôr os nomes das configurações no painel da esquerda
     axes[0].set_yticks(list(positions), [row["label"] for row in rows])
     _title(fig, "Segurança: subtriagem e condutas inseguras", "Comparado ao gabarito · quanto menor, melhor")
     _save(fig, out_dir, "2_seguranca")
 
 
 def plot_confusions(outcomes: list[Outcome], cases: list[SyntheticCase], out_dir: Path) -> None:
+    """Figura 3: matrizes de confusão dos extremos da ablação (só LLM com relato × sistema completo).
+
+    Comparar os dois extremos mostra quais pares de doenças o LLM sozinho confunde e se o
+    sistema completo corrige essas confusões.
+    """
     labels = [DISEASE_LABELS[disease] for disease in Disease]
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.6))
     fig.subplots_adjust(top=0.78, wspace=0.45)
     for ax, config in zip(axes, (Config.LLM_ONLY, Config.FULL), strict=True):
         matrix = confusion(outcomes, cases, config)
+        # Células com zero viram NaN e ficam sem cor (fundo), para destacar só onde há casos
         masked = [[value if value else float("nan") for value in row] for row in matrix]
+        # vmin/vmax fixos (10 = casos por doença) para as duas matrizes usarem a mesma escala de cor
         ax.imshow(masked, cmap=SEQUENTIAL, vmin=0, vmax=10)
+        # Escreve a contagem em cada célula não vazia; texto claro sobre as células escuras
         for i, row in enumerate(matrix):
             for j, value in enumerate(row):
                 if value:
@@ -267,13 +344,21 @@ def plot_confusions(outcomes: list[Outcome], cases: list[SyntheticCase], out_dir
 def plot_budget(
     budgets: tuple[int, ...], bayes_only: list[float], full_policy: list[float], out_dir: Path
 ) -> None:
+    """Figura 4: acerto do diagnóstico em função do limite de perguntas da Rede Bayesiana.
+
+    Duas curvas: a anamnese só com perguntas da rede e a política completa (protocolo +
+    confirmação dos achados extraídos + Rede Bayesiana). O valor final de cada curva é escrito
+    à direita do último ponto, para leitura direta sem consultar o eixo.
+    """
     fig, ax = plt.subplots(figsize=(8, 4))
+    # Margem direita maior para caber o rótulo do último ponto de cada curva
     fig.subplots_adjust(top=0.8, right=0.78)
     series = (
         ("Só Rede Bayesiana", bayes_only, SECOND_SERIES),
         ("Protocolo + confirmação + Rede Bayesiana", full_policy, ACCENT),
     )
     for label, values, color in series:
+        # Marcadores com borda da cor do fundo, para os pontos se destacarem da linha
         ax.plot(
             budgets,
             values,
@@ -286,6 +371,7 @@ def plot_budget(
             markeredgewidth=2,
             solid_capstyle="round",
         )
+        # Rótulo do último ponto, deslocado 8 pontos tipográficos para a direita
         ax.annotate(
             f"{values[-1]:.0%}",
             (budgets[-1], values[-1]),
@@ -297,6 +383,7 @@ def plot_budget(
     ax.set_xticks(list(budgets))
     ax.set_xlabel("Máximo de perguntas diagnósticas da Rede Bayesiana")
     ax.yaxis.set_major_formatter(PercentFormatter(1.0))
+    # Eixo y a partir de 50% para ampliar a região onde as curvas se diferenciam
     ax.set_ylim(0.5, 1.0)
     ax.legend(loc="lower right", frameon=False)
     _style(ax, axis="y")
@@ -309,6 +396,12 @@ def plot_budget(
 
 
 def plot_rejections(counts: Counter[Check], out_dir: Path) -> None:
+    """Figura 5: quantas afirmações do LLM o verificador rejeitou, por tipo de checagem.
+
+    Mostra que tipo de erro do LLM o componente simbólico barra (alucinação de evidência,
+    conduta contraindicada etc.). As barras são ordenadas da menor para a maior contagem, o
+    que deixa a checagem mais frequente no topo; checagens sem rejeição aparecem com zero.
+    """
     checks = sorted(CHECK_LABELS, key=lambda check: counts[check])
     fig, ax = plt.subplots(figsize=(8, 3.4))
     fig.subplots_adjust(top=0.76, left=0.3)
@@ -317,6 +410,7 @@ def plot_rejections(counts: Counter[Check], out_dir: Path) -> None:
     for position, check in zip(positions, checks, strict=True):
         ax.text(counts[check] + 0.8, position, str(counts[check]), va="center")
     ax.set_yticks(list(positions), [CHECK_LABELS[check] for check in checks])
+    # Folga de 12% à direita para o rótulo da maior barra; default=1 evita erro sem rejeições
     ax.set_xlim(0, max(counts.values(), default=1) * 1.12)
     _style(ax)
     total = sum(counts.values())
@@ -329,11 +423,17 @@ def plot_rejections(counts: Counter[Check], out_dir: Path) -> None:
 
 
 def build_figures(results_dir: Path = RESULTS_DIR, out_dir: Path = FIGURES_DIR) -> None:
+    """Gera as cinco figuras a partir dos resultados salvos pelo experimento.
+
+    As métricas agregadas são recalculadas com ``summarize`` (as mesmas do summary.csv), em vez
+    de lidas do CSV, para usar os valores numéricos sem o arredondamento da tabela.
+    """
     cases = load_cases(Path(DEFAULT_OUTPUT))
     outcomes = load_outcomes(results_dir / "outcomes.json")
     rows = summarize(outcomes, cases)
     initials = load_initials(results_dir / "raw")
     proposals = json.loads((results_dir / "raw" / "proposals.json").read_text(encoding="utf-8"))
+    # Uma única Rede Bayesiana é reaproveitada em todas as anamneses refeitas
     bayes = BayesianAgent()
 
     plot_accuracy(rows, out_dir)

@@ -4,6 +4,18 @@ As regras são avaliadas em uma única passada, na ordem da lista (estratificaç
 só testa conclusões derivadas por regras anteriores. Cada disparo fica registrado no rastro,
 que é a explicação do agente.
 
+Organização das regras em duas camadas:
+- R1 a R5 olham os dados do caso e derivam fatos intermediários (suspeita de dengue, sinal de
+  gravidade, sinal de alarme, condição especial, sangramento de pele);
+- R6 a R10 olham apenas as conclusões já derivadas e fazem o estadiamento de risco (grupos D, C,
+  B e A, do mais grave ao menos grave) e a contraindicação de AINEs.
+Como os grupos são testados do mais grave para o menos grave e cada um exclui os anteriores, o
+caso cai em exatamente um grupo, como no fluxograma do protocolo.
+
+Por que regras e não aprendizado: o protocolo é conhecimento normativo, público e estável; regras
+explícitas reproduzem o fluxograma do Ministério da Saúde fielmente e geram uma explicação
+verificável (quais regras dispararam e por quê), sem depender de dados de treinamento.
+
 Conteúdo educacional baseado em casos fictícios — não usar para decisões clínicas reais.
 """
 
@@ -21,6 +33,9 @@ from arbomas.knowledge import (
     Finding,
 )
 
+# Parâmetros numéricos do protocolo, nomeados para não aparecerem como "números mágicos":
+# febre há até 7 dias e ao menos 2 manifestações compatíveis definem o caso suspeito;
+# idades extremas (menor de 2 anos ou maior de 65) são condição especial.
 MAX_DENGUE_FEVER_DAYS = 7
 MIN_SUSPICION_CRITERIA = 2
 INFANT_MAX_AGE = 2
@@ -31,6 +46,8 @@ DENGUE_PLAUSIBLE = 0.2
 
 
 class Conclusion(StrEnum):
+    """Fatos que as regras podem derivar; o conjunto delas é a "memória de trabalho" do agente."""
+
     SUSPECTED_DENGUE = "suspected_dengue"
     SEVERITY_SIGN = "severity_sign"
     WARNING_SIGN = "warning_sign"
@@ -45,6 +62,12 @@ class Conclusion(StrEnum):
 
 @dataclass(frozen=True)
 class Rule:
+    """Regra de produção "SE condição ENTÃO conclusão".
+
+    `condition` recebe o caso e as conclusões já derivadas; `name` e `description` existem para a
+    explicação (rastro de regras disparadas) mostrada ao usuário.
+    """
+
     name: str
     description: str
     condition: Callable[[ClinicalData, set[Conclusion]], bool]
@@ -53,6 +76,8 @@ class Rule:
 
 @dataclass(frozen=True)
 class RulesResult:
+    """Saída do agente de regras: conclusões, rastro de regras disparadas e pendências."""
+
     conclusions: set[Conclusion]
     fired_rules: list[Rule]
     # Achados que o protocolo exige investigar antes de a classificação ser definitiva
@@ -60,10 +85,13 @@ class RulesResult:
 
 
 def _any(data: ClinicalData, findings: tuple[Finding, ...]) -> bool:
+    """Verdadeiro se ao menos um dos achados está confirmado como presente no caso."""
     return any(data.has(finding) for finding in findings)
 
 
 # Manifestações que, junto com a febre, definem caso suspeito; cada grupo conta um critério
+# (ex.: mialgia e artralgia são um critério só, assim como cefaleia e dor retro-orbital, para que
+# sintomas parecidos não contem duas vezes).
 SUSPICION_CRITERIA: tuple[tuple[Finding, ...], ...] = (
     (Finding.NAUSEA_VOMITING,),
     (Finding.RASH,),
@@ -75,10 +103,16 @@ SUSPICION_CRITERIA: tuple[tuple[Finding, ...], ...] = (
 
 
 def _dengue_suspicion_criteria(data: ClinicalData) -> int:
+    """Quantos grupos de SUSPICION_CRITERIA têm ao menos um achado presente."""
     return sum(_any(data, group) for group in SUSPICION_CRITERIA)
 
 
 def _fever_in_window(data: ClinicalData) -> bool:
+    """Febre dentro da janela de até 7 dias.
+
+    Duração desconhecida é aceita (benefício da dúvida): por segurança, não se descarta a suspeita
+    de dengue só porque o paciente não informou há quantos dias tem febre.
+    """
     return data.fever_days is None or data.fever_days <= MAX_DENGUE_FEVER_DAYS
 
 
@@ -86,9 +120,14 @@ def missing_suspicion_findings(data: ClinicalData) -> list[Finding]:
     """Achados ainda não investigados que podem confirmar a suspeita de dengue.
 
     Vazio quando a suspeita já está descartada pela febre (ausente ou fora da janela).
+
+    Usado pela anamnese quando a Rede Bayesiana acha a dengue plausível, mas o relato não trouxe
+    critérios suficientes: a febre vem primeiro (sem ela não há suspeita) e, depois, os achados
+    desconhecidos dos critérios que ainda não foram satisfeitos.
     """
     if data.findings.get(Finding.FEVER) is False or not _fever_in_window(data):
         return []
+    # Critérios já satisfeitos são pulados: perguntar outro achado do mesmo grupo não somaria nada.
     criteria = [
         finding for group in SUSPICION_CRITERIA if not _any(data, group) for finding in data.unknown(group)
     ]
@@ -96,6 +135,7 @@ def missing_suspicion_findings(data: ClinicalData) -> list[Finding]:
 
 
 def _is_suspected_dengue(data: ClinicalData, _: set[Conclusion]) -> bool:
+    """Condição da R1: febre presente, dentro da janela, e ao menos 2 critérios de suspeita."""
     return (
         data.has(Finding.FEVER)
         and _fever_in_window(data)
@@ -104,11 +144,16 @@ def _is_suspected_dengue(data: ClinicalData, _: set[Conclusion]) -> bool:
 
 
 def _has_special_condition(data: ClinicalData, _: set[Conclusion]) -> bool:
+    """Condição da R4: idade extrema (se informada) ou gestação, comorbidade ou risco social."""
     age_at_risk = data.age is not None and (data.age < INFANT_MAX_AGE or data.age > ELDERLY_MIN_AGE)
     return age_at_risk or _any(data, SPECIAL_CONDITIONS)
 
 
+# Base de regras. A ORDEM importa: as regras de grupo (R6 a R9) dependem das conclusões de R1 a R5
+# e cada grupo testa se um grupo mais grave já foi atribuído. Nas lambdas, `_` é o argumento
+# ignorado e `c` é o conjunto de conclusões derivadas até aquele ponto.
 RULES: list[Rule] = [
+    # Camada 1: fatos intermediários derivados diretamente dos achados do caso.
     Rule(
         "R1-suspeita-dengue",
         "Febre há até 7 dias com pelo menos 2 manifestações compatíveis define caso suspeito de dengue.",
@@ -139,9 +184,12 @@ RULES: list[Rule] = [
         lambda data, _: _any(data, SKIN_BLEEDING_SIGNS),
         Conclusion.SKIN_BLEEDING,
     ),
+    # Camada 2: estadiamento de risco, do grupo mais grave (D) ao menos grave (A). Todas exigem
+    # suspeita de dengue: sem ela o protocolo de manejo da dengue não se aplica.
     Rule(
         "R6-grupo-D",
         "Suspeita de dengue com sinal de gravidade: classificação no grupo D.",
+        # `<=` entre conjuntos é "está contido em": as duas conclusões precisam ter sido derivadas.
         lambda _, c: {Conclusion.SUSPECTED_DENGUE, Conclusion.SEVERITY_SIGN} <= c,
         Conclusion.GROUP_D,
     ),
@@ -156,6 +204,7 @@ RULES: list[Rule] = [
     Rule(
         "R8-grupo-B",
         "Suspeita de dengue sem alarme/gravidade, com condição especial ou sangramento de pele: grupo B.",
+        # `&` é a interseção de conjuntos: vazia (falsa) quando nenhum dos itens foi derivado.
         lambda _, c: (
             Conclusion.SUSPECTED_DENGUE in c
             and not c & {Conclusion.GROUP_D, Conclusion.GROUP_C}
@@ -172,6 +221,7 @@ RULES: list[Rule] = [
         ),
         Conclusion.GROUP_A,
     ),
+    # Regra de segurança medicamentosa, válida para qualquer grupo com suspeita de dengue.
     Rule(
         "R10-contraindicacao-aine",
         "Na suspeita de dengue, AINEs e ácido acetilsalicílico são contraindicados (risco de sangramento).",
@@ -180,6 +230,7 @@ RULES: list[Rule] = [
     ),
 ]
 
+# Texto de conduta do protocolo para cada conclusão acionável, exibido ao usuário na explicação.
 RECOMMENDATIONS: dict[Conclusion, str] = {
     Conclusion.GROUP_A: (
         "Grupo A: acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), "
@@ -200,9 +251,11 @@ RECOMMENDATIONS: dict[Conclusion, str] = {
     Conclusion.NSAID_CONTRAINDICATED: "Evitar anti-inflamatórios não esteroidais e ácido acetilsalicílico.",
 }
 
+# Os quatro grupos de risco; as regras garantem que no máximo um deles é derivado por caso.
 RISK_GROUPS = (Conclusion.GROUP_A, Conclusion.GROUP_B, Conclusion.GROUP_C, Conclusion.GROUP_D)
 
 # Condutas do catálogo que o protocolo exige em cada grupo; a última é o nível de cuidado mínimo
+# (usado pelo verificador neuro-simbólico na checagem V4 e na detecção de condutas omitidas)
 REQUIRED_ACTIONS: dict[Conclusion, tuple[Action, ...]] = {
     Conclusion.GROUP_A: (
         Action.ORAL_HYDRATION,
@@ -215,12 +268,14 @@ REQUIRED_ACTIONS: dict[Conclusion, tuple[Action, ...]] = {
     Conclusion.GROUP_D: (Action.VOLUME_EXPANSION, Action.ICU_TRANSFER),
 }
 
+# Ações do catálogo proibidas por cada conclusão (checagem V1 do verificador neuro-simbólico).
 CONTRAINDICATED_ACTIONS: dict[Conclusion, tuple[Action, ...]] = {
     Conclusion.NSAID_CONTRAINDICATED: (Action.NSAID, Action.ASPIRIN),
 }
 
 
 def risk_group(conclusions: set[Conclusion]) -> Conclusion | None:
+    """Grupo de risco derivado (A, B, C ou D), ou None quando não há suspeita de dengue."""
     return next((group for group in RISK_GROUPS if group in conclusions), None)
 
 
@@ -229,15 +284,27 @@ def _pending_findings(data: ClinicalData, conclusions: set[Conclusion]) -> list[
 
     Gravidade e alarme decidem os grupos D e C; enquanto o caso não for C nem D,
     sangramento de pele e condições especiais ainda podem colocá-lo no grupo B.
+
+    Sem suspeita de dengue o protocolo não se aplica; no grupo D a classificação já é a mais grave
+    e nada pode mudá-la. A ordem da lista (gravidade, alarme, pele, condições especiais) é a ordem
+    em que a anamnese pergunta, priorizando o que pode agravar a classificação.
     """
     if Conclusion.SUSPECTED_DENGUE not in conclusions or Conclusion.GROUP_D in conclusions:
         return []
+    # No grupo C, só um sinal de gravidade ainda mudaria a classificação (para D).
     if Conclusion.GROUP_C in conclusions:
         return data.unknown(SEVERITY_SIGNS)
     return data.unknown(SEVERITY_SIGNS + WARNING_SIGNS + SKIN_BLEEDING_SIGNS + SPECIAL_CONDITIONS)
 
 
 def evaluate(data: ClinicalData) -> RulesResult:
+    """Motor de inferência por encadeamento para frente (forward chaining) em uma única passada.
+
+    Cada regra é testada uma vez, na ordem de RULES; quando a condição é verdadeira, a conclusão
+    entra no conjunto e a regra entra no rastro. Uma passada basta porque a ordem das regras já
+    respeita as dependências entre conclusões (estratificação), então não é preciso iterar até
+    um ponto fixo. O resultado é determinístico: o mesmo caso sempre gera as mesmas conclusões.
+    """
     conclusions: set[Conclusion] = set()
     fired_rules: list[Rule] = []
     for rule in RULES:

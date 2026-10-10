@@ -6,6 +6,17 @@ Fluxo: relato livre → anamnese em forma de chat (perguntas escolhidas pelo pro
 Rede Bayesiana, formuladas e interpretadas pelo LLM) → conclusão com diagnóstico, risco,
 condutas, conflitos resolvidos e rastro. No modo de demonstração, um caso sintético é
 respondido automaticamente pelo gabarito, sem esperar pelo usuário.
+
+Modelo de execução do Streamlit: a cada interação (clique, texto enviado) o script inteiro é
+executado de novo, de cima a baixo. Por isso o estado da conversa fica em `st.session_state`,
+que sobrevive entre execuções, e a tela é uma máquina de estados simples guardada em
+`st.session_state.phase`:
+- "input": formulário do relato inicial;
+- "anamnesis": chat com uma pergunta por vez, decidida por `next_step`;
+- "done": conclusão do coordenador.
+
+A interface não decide nada clínico: reutiliza `next_step`/`record_answer` da anamnese e
+`Coordinator.conclude`, os mesmos usados no experimento, e só cuida de exibir e coletar respostas.
 """
 
 from dataclasses import dataclass
@@ -39,12 +50,16 @@ from arbomas.knowledge import (
 )
 from arbomas.llm import OllamaLLM
 
+# --- Constantes de apresentação ---------------------------------------------------------------------
+# Gráfico: a doença líder em azul de destaque; as demais em cinza neutro, como contexto
 ACCENT_COLOR = "#2a78d6"
 CONTEXT_COLOR = "#a3a29c"
 # Cor do rótulo de valor ao lado da barra: branco no tema escuro; no claro, o cinza dos eixos do Streamlit
 LABEL_COLORS = {"dark": "#ffffff", "light": "#808495"}
 AXIS_TICKS = [0, 0.25, 0.5, 0.75, 1]
+# Respostas possíveis às perguntas: sim, não e "não sei" (None mantém o achado desconhecido)
 ANSWER_LABELS = {True: "Sim", False: "Não", None: "Não sei"}
+# Legenda exibida sob cada pergunta, explicando ao usuário por que ela está sendo feita
 SOURCE_CAPTIONS = {
     QuestionSource.PROTOCOL: "Protocolo: achado necessário para a classificação de risco da dengue.",
     QuestionSource.CONFIRMATION: (
@@ -60,22 +75,32 @@ GROUP_LABELS = {"group_a": "Grupo A", "group_b": "Grupo B", "group_c": "Grupo C"
 
 @dataclass
 class Message:
+    """Mensagem do chat: papel ("user" ou "assistant"), texto e legenda opcional (origem)."""
+
     role: str
     text: str
     caption: str = ""
 
 
+# --- Recursos compartilhados ------------------------------------------------------------------------
+# `st.cache_resource` cria o objeto uma única vez por processo e o reutiliza em todas as execuções
+# do script (e entre sessões), evitando reconstruir a Rede Bayesiana e reler os casos a cada clique.
+
+
 @st.cache_resource
 def get_coordinator() -> Coordinator:
+    """Coordenador único da aplicação, com o LLM local via Ollama."""
     return Coordinator(OllamaLLM())
 
 
 @st.cache_resource
 def get_cases() -> dict[str, SyntheticCase]:
+    """Casos sintéticos gerados pelo projeto, indexados pelo identificador, para o seletor de exemplos."""
     return {case.case_id: case for case in load_cases(Path(DEFAULT_OUTPUT))}
 
 
 def reset() -> None:
+    """Começa um novo caso: apaga o estado da conversa, mas preserva as opções da barra lateral."""
     for key in list(st.session_state):
         if key not in ("case_id", "auto_answer", "explain"):
             del st.session_state[key]
@@ -83,7 +108,14 @@ def reset() -> None:
 
 
 def posterior_chart(posterior: Posterior) -> alt.LayerChart:
+    """Gráfico de barras horizontais com a probabilidade de cada doença pela Rede Bayesiana.
+
+    Só a doença líder recebe cor de destaque e rótulo de porcentagem, para o olhar ir direto a
+    ela; as demais ficam em cinza como contexto. A ordem das doenças é fixa (a do enum `Disease`)
+    para as barras não trocarem de lugar a cada resposta, o que facilita ver a evolução.
+    """
     leader = max(posterior, key=posterior.__getitem__)
+    # Uma linha por doença; "líder" controla a cor e "rótulo" só é preenchido para a líder
     rows = [
         {
             "doença": DISEASE_LABELS[disease],
@@ -94,6 +126,7 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
         for disease, probability in posterior.items()
     ]
     order = [DISEASE_LABELS[disease] for disease in Disease]
+    # Codificação comum às duas camadas: doença no eixo Y e probabilidade (0 a 100%) no eixo X
     base = alt.Chart(pd.DataFrame(rows)).encode(
         y=alt.Y("doença:N", sort=order, title=None),
         x=alt.X(
@@ -103,10 +136,12 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
             title=None,
         ),
     )
+    # Camada 1: barras, com tooltip mostrando a probabilidade exata de qualquer doença
     bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
         color=alt.condition("datum.líder", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
         tooltip=[alt.Tooltip("doença:N"), alt.Tooltip("probabilidade:Q", format=".1%")],
     )
+    # Camada 2: texto ao lado da barra, com cor escolhida pelo tema ativo para manter a legibilidade
     label_color = LABEL_COLORS["dark" if st.context.theme.type == "dark" else "light"]
     labels = base.mark_text(align="left", dx=6, fontWeight="bold", color=label_color).encode(text="rótulo:N")
     chart: alt.LayerChart = (bars + labels).properties(height=190)
@@ -114,7 +149,13 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
 
 
 def question_text(finding: Finding, source: QuestionSource) -> str:
-    """Texto da pergunta: achados de exame vão ao examinador; sintomas, ao paciente (via LLM)."""
+    """Texto da pergunta: achados de exame vão ao examinador; sintomas, ao paciente (via LLM).
+
+    Achados de exame (ex.: leucopenia, prova do laço positiva) não podem ser respondidos pelo
+    paciente, então recebem um texto fixo dirigido a quem examina. Para sintomas, o LLM formula
+    uma pergunta em linguagem leiga; o texto fica em cache na sessão porque o Streamlit reexecuta
+    o script a cada interação e, sem o cache, o LLM seria chamado de novo (e poderia mudar o texto).
+    """
     if finding in EXAM_FINDINGS:
         return f"Pergunta ao examinador: o paciente apresenta {FINDING_LABELS[finding]}?"
     cached: dict[Finding, str] = st.session_state.setdefault("question_texts", {})
@@ -125,11 +166,17 @@ def question_text(finding: Finding, source: QuestionSource) -> str:
 
 
 def template_question(finding: Finding) -> str:
+    """Pergunta em formato fixo, usada no modo de demonstração (sem chamar o LLM para formular)."""
     prefix = "Exame" if finding in EXAM_FINDINGS else "Paciente"
     return f"{prefix}: {FINDING_LABELS[finding]}?"
 
 
 def finish_anamnesis(stop_reason: StopReason) -> None:
+    """Encerra a anamnese e roda as etapas finais do coordenador (protocolo, verificação, decisão).
+
+    Monta o `AnamnesisResult` a partir do estado da sessão, já que na interface a anamnese foi
+    conduzida passo a passo, e não por `run_anamnesis`.
+    """
     coordinator = get_coordinator()
     data: ClinicalData = st.session_state.data
     anamnesis = AnamnesisResult(
@@ -145,6 +192,7 @@ def finish_anamnesis(stop_reason: StopReason) -> None:
 
 
 def answer_current(finding: Finding, source: QuestionSource, answer: bool | None, text: str) -> None:
+    """Registra a resposta do usuário no chat e no caso clínico (via `record_answer` da anamnese)."""
     st.session_state.messages.append(Message("user", text))
     st.session_state.data, st.session_state.questions = record_answer(
         st.session_state.data, st.session_state.questions, Question(finding, source, answer)
@@ -152,9 +200,16 @@ def answer_current(finding: Finding, source: QuestionSource, answer: bool | None
 
 
 def handle_start(narrative: str) -> None:
+    """Inicia o atendimento a partir do relato livre.
+
+    O Entrevistador (LLM) extrai os achados do relato, e o sistema mostra o que entendeu para o
+    usuário conferir. Depois, ou a anamnese segue de forma interativa (fase "anamnesis"), ou, no
+    modo de demonstração, é respondida inteira pelo gabarito e vai direto à conclusão.
+    """
     coordinator = get_coordinator()
     with st.spinner("O entrevistador está lendo o relato..."):
         initial = coordinator.interviewer.extract(narrative)
+    # `initial` guarda o relato original (para o rastro); `data` evolui com as respostas
     st.session_state.initial = initial
     st.session_state.data = initial
     st.session_state.questions = []
@@ -169,6 +224,8 @@ def handle_start(narrative: str) -> None:
         ),
     ]
     case: SyntheticCase | None = get_cases().get(st.session_state.case_id)
+    # Modo de demonstração: o paciente simulado responde tudo; as perguntas e respostas são
+    # reproduzidas no chat para o usuário acompanhar o raciocínio
     if st.session_state.auto_answer and case is not None:
         anamnesis = run_anamnesis(initial, GroundTruthPatient(case.data), coordinator.bayes)
         for question in anamnesis.questions:
@@ -183,6 +240,7 @@ def handle_start(narrative: str) -> None:
 
 
 def render_chat() -> None:
+    """Redesenha todo o histórico do chat (necessário porque o script é reexecutado a cada interação)."""
     for message in st.session_state.messages:
         with st.chat_message(message.role):
             st.write(message.text)
@@ -191,8 +249,16 @@ def render_chat() -> None:
 
 
 def render_current_question() -> None:
+    """Mostra a pergunta da rodada atual e coleta a resposta.
+
+    A pergunta é decidida por `next_step`, o mesmo usado no experimento. Achados de exame são
+    respondidos por botões (Sim / Não / Não sei); sintomas, por texto livre que o LLM interpreta
+    como sim, não ou "não sei". Após cada resposta, `st.rerun()` recomeça o script para exibir a
+    pergunta seguinte.
+    """
     coordinator = get_coordinator()
     step = next_step(st.session_state.data, st.session_state.questions, coordinator.bayes)
+    # Critério de parada atingido: conclui o caso e reexecuta para exibir a fase "done"
     if isinstance(step, StopReason):
         finish_anamnesis(step)
         st.rerun()
@@ -201,13 +267,17 @@ def render_current_question() -> None:
     with st.chat_message("assistant"):
         st.write(text)
         st.caption(SOURCE_CAPTIONS[source])
+        # Achado de exame: três botões; a chave inclui o achado para não colidir entre perguntas
         if finding in EXAM_FINDINGS:
             columns = st.columns(3)
             for column, answer in zip(columns, (True, False, None), strict=True):
                 if column.button(ANSWER_LABELS[answer], key=f"{finding}-{answer}", use_container_width=True):
+                    # A pergunta só entra no histórico depois de respondida, para não duplicar no rerun
                     st.session_state.messages.append(Message("assistant", text, SOURCE_CAPTIONS[source]))
                     answer_current(finding, source, answer, ANSWER_LABELS[answer])
                     st.rerun()
+    # Sintoma: resposta em linguagem natural, convertida pelo LLM; a interpretação fica visível
+    # no chat para o usuário perceber (e corrigir num novo caso) um eventual erro do LLM
     if finding not in EXAM_FINDINGS and (reply := st.chat_input("Resposta do paciente")):
         with st.spinner("O entrevistador está interpretando a resposta..."):
             answer = coordinator.interviewer.interpret_answer(finding, text, reply)
@@ -217,15 +287,22 @@ def render_current_question() -> None:
 
 
 def render_report(report: CaseReport) -> None:
+    """Exibe a conclusão do coordenador, do resumo ao detalhe.
+
+    Ordem pensada para a leitura: métricas principais, conflitos resolvidos, condutas (com a
+    origem de cada uma), explicação em texto e, recolhidos, o parecer do verificador e o rastro.
+    """
     decision = report.decision
     group = (
         GROUP_LABELS.get(decision.risk_group.value, "—") if decision.risk_group else "Sem suspeita de dengue"
     )
+    # Resumo em três métricas lado a lado
     first, second, third = st.columns(3)
     first.metric("Diagnóstico mais provável", DISEASE_LABELS[decision.diagnosis])
     second.metric("Probabilidade (Rede Bayesiana)", f"{decision.posterior[decision.diagnosis]:.0%}")
     third.metric("Classificação de risco", group)
 
+    # Conflitos entre agentes, em destaque, para deixar claro qual regra de resolução foi aplicada
     for conflict in decision.conflicts:
         st.warning(conflict.description, icon="⚖️")
 
@@ -240,14 +317,17 @@ def render_report(report: CaseReport) -> None:
             for rec in decision.recommendations
         ]
     )
+    # Contraindicações (ex.: anti-inflamatórios quando a dengue não foi excluída)
     if decision.avoid:
         st.error("Evitar: " + "; ".join(ACTION_LABELS[action] for action in decision.avoid), icon="⛔")
 
+    # A explicação é opcional e sempre subordinada ao rastro, que é a fonte de verdade
     if report.explanation:
         st.subheader("Explicação")
         st.write(report.explanation)
         st.caption("Texto redigido pelo LLM a partir do rastro; em caso de divergência, vale o rastro.")
 
+    # Parecer do verificador neuro-simbólico para cada hipótese e conduta propostas pelo LLM
     with st.expander("Verificador neuro-simbólico: o que o LLM propôs"):
         for verdict in report.verification.hypotheses:
             status = (
@@ -261,12 +341,14 @@ def render_report(report: CaseReport) -> None:
             status = "✅" if rejection is None else f"❌ {rejection.check}: {rejection.reason}"
             st.markdown(f"**{ACTION_LABELS[action_verdict.proposal.action].capitalize()}** — {status}")
 
+    # Rastro: a sequência de fatos produzida pelos agentes, para auditoria do raciocínio
     with st.expander("Rastro completo dos agentes"):
         for line in report.trace:
             st.markdown(f"- {line}")
 
 
 def render_ground_truth(case: SyntheticCase, report: CaseReport) -> None:
+    """Compara a conclusão com o gabarito do caso sintético (uso didático: acertou ou não)."""
     expected = GROUP_LABELS[case.expected_group.value] if case.expected_group else "—"
     hit = "✅" if report.decision.diagnosis is case.disease else "❌"
     st.info(
@@ -275,15 +357,22 @@ def render_ground_truth(case: SyntheticCase, report: CaseReport) -> None:
 
 
 def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
+    """Barra lateral: aviso de uso educacional, seleção de caso de exemplo e opções de execução.
+
+    Os widgets usam `key`, então os valores escolhidos ficam em `st.session_state` com esses nomes
+    (`case_id`, `auto_answer`, `explain`) e são lidos pelo restante da interface.
+    """
     with st.sidebar:
         st.title("ArboMAS")
         st.caption(
             "Sistema multiagente híbrido para apoio educacional ao diagnóstico de síndromes febris agudas. "
             "Casos fictícios: não usar para decisões clínicas reais."
         )
+        # Opção vazia ("") significa relato livre digitado pelo usuário
         st.selectbox(
             "Caso de exemplo", ["", *cases], key="case_id", format_func=lambda c: c or "Relato livre"
         )
+        # O modo de demonstração só faz sentido com um caso que tenha gabarito
         st.checkbox(
             "Responder pelo gabarito (demonstração)",
             key="auto_answer",
@@ -295,12 +384,14 @@ def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
 
 
 def main() -> None:
+    """Ponto de entrada: desenha a tela conforme a fase atual da máquina de estados."""
     st.set_page_config(page_title="ArboMAS", page_icon="🦟", layout="wide")
     st.session_state.setdefault("phase", "input")
     cases = get_cases()
     render_sidebar(cases)
     case = cases.get(st.session_state.case_id)
 
+    # Fase "input": relato inicial (pré-preenchido com a narrativa do caso de exemplo, se houver)
     if st.session_state.phase == "input":
         st.header("Relato do paciente")
         narrative = st.text_area(
@@ -311,9 +402,11 @@ def main() -> None:
             st.rerun()
         return
 
+    # Fases "anamnesis" e "done": chat à esquerda e probabilidades atualizadas à direita
     chat_column, side_column = st.columns([3, 2], gap="large")
     with side_column:
         st.subheader("Probabilidades (Rede Bayesiana)")
+        # A posteriori recalculada com os achados atuais, para mostrar o efeito de cada resposta
         data: ClinicalData = st.session_state.data
         st.altair_chart(
             posterior_chart(get_coordinator().bayes.posterior(data.findings)), use_container_width=True
@@ -325,6 +418,7 @@ def main() -> None:
         if st.session_state.phase == "anamnesis":
             render_current_question()
 
+    # Fase "done": conclusão abaixo do chat (com o gabarito, quando o caso é sintético)
     if st.session_state.phase == "done":
         st.divider()
         st.header("Conclusão")
@@ -333,4 +427,5 @@ def main() -> None:
         render_report(st.session_state.report)
 
 
+# O Streamlit executa o arquivo como script, então `main()` é chamado no nível do módulo
 main()
