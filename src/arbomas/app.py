@@ -41,8 +41,9 @@ from arbomas.llm import OllamaLLM
 
 ACCENT_COLOR = "#2a78d6"
 CONTEXT_COLOR = "#a3a29c"
-# Cor do rótulo de valor por tema: branco no escuro, tinta escura no claro
-LABEL_COLORS = {"dark": "#ffffff", "light": "#1f2328"}
+# Cor do rótulo de valor ao lado da barra: branco no tema escuro; no claro, o cinza dos eixos do Streamlit
+LABEL_COLORS = {"dark": "#ffffff", "light": "#808495"}
+AXIS_TICKS = [0, 0.25, 0.5, 0.75, 1]
 ANSWER_LABELS = {True: "Sim", False: "Não", None: "Não sei"}
 SOURCE_CAPTIONS = {
     QuestionSource.PROTOCOL: "Protocolo: achado necessário para a classificação de risco da dengue.",
@@ -98,7 +99,7 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
         x=alt.X(
             "probabilidade:Q",
             scale=alt.Scale(domain=[0, 1]),
-            axis=alt.Axis(format="%", grid=False),
+            axis=alt.Axis(format="%", grid=False, values=AXIS_TICKS),
             title=None,
         ),
     )
