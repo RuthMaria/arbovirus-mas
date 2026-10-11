@@ -1,4 +1,5 @@
-"""Vocabulário do domínio compartilhado por todos os agentes: diagnósticos, achados e condutas.
+"""Vocabulário do domínio compartilhado por todos os agentes: diagnósticos, achados (sintomas e
+sinais) e condutas.
 
 Este módulo é a "ontologia" do sistema multiagente. Ele não contém lógica de raciocínio: só define,
 num único lugar, os nomes que todos os agentes usam para conversar entre si pelo quadro-negro
@@ -15,15 +16,13 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 
 
+# Hipóteses diagnósticas consideradas no diagnóstico diferencial.
+#
+# São as cinco doenças febris agudas que se confundem na prática clínica brasileira: as três
+# arboviroses transmitidas pelo Aedes (dengue, zika, chikungunya) e duas viroses respiratórias
+# (influenza e COVID-19). `StrEnum` faz cada membro se comportar como string, o que simplifica
+# a serialização em JSON e o uso como nome de nó na Rede Bayesiana.
 class Disease(StrEnum):
-    """Hipóteses diagnósticas consideradas no diagnóstico diferencial.
-
-    São as cinco doenças febris agudas que se confundem na prática clínica brasileira: as três
-    arboviroses transmitidas pelo Aedes (dengue, zika, chikungunya) e duas viroses respiratórias
-    (influenza e COVID-19). `StrEnum` faz cada membro se comportar como string, o que simplifica
-    a serialização em JSON e o uso como nome de nó na Rede Bayesiana.
-    """
-
     DENGUE = "dengue"
     ZIKA = "zika"
     CHIKUNGUNYA = "chikungunya"
@@ -41,14 +40,12 @@ DISEASE_LABELS: dict[Disease, str] = {
 }
 
 
+# Todos os achados clínicos que o sistema conhece (sintomas, sinais, exames e condições).
+#
+# Um "achado" é qualquer informação binária sobre o paciente (presente/ausente). Os membros
+# estão agrupados por papel clínico; as tuplas definidas logo abaixo formalizam esses grupos
+# para que cada agente consulte apenas o subconjunto que lhe interessa.
 class Finding(StrEnum):
-    """Todos os achados clínicos que o sistema conhece (sintomas, sinais, exames e condições).
-
-    Um "achado" é qualquer informação binária sobre o paciente (presente/ausente). Os membros
-    estão agrupados por papel clínico; as tuplas definidas logo abaixo formalizam esses grupos
-    para que cada agente consulte apenas o subconjunto que lhe interessa.
-    """
-
     # Sintomas usados pela Rede Bayesiana no diagnóstico diferencial
     FEVER = "fever"
     RASH = "rash"
@@ -110,6 +107,9 @@ SYMPTOMS = (
     Finding.DYSPNEA,
 )
 
+# Sangramento de pele espontâneo (petéquias) ou induzido (prova do laço): critério do grupo B.
+SKIN_BLEEDING_SIGNS = (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)
+
 # Sinais de alarme do protocolo de dengue do Ministério da Saúde: qualquer um deles leva o caso
 # ao grupo C (internação/observação com hidratação venosa).
 WARNING_SIGNS = (
@@ -125,9 +125,6 @@ WARNING_SIGNS = (
 
 # Sinais de dengue grave: qualquer um deles leva ao grupo D (o mais crítico, com indicação de UTI).
 SEVERITY_SIGNS = (Finding.SHOCK_SIGNS, Finding.SEVERE_BLEEDING, Finding.ORGAN_DYSFUNCTION)
-
-# Sangramento de pele espontâneo (petéquias) ou induzido (prova do laço): critério do grupo B.
-SKIN_BLEEDING_SIGNS = (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)
 
 # Achados de exame físico ou laboratorial: quem responde é o examinador, não o paciente
 EXAM_FINDINGS = (
@@ -182,16 +179,14 @@ FINDING_LABELS: dict[Finding, str] = {
 }
 
 
+# Catálogo fechado de condutas: o LLM só pode recomendar o que o verificador sabe checar.
+#
+# Em vez de deixar o LLM escrever condutas em texto livre (impossível de auditar), a proposta dele
+# é restrita a estes valores via schema JSON. Assim o verificador neuro-simbólico consegue aplicar
+# regras explícitas, por exemplo: AINEs e AAS são contraindicados em suspeita de dengue (risco de
+# sangramento), antibiótico não trata virose e o nível de cuidado precisa ser compatível com o grupo
+# de risco. O catálogo inclui de propósito condutas erradas, para que um erro do LLM seja detectável.
 class Action(StrEnum):
-    """Catálogo fechado de condutas: o LLM só pode recomendar o que o verificador sabe checar.
-
-    Em vez de deixar o LLM escrever condutas em texto livre (impossível de auditar), a proposta dele
-    é restrita a estes valores via schema JSON. Assim o verificador neuro-simbólico consegue aplicar
-    regras explícitas, por exemplo: AINEs e AAS são contraindicados em suspeita de dengue (risco de
-    sangramento), antibiótico não trata virose e o nível de cuidado precisa ser compatível com o grupo
-    de risco. O catálogo inclui de propósito condutas erradas, para que um erro do LLM seja detectável.
-    """
-
     ORAL_HYDRATION = "oral_hydration"
     IV_HYDRATION = "iv_hydration"
     VOLUME_EXPANSION = "volume_expansion"
@@ -240,19 +235,26 @@ ACTION_LABELS: dict[Action, str] = {
 CARE_LEVELS = (Action.OUTPATIENT_FOLLOWUP, Action.OBSERVATION, Action.HOSPITAL_ADMISSION, Action.ICU_TRANSFER)
 
 
+# Ficha clínica do paciente: tudo o que o sistema sabe sobre o caso até o momento.
+#
+# É o objeto que todos os agentes leem. O Entrevistador preenche a ficha a partir do relato, a
+# anamnese a completa a cada resposta, a Rede Bayesiana calcula as probabilidades com base nela e
+# as regras do protocolo classificam o risco a partir dela.
+#
+# Cada achado pode estar em um de três estados, e não só dois:
+#   {FEVER: True}     -> o paciente TEM febre
+#   {COUGH: False}    -> o paciente NÃO TEM tosse (foi perguntado e ele negou)
+#   RASH fora da ficha -> NINGUÉM PERGUNTOU ainda (desconhecido)
+# Separar "não tem" de "não sei" é o que faz a anamnese funcionar: o sistema só pergunta pelo que
+# é desconhecido, e a Rede Bayesiana só usa como evidência o que foi de fato respondido ("não tem
+# tosse" afasta influenza; "não sei" não muda nada).
+#
+# `frozen=True` impede alterar a ficha depois de criada: cada resposta nova gera uma ficha nova.
+# Assim nenhum agente modifica sem querer os dados que outro está lendo, e o relato original
+# continua guardado separado do caso completo.
 @dataclass(frozen=True)
 class ClinicalData:
-    """Dados conhecidos do caso. Achado ausente do dicionário = ainda não investigado.
-
-    É a representação do paciente que circula pelo quadro-negro. O dicionário distingue três estados
-    para cada achado — presente (True), ausente (False) e desconhecido (chave inexistente) —, o que é
-    essencial para a anamnese: só faz sentido perguntar pelo que ainda é desconhecido, e a Rede
-    Bayesiana usa como evidência apenas o que foi efetivamente respondido.
-
-    `frozen=True` torna o objeto imutável: cada nova informação gera um novo `ClinicalData`, evitando
-    que um agente altere sem querer os dados que outro agente está lendo.
-    """
-
+    # Achado -> presente (True) ou ausente (False); achado fora do dicionário = ainda não investigado
     findings: dict[Finding, bool] = field(default_factory=dict)
     # Dias desde o início da febre (None = não informado); o protocolo usa esse prazo na suspeita de dengue
     fever_days: int | None = None
