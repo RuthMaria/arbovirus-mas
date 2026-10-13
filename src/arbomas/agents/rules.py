@@ -1,22 +1,53 @@
-"""Agente simbólico: regras determinísticas do protocolo de manejo da dengue (Ministério da Saúde).
+"""Agente de regras: o paradigma simbólico do sistema.
 
-As regras são avaliadas em uma única passada, na ordem da lista (estratificação): uma regra
-só testa conclusões derivadas por regras anteriores. Cada disparo fica registrado no rastro,
-que é a explicação do agente.
+O QUE ESTE ARQUIVO FAZ
+Transforma o fluxograma do protocolo de manejo da dengue do Ministério da Saúde em 10 regras
+"SE condição ENTÃO conclusão". A partir da ficha do paciente (`ClinicalData`), responde a três
+perguntas:
+1. Este caso é suspeito de dengue?
+2. Se for, em qual grupo de risco ele está (A, B, C ou D)?
+3. O que o protocolo exige fazer e o que ele proíbe?
 
-Organização das regras em duas camadas:
-- R1 a R5 olham os dados do caso e derivam fatos intermediários (suspeita de dengue, sinal de
-  gravidade, sinal de alarme, condição especial, sangramento de pele);
-- R6 a R10 olham apenas as conclusões já derivadas e fazem o estadiamento de risco (grupos D, C,
-  B e A, do mais grave ao menos grave) e a contraindicação de AINEs.
-Como os grupos são testados do mais grave para o menos grave e cada um exclui os anteriores, o
+COMO FUNCIONA (`evaluate`)
+As regras são testadas uma única vez, na ordem da lista `RULES`. Quando a condição de uma regra é
+verdadeira, a conclusão dela é anotada e a regra entra no rastro (que serve de explicação). As
+regras seguintes podem usar as conclusões anotadas pelas anteriores. Por isso a ordem importa, e
+por isso uma única passada basta. As regras estão em duas camadas:
+
+- Camada 1 (R1 a R5), que olha os sintomas e deriva fatos intermediários:
+    R1  febre há até 7 dias + ao menos 2 manifestações compatíveis -> suspeita de dengue
+    R2  choque, sangramento grave ou falência de órgão             -> sinal de gravidade
+    R3  algum sinal de alarme                                       -> sinal de alarme
+    R4  gestante, < 2 anos, > 65 anos, comorbidade ou risco social -> condição especial
+    R5  petéquias ou prova do laço positiva                         -> sangramento de pele
+- Camada 2 (R6 a R10), que olha só as conclusões da camada 1 e classifica o risco:
+    R6  suspeita + gravidade                                        -> grupo D
+    R7  suspeita + alarme (e não é D)                               -> grupo C
+    R8  suspeita + condição especial ou sangramento (e não é C/D)   -> grupo B
+    R9  suspeita sem nenhum dos anteriores                          -> grupo A
+    R10 qualquer suspeita de dengue                                 -> anti-inflamatório e AAS proibidos
+Como os grupos são testados do mais grave para o menos grave, e cada um exclui os anteriores, o
 caso cai em exatamente um grupo, como no fluxograma do protocolo.
 
-Por que regras e não aprendizado: o protocolo é conhecimento normativo, público e estável; regras
-explícitas reproduzem o fluxograma do Ministério da Saúde fielmente e geram uma explicação
-verificável (quais regras dispararam e por quê), sem depender de dados de treinamento.
+O QUE ELE DEVOLVE (`RulesResult`)
+- as conclusões (ex.: suspeita de dengue, sinal de alarme, grupo C);
+- as regras que dispararam, que formam a explicação ("R1 disparou porque...");
+- as pendências: achados que o protocolo ainda precisa conhecer para fechar a classificação. A
+  anamnese pergunta por eles antes de qualquer outra coisa.
 
-Conteúdo educacional baseado em casos fictícios — não usar para decisões clínicas reais.
+QUEM MAIS USA ESTE ARQUIVO
+- anamnesis.py: usa as pendências e `missing_suspicion_findings` para escolher perguntas;
+- agents/neurosymbolic.py (verificador): usa `CONTRAINDICATED_ACTIONS` para barrar condutas
+  proibidas e `REQUIRED_ACTIONS` para checar o nível de cuidado mínimo do grupo;
+- coordinator.py: usa `REQUIRED_ACTIONS` para completar as condutas que o LLM esqueceu.
+
+POR QUE REGRAS, E NÃO APRENDIZADO DE MÁQUINA
+O protocolo é conhecimento oficial, público e estável. Regras explícitas reproduzem o fluxograma
+com fidelidade, sempre dão a mesma resposta para o mesmo caso e geram uma explicação verificável,
+sem depender de dados de treinamento. É este agente que garante a segurança do sistema: nos
+experimentos, nenhum caso grave foi classificado em um grupo de risco menor que o correto.
+
+Conteúdo educacional baseado em casos fictícios: não usar para decisões clínicas reais.
 """
 
 from collections.abc import Callable

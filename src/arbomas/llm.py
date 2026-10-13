@@ -1,13 +1,42 @@
-"""Acesso ao LLM local via Ollama, atrás de uma interface mínima que os testes substituem.
+"""Ponto único de acesso ao modelo de linguagem (LLM) usado pelo sistema.
 
-Os agentes nunca falam com o Ollama diretamente: dependem só do protocolo `LLM` (um único método,
-`complete`). Isso traz duas vantagens:
+O QUE ESTE ARQUIVO FAZ
+Toda vez que alguma parte do sistema precisa do LLM, ela passa por aqui. O arquivo tem duas peças:
 
+- `LLM`: o "contrato", que diz apenas que um LLM é qualquer coisa com o método
+  `complete(system, prompt, schema)`, que recebe texto e devolve texto;
+- `OllamaLLM`: a implementação real desse contrato, que conversa com o Ollama, um programa que
+  roda o modelo qwen2.5:7b no próprio computador.
+
+QUEM USA O LLM, E PARA QUÊ
+- Entrevistador (agents/interviewer.py): transforma o relato livre do paciente em achados
+  estruturados e, na anamnese, redige as perguntas e interpreta respostas dadas em texto livre;
+- Agente neuro-simbólico (agents/neurosymbolic.py): propõe hipóteses diagnósticas e condutas, que
+  depois são conferidas pelo verificador simbólico;
+- Coordenador (coordinator.py): escreve a explicação final em prosa a partir do rastro;
+- narratives.py e experiment.py: escrevem os relatos dos casos sintéticos e rodam a configuração
+  "só LLM" da ablação.
+
+COMO UMA CHAMADA FUNCIONA (`OllamaLLM.complete`)
+1. O agente envia duas mensagens: a instrução de sistema (`system`), que diz ao modelo qual papel
+   cumprir e como responder, e o conteúdo (`prompt`), que é o relato ou o caso.
+2. Se o agente passar um `schema` (um modelo Pydantic), o Ollama restringe a geração para que a
+   saída seja um JSON nesse formato (saída estruturada). É isso que permite tratar a resposta como
+   dado, e não como texto solto: o agente valida o JSON e só aceita valores do vocabulário do
+   sistema (por exemplo, nomes de sintomas que existem em knowledge.py).
+3. A geração usa configurações que tornam o resultado estável e seguro para rodar em lote:
+   temperatura 0 (sempre a resposta mais provável), semente fixa (mesma saída a cada execução),
+   limite de tokens e tempo máximo de espera (uma geração travada não bloqueia o sistema).
+4. O texto gerado volta para o agente, que o valida e o usa.
+
+POR QUE ESSA SEPARAÇÃO
+Os agentes nunca falam com o Ollama diretamente, só com o contrato `LLM`. Isso traz duas
+vantagens:
 - nos testes automatizados, um LLM falso com respostas fixas substitui o modelo real, deixando os
   testes rápidos, determinísticos e independentes de o Ollama estar rodando;
-- trocar o modelo ou o provedor exige mudar apenas este arquivo.
+- trocar o modelo ou o provedor (por exemplo, por uma API paga) exige mudar apenas este arquivo.
 
-O modelo roda localmente (sem enviar dados a serviços externos), o que é adequado a um contexto de
+O modelo roda localmente, sem enviar dados a serviços externos, o que é adequado a um contexto de
 saúde, mesmo com casos fictícios.
 """
 
@@ -44,14 +73,18 @@ class LLM(Protocol):
         ...
 
 
+# A OllamaLLM faz a ponte entre o sistema e o modelo. Ela recebe texto do agente, manda para o qwen2.5:7b,
+# que roda no seu computador pelo Ollama, e devolve a resposta.
 class OllamaLLM:
     """Implementação real do protocolo `LLM`, usando o servidor local do Ollama."""
 
+    # prepara a conexão com o Ollama e define o modelo e a temperatura de geração.
     def __init__(self, model: str = DEFAULT_MODEL, temperature: float = 0.0) -> None:
-        # Temperatura 0 por padrão: extração e verificação pedem respostas estáveis e reprodutíveis;
-        # só a geração de narrativas usa temperatura maior, para variar o estilo dos relatos.
+        # Cria o cliente do Ollama com tempo máximo de 300 s.
         self._client = ollama.Client(timeout=REQUEST_TIMEOUT_SECONDS)
+        # Modelo padrão: qwen2.5:7b, que roda em CPU e entende português.
         self._model = model
+        # Temperatura 0 por padrão: para obter sempre a resposta mais provável;
         self._temperature = temperature
 
     def complete(self, system: str, prompt: str, schema: type[BaseModel] | None = None) -> str:
