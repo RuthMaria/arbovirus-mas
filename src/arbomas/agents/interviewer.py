@@ -1,21 +1,42 @@
-"""Agente entrevistador (LLM): a ponte entre a linguagem do paciente e os fatos estruturados.
+"""Agente entrevistador: o paradigma LLM do sistema.
 
-Extrai fatos do relato livre, formula em linguagem leiga as perguntas escolhidas pelos outros
-agentes e interpreta as respostas como sim / não / não sei.
+O QUE ESTE ARQUIVO FAZ
+É o tradutor entre a linguagem do paciente ("tô com uma dor atrás dos olhos") e os códigos que
+os outros agentes entendem (`retro_orbital_pain`), nos dois sentidos. Não toma nenhuma decisão
+clínica: só traduz.
 
-A saída do modelo é restrita por um schema JSON aos códigos de sintomas do vocabulário do domínio
-(knowledge.py), de modo que o LLM interpreta a linguagem leiga, mas não inventa achados fora da
-ontologia compartilhada com os demais agentes.
+AS TRÊS FUNÇÕES
+1. `extract(relato)`: do texto livre para fatos. Devolve um `ClinicalData` com os sintomas
+   presentes, a idade e há quantos dias está a febre.
+   Ex.: "Tenho 30 anos, febre há 3 dias e muita dor no corpo" -> {fever: True, myalgia: True},
+   idade 30, febre há 3 dias.
+2. `formulate_question(achado)`: do código para uma pergunta leiga, sobre o achado que OUTRO
+   agente escolheu perguntar. Ex.: `retro_orbital_pain` -> "Você está sentindo dor atrás dos olhos?"
+3. `interpret_answer(achado, pergunta, resposta)`: da resposta livre para sim, não ou não sei.
+   Ex.: "só um pouquinho à noite" -> sim; "acho que não reparei" -> não sei. A pergunta vai junto
+   porque um "sim" ou "um pouco" só faz sentido sabendo o que foi perguntado. O "não sei" existe
+   para não forçar uma resposta vaga a virar sim ou não, o que poria uma informação falsa na ficha.
 
-Do relato livre só se extraem achados presentes: na avaliação, o modelo marcava como negados
-achados que o relato nem mencionava, o que esconderia sinais de alarme do agente de regras.
-Negações entram no caso apenas como resposta a perguntas diretas da anamnese.
+COMO O LLM É MANTIDO SOB CONTROLE
+- Schema JSON restrito: na extração, o LLM só consegue responder com códigos da lista de
+  sintomas (`SYMPTOM_LIST_SCHEMA`); o Ollama bloqueia qualquer outro valor. Depois, o Python
+  confere de novo (`if finding in SYMPTOMS`): são duas barreiras.
+- Só se extrai o que está presente: na avaliação, o modelo marcava como ausentes sintomas que o
+  relato nem mencionava, o que poderia esconder um sinal de alarme do agente de regras. Por isso,
+  a ausência de um sintoma só entra na ficha como resposta a uma pergunta direta da anamnese.
+- Prompts com regras explícitas: "não deduza nem suponha", porque um sintoma deduzido seria
+  tratado pelos outros agentes como fato; a pergunta leva um exemplo (few-shot) para fixar o tom.
 
-Divisão de trabalho: este agente NÃO decide o que perguntar. A escolha da próxima pergunta é
-feita pelo agente bayesiano (ganho de informação) e pelo agente de regras (achados pendentes do
-protocolo); o entrevistador só traduz entre o código do achado e a linguagem do paciente, nos
-dois sentidos. Assim o LLM fica restrito à tarefa em que é bom (linguagem natural), e o raciocínio
-clínico permanece em componentes auditáveis.
+DIVISÃO DE TRABALHO
+- A Rede Bayesiana (ganho de informação) e o agente de regras (pendências do protocolo) decidem
+  O QUE perguntar;
+- o entrevistador decide COMO perguntar e entende a resposta.
+Assim o LLM fica com a tarefa em que é bom (linguagem natural), e o raciocínio clínico continua
+em componentes auditáveis.
+
+QUEM USA ESTE AGENTE
+- coordinator.py e experiment.py: `extract`, para ler o relato inicial;
+- app.py (interface): as três funções, na anamnese interativa.
 """
 
 from typing import Annotated, Literal

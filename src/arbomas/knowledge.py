@@ -1,15 +1,37 @@
-"""Vocabulário do domínio compartilhado por todos os agentes: diagnósticos, achados (sintomas e
-sinais) e condutas.
+"""Vocabulário comum do sistema: a "ontologia" que todos os agentes compartilham.
 
-Este módulo é a "ontologia" do sistema multiagente. Ele não contém lógica de raciocínio: só define,
-num único lugar, os nomes que todos os agentes usam para conversar entre si pelo quadro-negro
-(coordinator). Centralizar o vocabulário garante que:
+O QUE ESTE ARQUIVO FAZ
+Define, num único lugar, os nomes que todos os agentes usam para conversar entre si: as doenças,
+os achados clínicos, as condutas e a ficha do paciente. Não tem nenhuma lógica de raciocínio; é o
+"dicionário" do sistema. É o primeiro arquivo a ler para entender o código.
 
-- o agente de regras, a Rede Bayesiana, o LLM e o verificador neuro-simbólico falem dos mesmos
-  achados e das mesmas doenças, sem divergência de grafia;
-- as saídas do LLM possam ser restritas a um conjunto fechado de valores (enums), o que permite
-  validá-las e checá-las simbolicamente;
-- os textos em português exibidos ao usuário fiquem separados dos identificadores internos.
+O QUE ELE DEFINE
+1. `Disease`: as cinco doenças do diagnóstico diferencial (dengue, zika, chikungunya, influenza
+   e COVID-19).
+2. `Finding`: todos os achados clínicos que o sistema conhece, separados em grupos conforme o
+   agente que os usa:
+   - `SYMPTOMS`: os 16 sintomas que diferenciam as doenças. São os nós da Rede Bayesiana e o
+     vocabulário que o LLM pode extrair do relato;
+   - `WARNING_SIGNS` (sinais de alarme -> grupo C), `SEVERITY_SIGNS` (sinais de gravidade ->
+     grupo D), `SKIN_BLEEDING_SIGNS` e `SPECIAL_CONDITIONS` (-> grupo B): usados pelo agente de
+     regras para classificar o risco da dengue;
+   - `EXAM_FINDINGS`: achados de exame físico ou laboratorial, respondidos pelo examinador, e não
+     pelo paciente (a interface pergunta por eles de outro jeito).
+3. `Action`: o catálogo fechado de condutas que o LLM pode recomendar. Inclui de propósito condutas
+   erradas (anti-inflamatório, AAS, antibiótico), para que o verificador possa detectar um erro do
+   LLM. `CARE_LEVELS` ordena os níveis de cuidado, do ambulatório à UTI.
+4. `ClinicalData`: a ficha do paciente, com o que se sabe do caso até o momento. É o objeto que
+   passa de agente em agente.
+5. `DISEASE_LABELS`, `FINDING_LABELS` e `ACTION_LABELS`: os textos em português mostrados ao
+   usuário e usados nos prompts, separados dos códigos internos em inglês.
+
+POR QUE CENTRALIZAR O VOCABULÁRIO
+- O agente de regras, a Rede Bayesiana, o LLM e o verificador falam dos mesmos achados e das
+  mesmas doenças, sem divergência de grafia.
+- As respostas do LLM podem ser restritas a esses valores fechados (enums). Assim elas podem ser
+  validadas e checadas por regras: o LLM não consegue inventar um sintoma ou uma conduta que o
+  sistema não conheça.
+- Os textos em português ficam separados dos identificadores internos.
 """
 
 from dataclasses import dataclass, field

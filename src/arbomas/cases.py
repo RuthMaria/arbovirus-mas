@@ -1,15 +1,65 @@
-"""Gerador de casos sintéticos com gabarito para o experimento de ablação.
+"""Gerador de casos sintéticos: os 50 pacientes fictícios, com gabarito, do experimento de ablação.
 
-Os casos vêm de perfis clínicos qualitativos (sempre / frequente / ocasional / raro), descritos
-de forma independente das CPTs da Rede Bayesiana — gerá-los a partir da própria rede faria a BN
-vencer o experimento por construção. Cada caso traz todos os achados definidos (o gabarito
-completo), que o agente entrevistador revela aos poucos durante a anamnese.
+O QUE ESTE ARQUIVO FAZ
+Cria os pacientes usados para medir o sistema e grava todos em `data/cases.json`. Cada caso traz:
+- o gabarito do diagnóstico (a doença verdadeira) e, nos casos de dengue, o grupo de risco
+  esperado pelo protocolo (A, B, C ou D);
+- a idade, os dias de febre e TODOS os achados definidos como presentes ou ausentes (o gabarito
+  completo). É essa "verdade" que o paciente simulado usa para responder às perguntas da anamnese;
+- os achados revelados (`revealed`): só os sintomas que o paciente conta espontaneamente na queixa
+  inicial. O resto o agente entrevistador precisa descobrir aos poucos, perguntando.
 
-Fluxo de preparação dos dados: este módulo sorteia os casos e grava `data/cases.json`; depois,
-`narratives.py` acrescenta a queixa inicial em texto livre de cada caso. O sorteio usa semente fixa,
-então rodar de novo produz exatamente os mesmos casos (reprodutibilidade do experimento).
+COMO FUNCIONA (`generate_cases`)
+1. Cada perfil clínico (`Profile`) é a "receita" de um tipo de paciente: a doença verdadeira e a
+   frequência de cada achado numa escala qualitativa, convertida em probabilidade: sempre (100%),
+   frequente (70%), ocasional (30%), raro (5%) e ausente (0%). Ex.: no perfil de chikungunya, febre
+   e artralgia intensa são "sempre"; edema articular é "frequente".
+2. Para cada caso, cada achado é sorteado de forma independente, como um lançamento de moeda viciada
+   com a frequência do perfil. Sintoma não listado no perfil vira "raro" (ruído realista); sinais de
+   alarme, gravidade, exames e condições especiais não listados ficam ausentes, para não mudar sem
+   querer o grupo de risco.
+3. As restrições do perfil (`required_any`) garantem ao menos um achado de cada grupo exigido. Ex.:
+   no perfil do grupo C, um sinal de alarme sorteado é marcado como presente.
+4. Idade e dias de febre são sorteados dentro das faixas do perfil (sem febre, os dias ficam vazios).
+5. A queixa inicial revela a febre (se houver), que é a queixa principal de quem procura
+   atendimento, mais um sorteio dos demais sintomas presentes: metade deles, arredondada para cima,
+   com mínimo de 2. Sinais de alarme, exames e condições especiais nunca são revelados: precisam ser
+   investigados ativamente na anamnese.
 
-Casos fictícios para fins educacionais — não representam pacientes reais.
+OS 50 CASOS (10 perfis x 5 casos cada, `CASES_PER_PROFILE`)
+- Dengue, 25 casos em 5 perfis, que compartilham as mesmas frequências de sintomas e mudam só o
+  que define o grupo de risco do protocolo do Ministério da Saúde: grupo A; grupo B por sangramento
+  de pele (petéquias ou prova do laço); grupo B por idade acima de 65 anos; grupo C (com sinal de
+  alarme e febre de 3 a 7 dias); grupo D (com sinal de gravidade e também de alarme).
+- COVID-19, 10 casos: 5 típicos (quadro respiratório) e 5 atípicos, sem tosse, coriza nem dor de
+  garganta. Os atípicos são os casos difíceis, porque se confundem com arbovirose.
+- Zika, chikungunya e influenza: 5 casos típicos de cada.
+
+O QUE ELE GERA
+O arquivo `data/cases.json`, ainda sem as narrativas. Depois, `narratives.py` acrescenta a queixa
+inicial em texto livre de cada caso. O sorteio usa semente fixa (`DEFAULT_SEED` = 42), então rodar
+de novo produz exatamente os mesmos casos (reprodutibilidade do experimento).
+
+COMO RODAR
+    python -m arbomas.cases [caminho/cases.json]
+Sem caminho, grava em `data/cases.json`. Atenção: regrava o arquivo e apaga as narrativas já
+escritas, que precisam ser geradas de novo com `python -m arbomas.narratives`.
+
+QUEM USA ESTE ARQUIVO
+- narratives.py: lê os casos, escreve as narrativas e grava o arquivo de volta;
+- experiment.py: roda as configurações da ablação sobre os casos e compara com o gabarito;
+- figures.py: gera os gráficos do experimento a partir dos casos e dos resultados;
+- app.py: oferece os casos prontos na interface;
+- os testes, que usam `generate_cases` para ter casos sem depender do arquivo.
+
+POR QUE PERFIS PRÓPRIOS, E NÃO A REDE BAYESIANA
+Os perfis são descritos de forma independente das tabelas de probabilidade (CPTs) da Rede
+Bayesiana, com valores redondos e grosseiros que refletem a descrição clínica em palavras. Se os
+casos fossem sorteados a partir da própria rede, a Rede Bayesiana venceria o experimento por
+construção: seria testada exatamente nos números em que acredita. Com frequências próprias, ela é
+avaliada em dados que não "conhece".
+
+Casos fictícios para fins educacionais: não representam pacientes reais.
 """
 
 import json

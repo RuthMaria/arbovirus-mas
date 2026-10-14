@@ -1,26 +1,77 @@
-"""Ciclo de anamnese: protocolo e Rede Bayesiana decidem juntos o que perguntar.
+"""Ciclo de anamnese guiada: o protocolo e a Rede Bayesiana decidem juntos o que perguntar.
 
-Prioridades a cada rodada, cada pergunta registrada no rastro com a sua origem:
-1. Protocolo: achados que faltam para fechar a classificação de risco da dengue.
-2. Confirmação: achados extraídos do relato pelo LLM que mais pesam entre as duas hipóteses
-   líderes são confirmados com o paciente (um erro de extração não volta a ser perguntado e
-   pode decidir o diagnóstico sozinho).
-3. Suspeita de dengue: se a Rede Bayesiana considera dengue plausível e o protocolo ainda
-   não confirmou a suspeita, verifica os critérios de suspeita que faltam (a hipótese
-   probabilística dispara a checagem simbólica, sem deixar a dengue ser descartada cedo).
-4. Parada, se a Rede Bayesiana está confiante ou o orçamento diagnóstico acabou.
-5. Rede Bayesiana: o sintoma de maior ganho de informação.
+O QUE ESTE ARQUIVO FAZ
+Depois que o entrevistador extrai os achados do relato, o caso ainda está incompleto. Este
+arquivo conduz a entrevista que completa a ficha: a cada rodada escolhe UM achado para perguntar,
+registra a resposta (sim, não ou não sei) e decide se continua ou para. Cada pergunta entra no
+rastro com a sua origem (`QuestionSource`), para a explicação dizer por que ela foi feita.
 
-Por que essa ordem: segurança vem antes de eficiência. As três primeiras fontes são "obrigações"
-(classificar o risco, não confiar cegamente no LLM, não descartar dengue cedo) e por isso não
-consomem o orçamento diagnóstico nem são interrompidas pela confiança da rede. Só depois delas
-o critério de parada é consultado, e a pergunta de maior ganho de informação é a busca
-propriamente diagnóstica, limitada por `MAX_DIAGNOSTIC_QUESTIONS`.
+A ORDEM DAS PERGUNTAS (`next_step`)
+A cada rodada a Rede Bayesiana recalcula as probabilidades com tudo o que já se sabe, e as
+fontes abaixo são consultadas em ordem; a primeira que tiver pergunta vence:
+1. Protocolo: achados que faltam para fechar a classificação de risco da dengue (as pendências do
+   agente de regras). Só existem quando há suspeita de dengue, e vêm na ordem que pode agravar o
+   grupo: gravidade, alarme, sangramento de pele e condições especiais. No grupo C, só os sinais
+   de gravidade; no grupo D, nada. Ex.: suspeita de dengue no grupo A -> "tem dor abdominal
+   intensa e contínua?" (um sinal de alarme levaria o caso para o grupo C).
+2. Confirmação: o LLM pode ter extraído do relato um sintoma que o paciente não disse, e um achado
+   já conhecido nunca é perguntado de novo; sem confirmação, esse erro decidiria o diagnóstico
+   sozinho. Por isso confirma-se com o paciente o achado do relato que mais separa as duas doenças
+   mais prováveis, desde que pese ao menos 0,5 (`CONFIRMATION_MIN_WEIGHT`, |log10 da razão de
+   verossimilhança|, ou seja, um achado cerca de 3 vezes mais provável numa doença do que na
+   outra), até 3 confirmações (`MAX_CONFIRMATIONS`), para a entrevista não virar uma repetição do
+   relato. Ex.: líderes zika e dengue, e o relato trouxe conjuntivite -> "você está com os olhos
+   vermelhos?".
+3. Suspeita de dengue: se a Rede Bayesiana dá à dengue 20% ou mais (`DENGUE_PLAUSIBLE`) e o
+   protocolo ainda não confirmou a suspeita, pergunta os critérios de suspeita que faltam: primeiro
+   a febre (sem ela não há suspeita), depois os achados dos critérios ainda não satisfeitos. É a
+   hipótese probabilística disparando a checagem simbólica, para a dengue não ser descartada só
+   porque o relato inicial não trazia critérios suficientes. Ex.: rede com 30% de dengue, relato
+   com febre e dor no corpo apenas -> pergunta por náusea ou vômito.
+4. Parada: a entrevista termina se a doença líder chegou a 90% (`STOP_CONFIDENCE`, motivo
+   `CONFIDENT`) ou se a Rede Bayesiana já fez 6 perguntas (`MAX_DIAGNOSTIC_QUESTIONS`, motivo
+   `BUDGET_EXHAUSTED`).
+5. Rede Bayesiana: o sintoma de maior ganho de informação (`next_question`). Se nenhum sintoma
+   restante reduz a incerteza, a entrevista para (motivo `NO_INFORMATIVE_QUESTION`).
+Um achado respondido com "não sei" continua desconhecido, mas não é perguntado de novo.
 
-O módulo é puro (sem interface nem LLM): `next_step` decide uma pergunta por vez e
-`record_answer` aplica a resposta. Assim o mesmo ciclo serve ao experimento em lote
-(`run_anamnesis`, com paciente simulado) e à interface Streamlit, que intercala as rodadas com
-as respostas digitadas pelo usuário.
+AS FUNÇÕES
+- `next_step(caso, perguntas feitas)`: decide só a rodada atual e devolve a próxima pergunta
+  (achado e origem) ou o motivo da parada. Não altera nada. Com `bayes_only=True`, as fontes 1 a
+  3 são desligadas (configuração "só Rede Bayesiana" da ablação).
+- `record_answer(caso, perguntas, pergunta)`: registra a pergunta no rastro e a resposta no caso,
+  devolvendo cópias novas. A resposta substitui o valor anterior; "não sei" deixa o achado
+  desconhecido, inclusive quando ele vinha do relato (confirmação).
+- `run_anamnesis(caso, respondente, rede)`: repete `next_step` -> resposta -> `record_answer` até
+  surgir um motivo de parada. Sempre termina: cada rodada pergunta um achado novo, e o conjunto de
+  achados é finito.
+
+O PACIENTE SIMULADO (`GroundTruthPatient`)
+Nos experimentos não há uma pessoa para responder. O paciente simulado responde a partir do
+gabarito do caso sintético, que contém todos os achados do caso, inclusive os que o relato não
+menciona. Um achado que não está no gabarito devolve None, simulando um "não sei". Qualquer
+objeto com o método `answer(achado)` pode responder (`Respondent`), o que permite trocar o
+respondente nos testes sem mudar o ciclo.
+
+O QUE ELE DEVOLVE (`AnamnesisResult`)
+- o caso enriquecido pelas respostas;
+- o rastro completo das perguntas, cada uma com origem e resposta;
+- as probabilidades finais da Rede Bayesiana;
+- o motivo da parada.
+
+QUEM USA ESTE ARQUIVO
+- coordinator.py: `run_anamnesis` no pipeline completo;
+- experiment.py e figures.py: `run_anamnesis` com `GroundTruthPatient`, com e sem `bayes_only`;
+- app.py (interface Streamlit): `next_step` e `record_answer`, uma pergunta por vez, esperando a
+  resposta digitada pelo usuário; no modo de demonstração, `run_anamnesis` com o paciente simulado.
+
+POR QUE ESSA ORDEM
+Segurança vem antes de eficiência. As três primeiras fontes são "obrigações" (classificar o
+risco, não confiar cegamente no LLM, não descartar dengue cedo) e por isso não consomem o
+orçamento diagnóstico nem são interrompidas pela confiança da rede. Só depois delas o critério de
+parada é consultado, e a pergunta de maior ganho de informação é a busca propriamente
+diagnóstica, limitada por `MAX_DIAGNOSTIC_QUESTIONS`. O módulo é puro (sem interface nem LLM):
+por isso o mesmo ciclo serve ao experimento em lote e à interface.
 """
 
 from collections.abc import Collection

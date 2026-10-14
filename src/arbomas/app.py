@@ -1,22 +1,75 @@
-"""Interface Streamlit do ArboMAS.
+"""Interface Streamlit do ArboMAS: a tela em que o usuário atende um caso e vê os agentes trabalhando.
 
-Uso: streamlit run src/arbomas/app.py
+O QUE ESTE ARQUIVO FAZ
+Mostra o sistema em funcionamento numa página web local. O usuário descreve a queixa do paciente
+em linguagem livre, responde à anamnese em forma de chat e, no fim, recebe a conclusão do
+coordenador com diagnóstico, risco, condutas, conflitos resolvidos e rastro. Ao lado do chat, um
+gráfico mostra as probabilidades da Rede Bayesiana mudando a cada resposta.
 
-Fluxo: relato livre → anamnese em forma de chat (perguntas escolhidas pelo protocolo e pela
-Rede Bayesiana, formuladas e interpretadas pelo LLM) → conclusão com diagnóstico, risco,
-condutas, conflitos resolvidos e rastro. No modo de demonstração, um caso sintético é
-respondido automaticamente pelo gabarito, sem esperar pelo usuário.
+COMO RODAR
+Na raiz do projeto, com o Ollama ligado (o LLM roda localmente):
+    streamlit run src/arbomas/app.py
 
+AS FASES DA TELA
 Modelo de execução do Streamlit: a cada interação (clique, texto enviado) o script inteiro é
 executado de novo, de cima a baixo. Por isso o estado da conversa fica em `st.session_state`,
 que sobrevive entre execuções, e a tela é uma máquina de estados simples guardada em
 `st.session_state.phase`:
-- "input": formulário do relato inicial;
-- "anamnesis": chat com uma pergunta por vez, decidida por `next_step`;
-- "done": conclusão do coordenador.
+- "input": formulário do relato inicial (pré-preenchido com a narrativa, se um caso de exemplo
+  foi escolhido na barra lateral);
+- "anamnesis": chat com uma pergunta por vez, decidida por `next_step`, e o gráfico de
+  probabilidades à direita;
+- "done": conclusão do coordenador, abaixo do chat.
+O botão "Novo caso" (`reset`) apaga a conversa e volta para "input", mas preserva as opções da
+barra lateral.
 
-A interface não decide nada clínico: reutiliza `next_step`/`record_answer` da anamnese e
-`Coordinator.conclude`, os mesmos usados no experimento, e só cuida de exibir e coletar respostas.
+O FLUXO DE UM ATENDIMENTO
+1. Relato: o usuário digita a queixa (ou escolhe um caso de exemplo) e clica em "Iniciar
+   atendimento".
+2. Extração (`handle_start`): o Entrevistador (LLM) extrai os achados do relato, e o sistema
+   mostra o que entendeu para o usuário conferir. Ex.: "Entendi: febre, dor atrás dos olhos
+   (dor retro-orbital) (idade: 34; febre há 2 dia(s))."
+3. Anamnese, de um de dois modos:
+   - interativa (`render_current_question`): perguntas escolhidas pelo protocolo e pela Rede
+     Bayesiana, cada uma com uma legenda que diz por que foi feita (ex.: "Rede Bayesiana:
+     pergunta de maior ganho de informação."). Achados de exame (ex.: prova do laço) são
+     respondidos por botões Sim / Não / Não sei, dirigidos ao examinador; sintomas são
+     perguntados em linguagem leiga, redigidos pelo LLM, e respondidos em texto livre, que o LLM
+     interpreta como sim, não ou "não sei". A interpretação fica visível no chat ("interpretado
+     como: Sim") para o usuário perceber um eventual erro do LLM;
+   - demonstração (opção "Responder pelo gabarito", só disponível com um caso de exemplo): o
+     paciente simulado (`GroundTruthPatient`) responde tudo pelo gabarito via `run_anamnesis`, e
+     as perguntas e respostas são reproduzidas no chat, sem esperar pelo usuário.
+4. Conclusão (`finish_anamnesis`): quando a anamnese para, a tela monta o `AnamnesisResult` e
+   chama `Coordinator.conclude` (protocolo, proposta do LLM, verificação, decisão e explicação).
+5. Relatório (`render_report`): exibido na fase "done".
+
+O QUE APARECE NO RELATÓRIO
+Na ordem pensada para a leitura, do resumo ao detalhe:
+- três métricas: diagnóstico mais provável, probabilidade pela Rede Bayesiana e classificação de
+  risco (grupo A a D, ou "Sem suspeita de dengue");
+- os conflitos resolvidos pelo coordenador, em destaque;
+- a tabela de condutas, com a origem de cada uma (LLM verificado ou protocolo) e a justificativa;
+- as condutas a evitar (ex.: anti-inflamatórios quando a dengue não foi excluída);
+- a explicação em texto, se pedida na barra lateral, com o aviso de que, em caso de divergência,
+  vale o rastro;
+- recolhidos: o parecer do verificador para cada hipótese e conduta do LLM (aprovada, ou o código
+  e o motivo da rejeição) e o rastro completo dos agentes.
+Quando o caso é um exemplo sintético, aparece antes o gabarito (`render_ground_truth`), indicando
+se o diagnóstico acertou e qual era o grupo de risco esperado.
+
+QUEM ESTE ARQUIVO USA
+- coordinator.py: `Coordinator` (criado uma única vez com `st.cache_resource`, junto da Rede
+  Bayesiana) e `CaseReport`;
+- anamnesis.py: `next_step` e `record_answer` para a anamnese passo a passo, e `run_anamnesis`
+  no modo de demonstração;
+- cases.py: os casos sintéticos do seletor de exemplos.
+
+POR QUE A INTERFACE NÃO DECIDE NADA CLÍNICO
+A interface só cuida de exibir e coletar respostas. Ela reutiliza `next_step`/`record_answer` da
+anamnese (as mesmas funções que `run_anamnesis` usa no experimento) e `Coordinator.conclude`, que
+chama o mesmo `decide` do experimento. Assim, o que a banca vê na tela é o mesmo raciocínio que
+foi avaliado nos experimentos.
 """
 
 from dataclasses import dataclass

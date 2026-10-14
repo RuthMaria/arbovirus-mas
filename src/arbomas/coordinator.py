@@ -1,21 +1,82 @@
-"""Coordenador: conduz o caso pelos agentes, resolve conflitos e explica a conclusão.
+"""Coordenador: o orquestrador do sistema multiagente, que conduz o caso, decide e explica.
 
-Pipeline: relato → Entrevistador (extração) → anamnese (protocolo + Rede Bayesiana) →
-Protocolar (classificação de risco) → Neuro-simbólico (proposta + verificação) → decisão → explicação.
+O QUE ESTE ARQUIVO FAZ
+Os agentes não conversam entre si. Cada um lê o estado do caso e publica o seu resultado, e o
+coordenador chama cada agente na ordem certa, reúne tudo num único registro e toma a decisão
+final. Esse registro (`CaseReport`) faz o papel de "quadro-negro" compartilhado: guarda o relato
+extraído, a anamnese, o resultado do protocolo, a proposta do LLM, o parecer do verificador, a
+decisão, o rastro e a explicação. Guardar todas as etapas, e não só a decisão, permite auditar o
+raciocínio na interface e avaliar cada agente separadamente no experimento.
 
-A decisão é determinística, com regras explícitas de resolução de conflitos:
-- diagnóstico: vale a Rede Bayesiana (calibrada); discordância do LLM fica registrada;
-- segurança acima da probabilidade: enquanto a dengue não for excluída, o manejo segue o
-  protocolo da dengue, mesmo que outro diagnóstico seja mais provável;
-- condutas: as do LLM aprovadas pelo verificador, completadas pelas exigidas pelo protocolo.
+COMO FUNCIONA (`Coordinator.run` e `Coordinator.conclude`)
+O caminho completo é: relato -> Entrevistador (extração) -> anamnese (protocolo + Rede
+Bayesiana) -> agente de regras (classificação de risco) -> neuro-simbólico (proposta +
+verificação) -> decisão -> rastro -> explicação. Passo a passo:
+1. Extração (`run`): o Entrevistador transforma o relato livre em ficha clínica (`ClinicalData`).
+   Ex.: "febre há 3 dias e dor atrás dos olhos" vira achados marcados como presentes.
+2. Anamnese (`run`): `run_anamnesis` faz perguntas escolhidas pelo protocolo e pela Rede
+   Bayesiana até atingir um critério de parada, e devolve a ficha completada e as probabilidades.
+3. Regras (`conclude`): `evaluate` aplica o protocolo da dengue ao caso já completado (suspeita,
+   grupo de risco A a D, condutas exigidas e proibidas).
+4. Proposta do LLM (`conclude`): o agente neuro-simbólico pede ao LLM hipóteses e condutas.
+5. Verificação (`conclude`): `verify` confere a proposta contra o caso, a Rede Bayesiana e o
+   protocolo, aprovando ou rejeitando cada afirmação do LLM.
+6. Decisão (`decide`): combina tudo pelas regras de resolução de conflitos descritas abaixo.
+7. Rastro (`build_trace`): uma lista de frases geradas por código, na ordem do pipeline (queixa
+   inicial, anamnese, Rede Bayesiana, protocolo, verificador e decisão).
+8. Explicação (opcional, parâmetro `explain`): o LLM reescreve o rastro em 2 ou 3 parágrafos.
+`run` faz os passos 1 e 2 e chama `conclude`, que faz os demais. A separação existe porque a
+interface (app.py) conduz a anamnese de forma interativa, uma pergunta por vez, e só depois chama
+`conclude`.
 
-A explicação é ancorada no rastro: uma lista determinística de fatos produzidos pelos agentes,
-que o LLM apenas redige em texto corrido, sem acrescentar fatos.
+COMO `decide` RESOLVE CONFLITOS
+A decisão é determinística: sempre as mesmas regras, na mesma ordem.
+- Diagnóstico: é a doença líder da Rede Bayesiana, cujas probabilidades vêm dos achados. Se o
+  LLM sugeriu outra doença, a discordância fica registrada, mas não muda o diagnóstico.
+- Segurança acima da probabilidade: enquanto a dengue não for excluída (suspeita pelo protocolo
+  ou probabilidade de ao menos 20% na rede, `DENGUE_PLAUSIBLE`), o manejo segue o protocolo da
+  dengue, mesmo que outro diagnóstico seja mais provável, e anti-inflamatórios e ácido
+  acetilsalicílico entram nas condutas a evitar (risco de sangramento).
+- Condutas: ficam as do LLM aprovadas pelo verificador; as reprovadas são descartadas. Depois,
+  toda conduta exigida pelo grupo de risco que o LLM não propôs (ou que foi rejeitada) é
+  acrescentada, para garantir o mínimo do protocolo.
+`proposal` e `verification` aceitam None, para a decisão funcionar também sem o LLM: no
+experimento, a configuração "Rede Bayesiana + regras" usa `decide(posterior, rules, None, None)`.
 
-Papel no sistema multiagente: os agentes não conversam entre si; cada um lê o estado do caso e
-publica o seu resultado, e o coordenador reúne tudo num único registro (`CaseReport`), que faz
-o papel de quadro-negro compartilhado. Só o coordenador decide, e sempre pelas mesmas regras,
-o que torna o resultado reprodutível e auditável.
+TIPOS DE CONFLITO (`ConflictKind`)
+- `DIAGNOSIS_DISAGREEMENT`: a primeira hipótese do LLM é diferente da líder da Rede Bayesiana.
+  Ex.: num caso de influenza, o LLM sugere COVID-19; o sistema registra "Divergência no
+  diagnóstico: o LLM sugeriu COVID-19, mas, pelas evidências do caso, a Rede Bayesiana estima só
+  X% de chance para essa doença. O sistema adota influenza (Y%)..." e segue com influenza.
+- `DENGUE_SAFETY`: outra doença é a mais provável, mas a dengue não foi excluída. Ex.: zika é a
+  líder, mas a dengue ainda é plausível; o diagnóstico continua zika e o manejo segue a dengue.
+Cada conflito é exibido ao usuário na interface e entra no rastro como "Conflito resolvido: ...".
+
+ORIGEM DAS CONDUTAS (`RecommendationOrigin`)
+- `LLM_VERIFIED`: proposta pelo LLM e aprovada pelo verificador, com a justificativa do LLM;
+- `PROTOCOL`: acrescentada pelo coordenador, com a justificativa "Exigido pelo protocolo para o
+  grupo B." (ou o grupo do caso).
+
+O QUE ELE DEVOLVE
+- `decide` devolve uma `Decision`: diagnóstico, probabilidades, grupo de risco (None quando não
+  há suspeita de dengue), se o manejo é de dengue, condutas com origem, condutas a evitar e
+  conflitos;
+- `run` e `conclude` devolvem o `CaseReport` completo, com `explanation` igual a None quando a
+  explicação não foi pedida (ela custa uma chamada extra ao LLM).
+
+QUEM USA ESTE ARQUIVO
+- app.py: cria o `Coordinator`, chama `conclude` ao fim da anamnese interativa e exibe o
+  `CaseReport` (usa também `ORIGIN_LABELS` na tabela de condutas);
+- experiment.py: chama `decide` diretamente nas configurações "Rede Bayesiana + regras" e
+  "Sistema completo" (não usa a classe `Coordinator`);
+- tests/test_coordinator.py: testa as regras de `decide` e o pipeline de `run`.
+
+POR QUE UM COORDENADOR, E POR QUE UM RASTRO
+Só o coordenador decide, e sempre pelas mesmas regras, o que torna o resultado reprodutível e
+auditável. A explicação é ancorada no rastro: cada linha dele é um fato produzido por código a
+partir dos resultados dos agentes (nada vem do LLM), e o LLM apenas redige esses fatos em texto
+corrido, proibido pelo prompt de acrescentar sintomas, exames, probabilidades ou condutas. Assim
+o rastro é a fonte de verdade, e a etapa final fica protegida contra alucinação.
 """
 
 from dataclasses import dataclass
@@ -202,7 +263,8 @@ def decide(
     """Combina os resultados dos agentes numa decisão única, sempre pelas mesmas regras.
 
     `proposal` e `verification` aceitam None para que a decisão também funcione sem o LLM
-    (no experimento, a configuração "só protocolo" decide com `decide(posterior, rules, None, None)`).
+    (no experimento, a configuração "Rede Bayesiana + regras" decide com
+    `decide(posterior, rules, None, None)`).
     """
     # Regra 1: o diagnóstico é a doença líder da Rede Bayesiana, não a sugestão do LLM
     diagnosis = _ranking(posterior)[0]
@@ -392,7 +454,8 @@ class Coordinator:
         """Etapas após a anamnese: protocolo, proposta verificada, decisão e explicação.
 
         Separada de `run` porque a interface faz a anamnese interativamente e só depois chama esta
-        etapa; o experimento em lote usa `run`, que encadeia as duas.
+        etapa; `run` encadeia as duas (usado nos testes). O experimento em lote não usa esta classe:
+        ele chama `run_anamnesis` e `decide` diretamente, para montar cada configuração da ablação.
         """
         data, posterior = anamnesis.data, anamnesis.posterior
         # Agente de regras: classificação de risco pelo protocolo com o caso já completado

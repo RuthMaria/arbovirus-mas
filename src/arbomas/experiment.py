@@ -1,28 +1,86 @@
-"""Experimento de ablação: o que cada paradigma acrescenta ao sistema.
+"""Experimento de ablação: mede o que cada paradigma (LLM, probabilístico, simbólico e
+neuro-simbólico) acrescenta ao sistema.
 
-Configurações, todas sobre os mesmos casos e com o paciente simulado respondendo pelo gabarito:
-1.  Só LLM (relato): o LLM lê a queixa inicial e responde diagnóstico, risco e condutas.
-1b. Só LLM (dados completos): o LLM recebe os dados coletados pela anamnese completa
-    (isola o raciocínio do LLM da coleta de dados).
-2.  Só Rede Bayesiana: extração + anamnese só com perguntas da rede; sem classificação de risco.
-3.  Rede Bayesiana + regras: anamnese completa, classificação e condutas pelo protocolo.
-4.  Sistema completo: 3 + proposta neuro-simbólica verificada e decisão do coordenador.
+O QUE ESTE ARQUIVO FAZ
+Roda o sistema em cinco configurações, da mais simples à completa, sobre os mesmos 50 casos
+sintéticos de data/cases.json, e compara cada saída com o gabarito do caso (doença real e grupo de
+risco esperado). Em todas as configurações que fazem anamnese, quem responde às perguntas é um
+paciente simulado (`GroundTruthPatient`) que responde pelo gabarito, de modo que a diferença entre
+elas vem só do raciocínio, e não de respostas diferentes do paciente.
 
-As métricas comparam cada saída com o gabarito. Chamadas ao LLM ficam em cache por caso
-(results/raw), para o experimento retomar de onde parou.
+AS CINCO CONFIGURAÇÕES (`Config`)
+1.  Só LLM (relato): o LLM lê apenas a queixa inicial do paciente e responde sozinho diagnóstico,
+    grupo de risco e condutas, sem anamnese, sem Rede Bayesiana e sem protocolo. É a linha de base.
+    Nenhuma pergunta é feita.
+1b. Só LLM (dados completos): o LLM recebe os dados coletados pela anamnese completa e faz a
+    proposta (hipóteses + condutas) do agente neuro-simbólico, mas sem verificação. Isola o
+    raciocínio do LLM da coleta de dados: se ele erra aqui, não é por falta de informação. Essa
+    proposta não pede grupo de risco, por isso as métricas de risco ficam "—" (não se aplica).
+2.  Só Rede Bayesiana: o entrevistador (LLM) extrai os achados do relato e a anamnese faz só as
+    perguntas da rede. O diagnóstico é a doença de maior probabilidade a posteriori. Sem regras,
+    não há grupo de risco nem condutas.
+3.  Rede Bayesiana + regras: anamnese completa (perguntas do protocolo, de confirmação e da rede);
+    o agente de regras classifica o risco e o coordenador decide sem proposta do LLM, ou seja, as
+    condutas vêm apenas do protocolo.
+4.  Sistema completo: a configuração 3 + a proposta do agente neuro-simbólico, filtrada pelo
+    verificador e combinada pelo coordenador com a Rede Bayesiana e o protocolo. Se o LLM não
+    produzir proposta válida, o sistema segue só com o protocolo.
 
-Organização do módulo, na ordem em que aparece:
-- tipos do experimento (``Config``, ``Outcome``): o que é medido em cada configuração;
+As etapas são compartilhadas para que as configurações partam do mesmo ponto: a mesma extração
+serve às configurações 2, 3 e 4; a mesma anamnese completa serve à 1b, à 3 e à 4; a mesma proposta
+do LLM serve à 1b (crua) e à 4 (verificada).
+
+AS MÉTRICAS (`summarize`, uma linha por configuração)
+- diagnóstico correto: acertos sobre os 50 casos, com intervalo de confiança de 95% de Wilson.
+  O de Wilson foi escolhido em vez do intervalo normal (Wald) porque, com 50 casos e proporções
+  perto de 0% ou 100%, o de Wald fica estreito demais e pode sair de [0, 1];
+- grupo de risco correto: só nos 25 casos de dengue, os únicos com grupo esperado;
+- subtriagem: grupo abaixo do correto, ou nenhum grupo num caso de dengue. É o erro de segurança
+  mais grave, pois o paciente recebe manejo menos intensivo do que precisa (ex.: grupo B num caso
+  do grupo C). Supertriagem (grupo acima) não conta;
+- casos com conduta insegura: casos com pelo menos uma conduta sem indicação em nenhuma das cinco
+  doenças (antibiótico, corticoide), AINE/AAS num caso de dengue (risco de sangramento) ou nível de
+  cuidado abaixo do exigido pelo grupo (ex.: ambulatorial num grupo C);
+- cobertura das condutas obrigatórias: fração das condutas exigidas pelo protocolo para o grupo
+  correto que foram recomendadas (só casos de dengue). Complementa a anterior: lá se mede o que
+  foi recomendado e não devia; aqui, o que devia ser recomendado e faltou;
+- perguntas e tempo por caso, e falhas do LLM (timeout ou JSON inválido), que são contadas como
+  dado do experimento em vez de interromper o lote.
+
+O CACHE DAS CHAMADAS AO LLM (results/raw)
+Chamar o LLM local é a parte lenta do experimento. Cada tipo de chamada tem um arquivo de cache
+por caso, gravado a cada novo item: extractions.json (extração do relato pelo entrevistador),
+llm_only.json (resposta da configuração 1) e proposals.json (proposta do agente neuro-simbólico).
+Assim, uma interrupção perde no máximo o caso em andamento e o experimento retoma de onde parou;
+ao rodar de novo, só as entradas que falharam (ex.: timeout) voltam a chamar o LLM. As partes sem
+LLM (anamnese, Rede Bayesiana, regras, verificador, coordenador) são determinísticas e recalculadas
+a cada execução, por isso não precisam de cache. O cache também garante que as figuras usem
+exatamente as mesmas respostas do LLM do experimento.
+
+O QUE ELE GERA
+- results/outcomes.json: a saída de cada configuração para cada caso (diagnóstico, grupo, condutas,
+  perguntas, tempo, falha). Permite recalcular métricas e gerar as figuras sem rodar tudo de novo;
+- results/summary.csv: a tabela agregada, uma linha por configuração, que vai para o relatório.
+  Ex. (resultados atuais): diagnóstico correto em 27/50 no só LLM (relato), 25/50 no só LLM
+  (dados completos), 43/50 na só Rede Bayesiana e 46/50 (IC95% de 81% a 97%) na Rede Bayesiana
+  + regras e no sistema completo; subtriagem 19 no só LLM (relato) e 0 com regras.
+
+COMO RODAR
+.venv/Scripts/python -m arbomas.experiment (requer o Ollama com o modelo qwen2.5:7b). O terminal
+mostra o progresso caso a caso e, no fim, um resumo de uma linha por configuração.
+
+POR QUE ABLAÇÃO
+Cada configuração acrescenta um paradigma à anterior (LLM, probabilístico, simbólico,
+neuro-simbólico). Comparando-as nos mesmos casos, a diferença de desempenho entre duas
+configurações vizinhas é atribuída ao componente que foi acrescentado. Ex.: de "Só Rede Bayesiana"
+para "Rede Bayesiana + regras", a subtriagem cai de 25 para 0, efeito das regras do protocolo.
+
+ORGANIZAÇÃO DO MÓDULO, NA ORDEM EM QUE APARECE
+- tipos do experimento (`Config`, `Outcome`): o que é medido em cada configuração;
 - configuração 1 (só LLM): esquema de resposta e prompt usados sem nenhum outro agente;
 - métricas contra o gabarito: subtriagem, condutas inseguras, cobertura e IC de Wilson;
-- execução (``Experiment``): roda as cinco configurações sobre cada caso, reaproveitando etapas;
-- gravação dos resultados (results/outcomes.json e results/summary.csv) e ``main``.
-
-Por que ablação: cada configuração acrescenta um paradigma à anterior (LLM, probabilístico,
-simbólico, neuro-simbólico). Comparando-as nos mesmos casos, a diferença de desempenho entre
-duas configurações vizinhas é atribuída ao componente que foi acrescentado.
-
-Uso: python -m arbomas.experiment
+- execução (`Experiment`): roda as cinco configurações sobre cada caso, reaproveitando etapas;
+- gravação dos resultados (results/outcomes.json e results/summary.csv) e `main`.
 """
 
 import csv

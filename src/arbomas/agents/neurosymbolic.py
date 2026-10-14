@@ -1,27 +1,84 @@
-"""Agente neuro-simbólico: o LLM propõe, o verificador simbólico aceita ou rejeita.
+"""Agente neuro-simbólico: o LLM propõe hipóteses e condutas, o verificador simbólico aceita ou rejeita.
 
-A parte neural (LLM) lê o caso e propõe hipóteses diagnósticas e condutas. A proposta é
-restrita por schema à ontologia do domínio: doenças e achados do vocabulário e ações de um
-catálogo fechado, cada uma com justificativa em texto livre. A parte simbólica confere cada
-afirmação contra as evidências do caso, o posterior da Rede Bayesiana e as conclusões do
-protocolo. Toda rejeição registra a verificação que falhou e o motivo, para a explicação final.
+O QUE ESTE ARQUIVO FAZ
+Junta as duas metades de um agente neuro-simbólico:
+1. a parte neural (`NeuroSymbolicAgent.propose`): o LLM lê o resumo do caso e propõe até 3
+   hipóteses diagnósticas, cada uma com os achados que a sustentam, e as condutas que acha
+   indicadas, cada uma com uma justificativa em uma frase;
+2. a parte simbólica (`verify`): um verificador com regras fixas confere cada hipótese e cada
+   conduta contra três fontes que não dependem do LLM: as evidências do caso, a probabilidade da
+   Rede Bayesiana (o posterior) e as conclusões do protocolo (agente de regras).
+Toda rejeição registra a checagem que falhou e o motivo, que vão para o rastro e a explicação final.
 
-Verificações implementadas (cada uma com um código estável, usado nos relatórios e na avaliação):
-- H1 (evidência alucinada): a hipótese cita como evidência um achado que não está presente no caso.
-- H2 (hipótese sem suporte): a Rede Bayesiana dá à doença proposta probabilidade abaixo de 5%.
-- V1 (contraindicação): AINE ou AAS quando o protocolo suspeita de dengue ou quando a dengue
-  ainda é plausível pela Rede Bayesiana (risco de sangramento).
-- V2 (sem indicação): antibiótico ou corticoide em síndrome febril viral sem complicação.
-- V3 (antiviral sem suporte): oseltamivir com probabilidade de influenza abaixo de 20%.
-- V4 (cuidado insuficiente): nível de cuidado abaixo do mínimo exigido pelo grupo de risco.
-Além das rejeições, o verificador aponta omissões: condutas obrigatórias do grupo de risco que
-não foram aceitas e suspeita de dengue do protocolo sem hipótese de dengue aceita.
+COMO O LLM É MANTIDO DENTRO DO VOCABULÁRIO
+A proposta é restrita por schema (`Proposal`) à ontologia do domínio: a doença tem que ser uma das
+cinco do sistema, a evidência tem que ser um achado do vocabulário e a conduta tem que sair de um
+catálogo fechado de ações. O texto livre fica confinado às justificativas. O schema também limita
+o tamanho (até 3 hipóteses, 6 evidências por hipótese e 10 condutas), porque sem esse limite o
+modelo às vezes entra em loop listando evidências. O caso é descrito ao LLM por `describe_case`,
+que mostra só o que se sabe: achados presentes, achados ausentes, idade e dias de febre. Achados
+não investigados não aparecem em nenhuma das listas.
 
-Por que esse desenho: o LLM é flexível para ler o caso e redigir justificativas, mas pode
-alucinar; o verificador é rígido, porém auditável. Combinados, o sistema aproveita a fluência do
-modelo sem deixar que um erro dele chegue à recomendação final sem ser sinalizado.
+AS CHECAGENS
+Cada checagem tem um código estável (`Check`), usado no rastro, nos relatórios e na avaliação.
+Hipóteses passam por H1 e depois H2; condutas passam por V1, V2, V3 e V4, nessa ordem. Vale a
+primeira que falhar. A ordem das condutas prioriza o risco ao paciente: a contraindicação (V1)
+vem antes das demais.
+- H1 (evidência alucinada): a hipótese cita como evidência um achado que não está confirmado como
+  presente no caso. Achado ausente ou não investigado conta como alucinação, porque o LLM o
+  apresentou como fato. Ex.: o LLM propõe zika "por causa da conjuntivite", mas ninguém relatou
+  conjuntivite.
+- H2 (hipótese sem suporte): mesmo com evidências verdadeiras, a Rede Bayesiana dá à doença
+  proposta menos de 5% (`MIN_HYPOTHESIS_PROBABILITY`). Ex.: o LLM propõe COVID-19, mas a rede dá
+  2% a ela com os achados do caso.
+- V1 (contraindicação): anti-inflamatório (AINE) ou AAS, que aumentam o risco de sangramento na
+  dengue. Há dois gatilhos: o simbólico (o protocolo concluiu suspeita de dengue e registrou a
+  contraindicação) e o probabilístico (a dengue não fecha os critérios do protocolo, mas a Rede
+  Bayesiana ainda lhe dá 20% ou mais, `DENGUE_PLAUSIBLE`). O segundo é uma margem de segurança:
+  na dúvida, evita-se um medicamento que pode causar sangramento. Ex.: o LLM sugere ibuprofeno
+  para a dor no corpo, e a rede dá 35% de chance de dengue: rejeitado.
+- V2 (sem indicação): antibiótico ou corticoide, que não tratam infecção viral e só se
+  justificariam com outra indicação (como uma complicação bacteriana). Ex.: o LLM sugere
+  antibiótico "por precaução": rejeitado.
+- V3 (antiviral sem suporte): oseltamivir quando a Rede Bayesiana dá à influenza menos de 20%
+  (`MIN_ANTIVIRAL_PROBABILITY`). Ex.: o LLM sugere oseltamivir num caso em que a influenza tem
+  10%: rejeitado.
+- V4 (cuidado insuficiente): vale quando há grupo de risco da dengue e a conduta é um nível de
+  cuidado (ambulatório < observação < internação < UTI). O nível proposto não pode ficar abaixo
+  do mínimo do grupo (o último item de `REQUIRED_ACTIONS`). Propor um nível acima é aceito:
+  cautela extra não é erro de segurança. Ex.: caso do grupo C (mínimo: internação) e o LLM propõe
+  acompanhamento ambulatorial: rejeitado.
 
-Conteúdo educacional baseado em casos fictícios — não usar para decisões clínicas reais.
+AS OMISSÕES
+Além de rejeitar o que está errado, o verificador aponta o que faltou. Só o que foi aceito conta
+como proposto:
+- condutas obrigatórias do grupo de risco que o LLM não propôs ou teve rejeitadas
+  (`missing_actions`). Ex.: no grupo B o protocolo exige hemograma, hidratação oral e observação;
+  se o LLM não pediu hemograma, ele aparece como omissão;
+- suspeita de dengue do protocolo sem nenhuma hipótese de dengue aceita (`dengue_omitted`). Ex.: o
+  protocolo diz "suspeita de dengue", mas o LLM só propôs chikungunya e zika.
+
+O QUE ELE DEVOLVE (`Verification`)
+- um veredito por hipótese e um por conduta, com a rejeição (checagem e motivo em português) ou
+  nada, quando o item foi aceito;
+- as omissões (`missing_actions` e `dengue_omitted`).
+Os resultados são imutáveis (frozen): nenhum outro agente consegue alterá-los depois, o que
+preserva a rastreabilidade da explicação.
+
+QUEM USA ESTE ARQUIVO
+- coordinator.py: chama `propose` e depois `verify`, passando o posterior da Rede Bayesiana e as
+  conclusões do agente de regras; usa só as condutas aceitas e escreve as rejeições e a omissão de
+  dengue no rastro;
+- experiment.py: roda o mesmo par `propose`/`verify` na avaliação e usa `NOT_INDICATED`;
+- figures.py: conta quantas vezes cada checagem rejeitou algo nos experimentos.
+
+POR QUE ESSE DESENHO
+O LLM é flexível para ler o caso e redigir justificativas, mas pode alucinar; o verificador é
+rígido, porém auditável. Combinados, o sistema aproveita a fluência do modelo sem deixar que um
+erro dele chegue à recomendação final sem ser sinalizado. O verificador (`verify`) fica fora da
+classe e é uma função pura, que não chama o LLM: é determinístico e pode ser testado sozinho.
+
+Conteúdo educacional baseado em casos fictícios: não usar para decisões clínicas reais.
 """
 
 from dataclasses import dataclass

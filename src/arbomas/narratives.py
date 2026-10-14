@@ -1,15 +1,46 @@
-"""Escreve com o LLM a queixa inicial (texto livre) de cada caso sintético.
+"""Escritor de narrativas: o LLM redige a queixa inicial (texto livre) de cada caso sintético.
 
-O gabarito estruturado vem do gerador de casos; o LLM só redige o relato em linguagem leiga,
-mencionando apenas os achados de `revealed`. Assim, o restante precisa ser descoberto na anamnese.
+O QUE ESTE ARQUIVO FAZ
+É o segundo passo da preparação dos dados do experimento. `cases.py` sorteia os achados (o
+"paciente" verdadeiro, com gabarito); este arquivo transforma parte deles numa fala de paciente,
+em primeira pessoa e linguagem leiga. O LLM menciona apenas a idade, os dias de febre e os achados
+de `revealed`; o restante do gabarito precisa ser descoberto na anamnese.
+Ex.: "Tenho 34 anos e faz 3 dias que tô com febre. Minhas juntas doem tanto que mal consigo fechar
+a mão."
 
-Este é o segundo passo da preparação dos dados do experimento: `cases.py` sorteia os achados
-(o "paciente" verdadeiro) e este módulo transforma parte deles numa fala de paciente. Separar as
-duas etapas mantém o gabarito sob controle total do código; o LLM entra só na parte linguística,
-que é justamente o que o agente entrevistador terá de interpretar.
+COMO FUNCIONA (`write_narrative`)
+1. `build_prompt` monta a mensagem com idade, dias de febre e a lista de sintomas a mencionar (com
+   os nomes de `FINDING_LABELS`). Os demais achados do gabarito ficam de fora de propósito.
+2. O LLM recebe o `SYSTEM_PROMPT`, com as regras de escrita, e devolve o relato.
+3. `is_valid_narrative` confere a resposta; se for inválida, o LLM é chamado de novo, até
+   `MAX_ATTEMPTS` (3) tentativas. Se nenhuma servir, o caso dá erro em vez de seguir com um relato
+   ruim.
 
-Uso: python -m arbomas.narratives [caminho/cases.json]
-(retoma de onde parou: só escreve os casos ainda sem narrativa e grava após cada um)
+AS SALVAGUARDAS
+- Regras no `SYSTEM_PROMPT`: citar TODOS os sintomas listados e nenhum outro, não negar sintomas e
+  não citar doenças, exames ou remédios. Sintoma extra ou negado daria ao entrevistador informação
+  fora do gabarito; citar a doença entregaria a resposta.
+- Exemplo de entrada e saída no próprio prompt (few-shot), que mostra o tom coloquial brasileiro
+  esperado ("faz 3 dias", "tô").
+- Validação automática (`is_valid_narrative`): a idade precisa aparecer em algarismos, porque o
+  entrevistador precisa extraí-la (a idade define grupo de risco), e o texto não pode ter caracteres
+  de outro alfabeto. A regex `NON_LATIN_SCRIPT` barra isso: modelos multilíngues como o Qwen às vezes
+  "escapam" para caracteres chineses no meio do texto. A presença de cada sintoma não é checada
+  automaticamente, porque o LLM os descreve com palavras livres.
+- Revisão manual: as narrativas geradas foram conferidas contra o gabarito (registrado em
+  docs/plano.html; essa etapa é feita por pessoa, fora do código).
+- Temperatura 0,5 (`NARRATIVE_TEMPERATURE`), maior que a usada na extração (0), para variar o estilo
+  dos relatos entre os casos.
+
+COMO RODAR
+    python -m arbomas.narratives [caminho/cases.json]
+Sem caminho, usa `data/cases.json`. Requer o Ollama rodando. O script retoma de onde parou: só
+escreve os casos ainda sem narrativa e grava o arquivo após cada um. Como cada geração leva segundos
+ou minutos em CPU, dá para interromper e continuar sem perder o que já foi gerado.
+
+POR QUE SEPARAR O GABARITO DA NARRATIVA
+Separar as duas etapas mantém o gabarito sob controle total do código; o LLM entra só na parte
+linguística, que é justamente o que o agente entrevistador terá de interpretar.
 """
 
 import re
