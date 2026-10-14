@@ -1,19 +1,49 @@
-"""Figuras da análise dos resultados da ablação (PNG para slides e relatório, SVG para o plano).
+"""Figuras da análise da ablação: transformam os resultados de experiment.py nos gráficos usados
+nos slides, no relatório e no plano.
 
-Lê apenas resultados já salvos em results/ (nenhuma chamada ao LLM). A análise de orçamento de
-perguntas refaz as anamneses a partir das extrações em cache, que são determinísticas.
+O QUE ESTE ARQUIVO FAZ
+Lê os resultados já salvos pelo experimento em results/ e desenha cinco figuras com matplotlib.
+Cada figura é gravada em results/figures/ em dois formatos: PNG (slides e relatório) e SVG
+(vetorial, para o plano). Nenhuma chamada ao LLM é feita aqui.
 
-Figuras geradas em results/figures/:
-1. acerto do diagnóstico por configuração, com IC de Wilson de 95%;
-2. segurança: subtriagem e casos com conduta insegura;
-3. matrizes de confusão do só LLM (relato) e do sistema completo;
-4. acerto do diagnóstico em função do limite de perguntas da Rede Bayesiana;
-5. afirmações do LLM rejeitadas pelo verificador neuro-simbólico, por tipo de checagem.
+DE ONDE VÊM OS DADOS
+- data/cases.json: os 50 casos sintéticos, com o gabarito (doença real e grupo esperado);
+- results/outcomes.json: a saída de cada configuração para cada caso. As métricas agregadas são
+  recalculadas com `summarize`, a mesma função que gera o summary.csv, para usar os valores sem o
+  arredondamento da tabela;
+- results/raw/extractions.json e results/raw/proposals.json: o cache das chamadas ao LLM. As
+  figuras 4 e 5 refazem as anamneses a partir dessas extrações e propostas. Como anamnese, Rede
+  Bayesiana, regras e verificador são determinísticos, o resultado é exatamente o do experimento.
 
-O módulo separa a preparação dos dados (seção "Dados") do desenho (seção "Gráficos"): as
-funções de dados devolvem números simples e podem ser testadas sem matplotlib.
+AS CINCO FIGURAS
+1. Acerto do diagnóstico por configuração (1_acerto_diagnostico): barras horizontais com a
+   proporção de diagnósticos corretos, o intervalo de confiança de Wilson de 95% e o número
+   absoluto ("46/50"), já que com 50 casos o intervalo é largo.
+2. Segurança (2_seguranca): dois painéis, quanto menor, melhor. Esquerda: subtriagem nos casos de
+   dengue. Direita: casos com pelo menos uma conduta insegura, em todos os casos. Métrica que não
+   se aplica aparece rotulada "não se aplica", para não ser lida como "zero erros".
+3. Matrizes de confusão (3_matrizes_confusao): os dois extremos da ablação, só LLM (relato) e
+   sistema completo. Linhas: doença real; colunas: diagnóstico dado. A diagonal são os acertos;
+   fora dela, cada célula mostra com qual doença a configuração confundiu a real. Mostra quais pares
+   de doenças o LLM sozinho confunde e se o sistema completo corrige essas confusões.
+4. Acerto × perguntas feitas (4_acerto_por_perguntas): refaz a anamnese de todos os casos com
+   limites de 0, 1, 2, 3, 4, 6 e 8 perguntas diagnósticas da Rede Bayesiana, em duas curvas: só
+   perguntas da rede e política completa (protocolo + confirmação + Rede Bayesiana; protocolo e
+   confirmação não contam no limite). Mostra quantas perguntas bastam para o acerto estabilizar e
+   se as perguntas do protocolo e de confirmação ajudam o diagnóstico.
+5. Rejeições do verificador (5_rejeicoes_verificador): quantas afirmações do LLM o verificador
+   neuro-simbólico rejeitou nas propostas do sistema completo, por tipo de checagem (H1 evidência
+   alucinada, H2 hipótese sem suporte, V1 contraindicação, V2 sem indicação, V3 antiviral sem
+   suporte, V4 cuidado insuficiente). Mostra que tipo de erro do LLM o componente simbólico barra.
 
-Uso: python -m arbomas.figures
+COMO RODAR
+.venv/Scripts/python -m arbomas.figures, depois de rodar o experimento (requer o extra "analysis",
+com o matplotlib). Não precisa do Ollama.
+
+POR QUE ESTA ORGANIZAÇÃO
+O módulo separa a preparação dos dados (seção "Dados") do desenho (seção "Gráficos"): as funções
+de dados devolvem números simples e podem ser testadas sem matplotlib. O estilo reserva a cor para
+os dados: o sistema completo em azul de destaque e as demais configurações em cinza.
 """
 
 import json
@@ -320,15 +350,17 @@ def plot_confusions(outcomes: list[Outcome], cases: list[SyntheticCase], out_dir
     fig.subplots_adjust(top=0.78, wspace=0.45)
     for ax, config in zip(axes, (Config.LLM_ONLY, Config.FULL), strict=True):
         matrix = confusion(outcomes, cases, config)
-        # Células com zero viram NaN e ficam sem cor (fundo), para destacar só onde há casos
-        masked = [[value if value else float("nan") for value in row] for row in matrix]
-        # vmin/vmax fixos (10 = casos por doença) para as duas matrizes usarem a mesma escala de cor
-        ax.imshow(masked, cmap=SEQUENTIAL, vmin=0, vmax=10)
+        # A cor é a proporção da linha (casos daquela doença), porque as doenças têm números de
+        # casos diferentes (25 de dengue, 5 de zika); com a contagem bruta, a dengue saturaria a
+        # escala. Células com zero viram NaN e ficam sem cor (fundo), para destacar só onde há casos
+        shares = [[value / sum(row) if value else float("nan") for value in row] for row in matrix]
+        ax.imshow(shares, cmap=SEQUENTIAL, vmin=0, vmax=1)
         # Escreve a contagem em cada célula não vazia; texto claro sobre as células escuras
         for i, row in enumerate(matrix):
             for j, value in enumerate(row):
                 if value:
-                    ax.text(j, i, str(value), ha="center", va="center", color=SURFACE if value >= 5 else TEXT)
+                    color = SURFACE if shares[i][j] >= 0.5 else TEXT
+                    ax.text(j, i, str(value), ha="center", va="center", color=color)
         ax.set_xticks(range(len(labels)), labels, rotation=30, ha="right")
         ax.set_yticks(range(len(labels)), labels)
         ax.set_xlabel("Diagnóstico da configuração")
@@ -337,7 +369,11 @@ def plot_confusions(outcomes: list[Outcome], cases: list[SyntheticCase], out_dir
         for spine in ax.spines.values():
             spine.set_visible(False)
     axes[0].set_ylabel("Doença real")
-    _title(fig, "Matrizes de confusão", "10 casos por doença · diagonal = acertos")
+    counts = Counter(case.disease for case in cases)
+    per_disease = ", ".join(f"{DISEASE_LABELS[disease]} {counts[disease]}" for disease in Disease)
+    _title(
+        fig, "Matrizes de confusão", f"Casos: {per_disease} · cor = proporção da linha · diagonal = acertos"
+    )
     _save(fig, out_dir, "3_matrizes_confusao")
 
 
