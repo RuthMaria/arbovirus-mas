@@ -104,6 +104,11 @@ class Rule:
     condition: Callable[[ClinicalData, set[Conclusion]], bool]
     conclusion: Conclusion
 
+    @property
+    def code(self) -> str:
+        """Código curto da regra ("R7-grupo-C" → "R7"), citado pelo LLM como fonte da conduta."""
+        return self.name.split("-")[0]
+
 
 @dataclass(frozen=True)
 class RulesResult:
@@ -281,6 +286,15 @@ RECOMMENDATIONS: dict[Conclusion, str] = {
     ),
     Conclusion.NSAID_CONTRAINDICATED: "Evitar anti-inflamatórios não esteroidais e ácido acetilsalicílico.",
 }
+
+# O protocolo em texto, entregue ao LLM para ele justificar as condutas: cada regra com seu código e,
+# quando a conclusão é acionável, a conduta correspondente. É gerado das próprias regras, para que o
+# LLM leia exatamente o protocolo que o agente de regras aplica.
+PROTOCOL_TEXT = "\n".join(
+    f"- {rule.code}: {rule.description}"
+    + (f" Conduta: {RECOMMENDATIONS[rule.conclusion]}" if rule.conclusion in RECOMMENDATIONS else "")
+    for rule in RULES
+)
 
 # Os quatro grupos de risco; as regras garantem que no máximo um deles é derivado por caso.
 RISK_GROUPS = (Conclusion.GROUP_A, Conclusion.GROUP_B, Conclusion.GROUP_C, Conclusion.GROUP_D)

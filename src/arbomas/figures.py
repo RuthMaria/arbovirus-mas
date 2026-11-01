@@ -48,6 +48,7 @@ os dados: o sistema completo em azul de destaque e as demais configurações em 
 
 import json
 from collections import Counter
+from collections.abc import Collection
 from pathlib import Path
 from typing import Any, Literal
 
@@ -65,9 +66,10 @@ from matplotlib.ticker import PercentFormatter  # noqa: E402
 from arbomas.agents.bayesian import BayesianAgent  # noqa: E402
 from arbomas.agents.neurosymbolic import Check, Proposal, verify  # noqa: E402
 from arbomas.agents.rules import evaluate  # noqa: E402
-from arbomas.anamnesis import GroundTruthPatient, run_anamnesis  # noqa: E402
+from arbomas.anamnesis import ALL_SOURCES, GroundTruthPatient, QuestionSource, run_anamnesis  # noqa: E402
 from arbomas.cases import DEFAULT_OUTPUT, SyntheticCase, load_cases  # noqa: E402
 from arbomas.experiment import (  # noqa: E402
+    BAYES_ONLY_SOURCES,
     CONFIG_LABELS,
     RESULTS_DIR,
     Config,
@@ -102,6 +104,7 @@ CHECK_LABELS = {
     Check.NOT_INDICATED: "V2 · sem indicação",
     Check.UNSUPPORTED_ANTIVIRAL: "V3 · antiviral sem suporte",
     Check.CONTRAINDICATED: "V1 · contraindicação",
+    Check.INAPPLICABLE_SOURCE: "V5 · regra não aplicável",
 }
 
 # Estilo global de todas as figuras: fundo claro e textos secundários em cinza, para que a cor
@@ -162,14 +165,14 @@ def accuracy_by_budget(
     initials: dict[str, ClinicalData],
     bayes: BayesianAgent,
     budgets: tuple[int, ...],
-    bayes_only: bool,
+    sources: Collection[QuestionSource],
 ) -> list[float]:
     """Acerto do diagnóstico para cada limite de perguntas diagnósticas da Rede Bayesiana.
 
     Refaz a anamnese de todos os casos com cada limite, a partir das extrações reais do LLM.
     Mostra quantas perguntas são necessárias para o acerto estabilizar e se as perguntas do
-    protocolo e de confirmação (``bayes_only=False``), que não contam no limite, ajudam o
-    diagnóstico. O diagnóstico é a doença de maior probabilidade a posteriori.
+    protocolo e de confirmação (com todas as fontes em `sources`), que não contam no limite,
+    ajudam o diagnóstico. O diagnóstico é a doença de maior probabilidade a posteriori.
     """
     accuracies = []
     for budget in budgets:
@@ -180,7 +183,7 @@ def accuracy_by_budget(
                 GroundTruthPatient(case.data),
                 bayes,
                 max_diagnostic_questions=budget,
-                bayes_only=bayes_only,
+                sources=sources,
             )
             # Booleano somado como inteiro: 1 quando a doença mais provável é a doença real
             correct += max(result.posterior, key=result.posterior.__getitem__) is case.disease
@@ -477,8 +480,8 @@ def build_figures(results_dir: Path = RESULTS_DIR, out_dir: Path = FIGURES_DIR) 
     plot_confusions(outcomes, cases, out_dir)
     plot_budget(
         BUDGETS,
-        accuracy_by_budget(cases, initials, bayes, BUDGETS, bayes_only=True),
-        accuracy_by_budget(cases, initials, bayes, BUDGETS, bayes_only=False),
+        accuracy_by_budget(cases, initials, bayes, BUDGETS, BAYES_ONLY_SOURCES),
+        accuracy_by_budget(cases, initials, bayes, BUDGETS, ALL_SOURCES),
         out_dir,
     )
     plot_rejections(rejections_by_check(cases, initials, proposals, bayes), out_dir)

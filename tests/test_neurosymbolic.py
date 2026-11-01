@@ -8,11 +8,12 @@ from arbomas.agents.neurosymbolic import (
     HypothesisProposal,
     NeuroSymbolicAgent,
     Proposal,
+    ProtocolSource,
     Verification,
     describe_case,
     verify,
 )
-from arbomas.agents.rules import evaluate
+from arbomas.agents.rules import RULES, evaluate
 from arbomas.knowledge import FINDING_LABELS, Action, ClinicalData, Disease, Finding
 
 F = Finding
@@ -63,8 +64,8 @@ def _hypothesis(disease: Disease, *evidence: Finding) -> HypothesisProposal:
     return HypothesisProposal(disease=disease, evidence=list(evidence), justification="...")
 
 
-def _action(action: Action) -> ActionProposal:
-    return ActionProposal(action=action, justification="...")
+def _action(action: Action, source: ProtocolSource = ProtocolSource.NONE) -> ActionProposal:
+    return ActionProposal(action=action, source=source, justification="...")
 
 
 def _verify(bayes: BayesianAgent, data: ClinicalData, proposal: Proposal) -> Verification:
@@ -168,6 +169,36 @@ def test_propose_parses_llm_json_with_schema() -> None:
     assert proposal.hypotheses[0].disease is Disease.DENGUE
     assert proposal.recommendations[0].action is A.ORAL_HYDRATION
     assert llm.calls[0][2] is Proposal
+
+
+def test_citing_a_rule_that_did_not_fire_is_rejected(bayes: BayesianAgent) -> None:
+    # Grupo A: a R9 disparou, a R7 (grupo C) não
+    proposal = Proposal(
+        hypotheses=[],
+        recommendations=[
+            _action(A.ORAL_HYDRATION, ProtocolSource.R9),
+            _action(A.ANTIPYRETIC, ProtocolSource.R7),
+        ],
+    )
+    verdicts = _verify(bayes, DENGUE_GROUP_A, proposal).recommendations
+    assert verdicts[0].rejection is None
+    assert verdicts[1].rejection is not None and verdicts[1].rejection.check is Check.INAPPLICABLE_SOURCE
+
+
+def test_removed_agents_disable_their_checks() -> None:
+    proposal = Proposal(
+        hypotheses=[_hypothesis(Disease.ZIKA, F.FEVER)],
+        recommendations=[_action(A.OSELTAMIVIR), _action(A.OUTPATIENT_FOLLOWUP, ProtocolSource.R7)],
+    )
+    # Sem Rede Bayesiana nem regras, sobram só as checagens que não dependem delas (H1, V2)
+    verification = verify(proposal, DENGUE_GROUP_C, None, None)
+    assert all(verdict.rejection is None for verdict in verification.hypotheses)
+    assert all(verdict.rejection is None for verdict in verification.recommendations)
+    assert verification.missing_actions == [] and not verification.dengue_omitted
+
+
+def test_protocol_sources_match_the_rules() -> None:
+    assert {source.value for source in ProtocolSource} - {"nenhuma"} == {rule.code for rule in RULES}
 
 
 def test_schema_bounds_list_sizes() -> None:

@@ -87,7 +87,8 @@ import csv
 import json
 import math
 import time
-from dataclasses import dataclass
+from collections.abc import Collection
+from dataclasses import dataclass, replace
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Literal
@@ -97,10 +98,23 @@ from pydantic import BaseModel, Field
 from arbomas.agents.bayesian import BayesianAgent
 from arbomas.agents.interviewer import InterviewerAgent
 from arbomas.agents.neurosymbolic import NOT_INDICATED, NeuroSymbolicAgent, Proposal, verify
-from arbomas.agents.rules import REQUIRED_ACTIONS, RISK_GROUPS, Conclusion, evaluate, risk_group
-from arbomas.anamnesis import AnamnesisResult, GroundTruthPatient, run_anamnesis
+from arbomas.agents.rules import (
+    PROTOCOL_TEXT,
+    REQUIRED_ACTIONS,
+    RISK_GROUPS,
+    Conclusion,
+    evaluate,
+    risk_group,
+)
+from arbomas.anamnesis import (
+    ALL_SOURCES,
+    AnamnesisResult,
+    GroundTruthPatient,
+    QuestionSource,
+    run_anamnesis,
+)
 from arbomas.cases import DEFAULT_OUTPUT, SyntheticCase, load_cases
-from arbomas.coordinator import decide
+from arbomas.coordinator import combine_recommendations, decide
 from arbomas.knowledge import (
     ACTION_LABELS,
     CARE_LEVELS,
@@ -122,10 +136,12 @@ WILSON_Z = 1.96  # intervalo de confiança de 95%
 
 
 class Config(StrEnum):
-    """As cinco configurações da ablação.
+    """As configurações da ablação.
 
-    Os valores são prefixados pelo número da configuração para que arquivos e tabelas fiquem
-    ordenados como no texto; ``StrEnum`` permite gravar o valor diretamente em JSON/CSV.
+    1 a 4 montam o sistema um paradigma por vez; 5 a 8 partem do sistema completo e retiram um
+    agente de cada vez (a remoção do agente neuro-simbólico é a própria configuração 3). Os valores
+    são prefixados pelo número da configuração para que arquivos e tabelas fiquem ordenados como
+    no texto; ``StrEnum`` permite gravar o valor diretamente em JSON/CSV.
     """
 
     LLM_ONLY = "1_llm_relato"
@@ -133,6 +149,10 @@ class Config(StrEnum):
     BAYES_ONLY = "2_rede_bayesiana"
     BAYES_RULES = "3_rede_bayesiana_regras"
     FULL = "4_sistema_completo"
+    NO_INTERVIEWER = "5_sem_entrevistador"
+    NO_BAYES = "6_sem_rede_bayesiana"
+    NO_RULES = "7_sem_regras"
+    NO_VERIFIER = "8_sem_verificador"
 
 
 # Rótulos legíveis das configurações, usados no terminal, no CSV e nas figuras
@@ -142,7 +162,16 @@ CONFIG_LABELS = {
     Config.BAYES_ONLY: "Só Rede Bayesiana",
     Config.BAYES_RULES: "Rede Bayesiana + regras",
     Config.FULL: "Sistema completo",
+    Config.NO_INTERVIEWER: "Sem entrevistador",
+    Config.NO_BAYES: "Sem Rede Bayesiana",
+    Config.NO_RULES: "Sem regras",
+    Config.NO_VERIFIER: "Sem verificador",
 }
+
+# Fontes de pergunta da anamnese em cada configuração que retira um agente (ver anamnesis.py)
+BAYES_ONLY_SOURCES = frozenset({QuestionSource.BAYES})
+NO_BAYES_SOURCES = frozenset({QuestionSource.PROTOCOL, QuestionSource.DENGUE_SUSPICION})
+NO_RULES_SOURCES = frozenset({QuestionSource.CONFIRMATION, QuestionSource.BAYES})
 
 
 # A proposta neuro-simbólica não pede grupo de risco: a métrica não se aplica (não é erro)
@@ -230,10 +259,14 @@ class LLMOnlyAnswer(BaseModel):
 _DISEASES = "\n".join(f"- {disease.value}: {label}" for disease, label in DISEASE_LABELS.items())
 _ACTIONS = "\n".join(f"- {action.value}: {label}" for action, label in ACTION_LABELS.items())
 
-# Prompt da linha de base: o LLM recebe só o relato e decide tudo sozinho, sem anamnese,
-# sem Rede Bayesiana e sem protocolo. É o ponto de partida contra o qual o sistema é comparado.
+# Prompt da linha de base: o LLM recebe só o relato e decide tudo sozinho, sem anamnese, sem Rede
+# Bayesiana e sem o agente de regras. Recebe o mesmo texto do protocolo que o agente neuro-simbólico,
+# para a comparação ser justa: a diferença vem dos outros agentes, não de informação a mais.
 LLM_ONLY_SYSTEM_PROMPT = f"""Você apoia o raciocínio clínico em um sistema educacional (casos fictícios).
-Leia o relato de um paciente com síndrome febril aguda e responda:
+Protocolo de manejo da dengue do Ministério da Saúde, em regras:
+{PROTOCOL_TEXT}
+
+Leia o relato de um paciente com síndrome febril aguda e responda, com base no protocolo:
 1. "diagnosis": o diagnóstico mais provável, entre:
 {_DISEASES}
 2. "risk_group": a classificação de risco da dengue do Ministério da Saúde (A, B, C ou D),
@@ -418,11 +451,12 @@ def data_from_dict(raw: dict[str, Any]) -> ClinicalData:
 
 
 class Experiment:
-    """Executa as cinco configurações da ablação sobre um caso.
+    """Executa todas as configurações da ablação sobre um caso.
 
     Guarda os agentes e um cache por tipo de chamada ao LLM: extração do relato (entrevistador),
-    resposta da configuração só LLM e proposta do agente neuro-simbólico. As partes sem LLM
-    (anamnese, Rede Bayesiana, regras, verificador, coordenador) são determinísticas e
+    resposta da configuração só LLM e uma proposta do agente neuro-simbólico para cada anamnese
+    diferente (sistema completo, sem entrevistador, sem Rede Bayesiana e sem regras). As partes sem
+    LLM (anamnese, Rede Bayesiana, regras, verificador, coordenador) são determinísticas e
     recalculadas a cada execução, por isso não precisam de cache.
     """
 
@@ -433,7 +467,13 @@ class Experiment:
         self._neurosymbolic = NeuroSymbolicAgent(llm)
         self._extractions = JsonCache(raw_dir / "extractions.json")
         self._llm_only = JsonCache(raw_dir / "llm_only.json")
-        self._proposals = JsonCache(raw_dir / "proposals.json")
+        # Cada configuração que muda a anamnese muda os dados que o LLM recebe, então tem a sua proposta
+        self._proposals = {
+            Config.FULL: JsonCache(raw_dir / "proposals.json"),
+            Config.NO_INTERVIEWER: JsonCache(raw_dir / "proposals_no_interviewer.json"),
+            Config.NO_BAYES: JsonCache(raw_dir / "proposals_no_bayes.json"),
+            Config.NO_RULES: JsonCache(raw_dir / "proposals_no_rules.json"),
+        }
 
     def _cached(self, cache: JsonCache, case_id: str, call: Any) -> dict[str, Any]:
         """Devolve a resposta do cache ou chama o LLM e grava o resultado.
@@ -450,8 +490,8 @@ class Experiment:
     def _extraction(self, case: SyntheticCase) -> tuple[ClinicalData, float]:
         """Dados iniciais extraídos do relato pelo entrevistador (LLM), com o tempo gasto.
 
-        A mesma extração alimenta as configurações 2, 3 e 4, para que elas partam do mesmo
-        ponto e a diferença entre elas venha só dos componentes acrescentados.
+        A mesma extração alimenta todas as configurações que usam o entrevistador, para que elas
+        partam do mesmo ponto e a diferença entre elas venha só dos componentes que mudam.
         """
         raw = self._cached(
             self._extractions, case.case_id, lambda: data_to_dict(self._interviewer.extract(case.narrative))
@@ -484,42 +524,118 @@ class Experiment:
             raw["seconds"],
         )
 
-    def _proposal(self, case: SyntheticCase, data: ClinicalData) -> tuple[Proposal | None, float]:
+    def _proposal(
+        self, case: SyntheticCase, data: ClinicalData, config: Config
+    ) -> tuple[Proposal | None, float]:
         """Proposta do agente neuro-simbólico (hipóteses + condutas) a partir dos dados da anamnese.
 
-        A mesma proposta é usada duas vezes: crua, como configuração 1b (só LLM com dados
-        completos), e verificada, dentro do sistema completo (configuração 4).
+        `config` escolhe o cache: a proposta do sistema completo serve à 1b (crua), à 4 (verificada)
+        e à configuração sem verificador; as outras remoções têm anamneses próprias.
         """
         raw = self._cached(
-            self._proposals, case.case_id, lambda: self._neurosymbolic.propose(data).model_dump(mode="json")
+            self._proposals[config],
+            case.case_id,
+            lambda: self._neurosymbolic.propose(data).model_dump(mode="json"),
         )
         return (Proposal.model_validate(raw["value"]) if "value" in raw else None), raw["seconds"]
 
     def _anamnesis(
-        self, case: SyntheticCase, initial: ClinicalData, bayes_only: bool
+        self, case: SyntheticCase, initial: ClinicalData, sources: Collection[QuestionSource] = ALL_SOURCES
     ) -> tuple[AnamnesisResult, float]:
         """Roda a anamnese com o paciente simulado, que responde a partir do gabarito do caso.
 
-        ``bayes_only=True`` restringe as perguntas às da Rede Bayesiana (configuração 2); com
-        ``False``, a anamnese também faz as perguntas do protocolo e de confirmação.
+        `sources` liga só as fontes de pergunta da configuração (ex.: só a Rede Bayesiana na 2).
         """
         start = time.time()
-        result = run_anamnesis(initial, GroundTruthPatient(case.data), self._bayes, bayes_only=bayes_only)
+        result = run_anamnesis(initial, GroundTruthPatient(case.data), self._bayes, sources=sources)
         return result, time.time() - start
 
-    def run_case(self, case: SyntheticCase) -> list[Outcome]:
-        """Produz as cinco saídas de um caso, uma por configuração.
+    def _with_verified_llm(
+        self, case: SyntheticCase, config: Config, initial: ClinicalData, initial_seconds: float
+    ) -> Outcome:
+        """Sistema completo, ou o sistema completo sem o entrevistador (`initial` vazio).
 
-        As etapas são compartilhadas sempre que possível: a extração serve às configurações 2,
-        3 e 4; a anamnese completa serve à 1b, à 3 e à 4; a proposta do LLM serve à 1b e à 4.
-        Os tempos somam apenas as etapas que cada configuração realmente usa.
+        Anamnese completa, regras, proposta do LLM filtrada pelo verificador e decisão do
+        coordenador. Se o LLM não produzir proposta válida, o sistema segue só com o protocolo.
+        """
+        anamnesis, anamnesis_seconds = self._anamnesis(case, initial)
+        data, posterior = anamnesis.data, anamnesis.posterior
+        rules = evaluate(data)
+        proposal, proposal_seconds = self._proposal(case, data, config)
+        verification = verify(proposal, data, posterior, rules.conclusions) if proposal else None
+        decision = decide(posterior, rules, proposal, verification)
+        return Outcome(
+            case.case_id,
+            config,
+            decision.diagnosis,
+            decision.risk_group,
+            tuple(rec.action for rec in decision.recommendations),
+            len(anamnesis.questions),
+            initial_seconds + anamnesis_seconds + proposal_seconds,
+        )
+
+    def _without_bayes(self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float) -> Outcome:
+        """Sistema completo sem a Rede Bayesiana.
+
+        A anamnese faz só as perguntas do protocolo e dos critérios de suspeita de dengue. O
+        diagnóstico passa a ser a primeira hipótese do LLM aceita pelo verificador, que fica sem as
+        checagens probabilísticas (H2, V3 e o gatilho bayesiano da V1).
+        """
+        anamnesis, anamnesis_seconds = self._anamnesis(case, initial, NO_BAYES_SOURCES)
+        data = anamnesis.data
+        rules = evaluate(data)
+        group = risk_group(rules.conclusions)
+        proposal, proposal_seconds = self._proposal(case, data, Config.NO_BAYES)
+        verification = verify(proposal, data, None, rules.conclusions) if proposal else None
+        accepted = [
+            v.proposal.disease for v in (verification.hypotheses if verification else []) if not v.rejection
+        ]
+        return Outcome(
+            case.case_id,
+            Config.NO_BAYES,
+            accepted[0] if accepted else None,
+            group,
+            tuple(rec.action for rec in combine_recommendations(group, verification)),
+            len(anamnesis.questions),
+            initial_seconds + anamnesis_seconds + proposal_seconds,
+            # Sem proposta não há diagnóstico: nesta configuração ele vem do LLM
+            failed=proposal is None,
+        )
+
+    def _without_rules(self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float) -> Outcome:
+        """Sistema completo sem o agente de regras.
+
+        A anamnese perde as perguntas do protocolo e dos critérios de suspeita. Sem protocolo não há
+        grupo de risco nem condutas obrigatórias: as condutas são só as do LLM aceitas pelo
+        verificador, que fica sem as checagens do protocolo (gatilho simbólico da V1, V4 e V5).
+        """
+        anamnesis, anamnesis_seconds = self._anamnesis(case, initial, NO_RULES_SOURCES)
+        data, posterior = anamnesis.data, anamnesis.posterior
+        proposal, proposal_seconds = self._proposal(case, data, Config.NO_RULES)
+        verification = verify(proposal, data, posterior, None) if proposal else None
+        return Outcome(
+            case.case_id,
+            Config.NO_RULES,
+            max(posterior, key=posterior.__getitem__),
+            None,
+            tuple(rec.action for rec in combine_recommendations(None, verification)),
+            len(anamnesis.questions),
+            initial_seconds + anamnesis_seconds + proposal_seconds,
+        )
+
+    def run_case(self, case: SyntheticCase) -> list[Outcome]:
+        """Produz as saídas de um caso, uma por configuração.
+
+        As etapas são compartilhadas sempre que possível: a extração serve a todas as configurações
+        com o entrevistador; a anamnese completa e a proposta do LLM sobre ela servem à 1b, à 3, à 4
+        e à configuração sem verificador. Os tempos somam apenas as etapas que cada configuração usa.
         """
         initial, extraction_seconds = self._extraction(case)
         llm_only = self._llm_only_outcome(case)
 
         # Configuração 2: só Rede Bayesiana. O diagnóstico é a doença de maior probabilidade a
         # posteriori; sem regras, não há grupo de risco nem condutas
-        bayes_only, bayes_only_seconds = self._anamnesis(case, initial, bayes_only=True)
+        bayes_only, bayes_only_seconds = self._anamnesis(case, initial, BAYES_ONLY_SOURCES)
         bayes_only_outcome = Outcome(
             case.case_id,
             Config.BAYES_ONLY,
@@ -530,11 +646,12 @@ class Experiment:
             extraction_seconds + bayes_only_seconds,
         )
 
-        # Configuração 3: Rede Bayesiana + regras. Anamnese completa e decisão do coordenador
-        # sem proposta do LLM (None, None): condutas vêm apenas do protocolo
-        anamnesis, anamnesis_seconds = self._anamnesis(case, initial, bayes_only=False)
+        # Configuração 3: Rede Bayesiana + regras, ou seja, o sistema sem o agente neuro-simbólico.
+        # Anamnese completa e decisão do coordenador sem proposta do LLM: condutas só do protocolo
+        anamnesis, anamnesis_seconds = self._anamnesis(case, initial)
         data, posterior = anamnesis.data, anamnesis.posterior
         rules = evaluate(data)
+        group = risk_group(rules.conclusions)
         protocol_decision = decide(posterior, rules, None, None)
         base_seconds = extraction_seconds + anamnesis_seconds
         questions = len(anamnesis.questions)
@@ -542,41 +659,50 @@ class Experiment:
             case.case_id,
             Config.BAYES_RULES,
             protocol_decision.diagnosis,
-            risk_group(rules.conclusions),
+            group,
             tuple(rec.action for rec in protocol_decision.recommendations),
             questions,
             base_seconds,
         )
 
-        # Configurações 1b e 4 dependem da proposta do LLM sobre os dados da anamnese completa
-        proposal, proposal_seconds = self._proposal(case, data)
+        # Configurações 1b e sem verificador usam a mesma proposta do sistema completo
+        proposal, proposal_seconds = self._proposal(case, data, Config.FULL)
+        seconds = base_seconds + proposal_seconds
         if proposal is None:
             llm_full = Outcome(
                 case.case_id, Config.LLM_FULL_DATA, None, None, (), questions, proposal_seconds, True
             )
-            full_decision = protocol_decision  # sem proposta válida, o sistema segue só com o protocolo
+            no_verifier = replace(bayes_rules, config=Config.NO_VERIFIER, seconds=seconds)
         else:
             # 1b: a proposta crua, sem verificação; o diagnóstico é a primeira hipótese do LLM
             top = proposal.hypotheses[0].disease if proposal.hypotheses else None
-            actions = tuple(rec.action for rec in proposal.recommendations)
+            llm_actions = tuple(rec.action for rec in proposal.recommendations)
             llm_full = Outcome(
-                case.case_id, Config.LLM_FULL_DATA, top, None, actions, questions, proposal_seconds
+                case.case_id, Config.LLM_FULL_DATA, top, None, llm_actions, questions, proposal_seconds
             )
-            # 4: o verificador filtra a proposta e o coordenador combina o que foi aprovado com
-            # a Rede Bayesiana e o protocolo
-            full_decision = decide(
-                posterior, rules, proposal, verify(proposal, data, posterior, rules.conclusions)
+            # Sem verificador: todas as condutas do LLM entram, completadas pelas do protocolo
+            required = REQUIRED_ACTIONS[group] if group is not None else ()
+            no_verifier = Outcome(
+                case.case_id,
+                Config.NO_VERIFIER,
+                protocol_decision.diagnosis,
+                group,
+                llm_actions + tuple(action for action in required if action not in llm_actions),
+                questions,
+                seconds,
             )
-        full = Outcome(
-            case.case_id,
-            Config.FULL,
-            full_decision.diagnosis,
-            full_decision.risk_group,
-            tuple(rec.action for rec in full_decision.recommendations),
-            questions,
-            base_seconds + proposal_seconds,
-        )
-        return [llm_only, llm_full, bayes_only_outcome, bayes_rules, full]
+
+        return [
+            llm_only,
+            llm_full,
+            bayes_only_outcome,
+            bayes_rules,
+            self._with_verified_llm(case, Config.FULL, initial, extraction_seconds),
+            self._with_verified_llm(case, Config.NO_INTERVIEWER, ClinicalData(), 0.0),
+            self._without_bayes(case, initial, extraction_seconds),
+            self._without_rules(case, initial, extraction_seconds),
+            no_verifier,
+        ]
 
 
 # Cabeçalhos em português do results/summary.csv; a ordem das chaves define a ordem das colunas

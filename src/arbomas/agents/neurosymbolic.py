@@ -90,7 +90,9 @@ from arbomas.agents.bayesian import Posterior
 from arbomas.agents.rules import (
     CONTRAINDICATED_ACTIONS,
     DENGUE_PLAUSIBLE,
+    PROTOCOL_TEXT,
     REQUIRED_ACTIONS,
+    RULES,
     Conclusion,
     risk_group,
 )
@@ -133,10 +135,40 @@ class HypothesisProposal(BaseModel):
     justification: str
 
 
+class ProtocolSource(StrEnum):
+    """Regra do protocolo que o LLM cita como base da conduta, ou "nenhuma".
+
+    São os códigos das regras de `RULES` (agents/rules.py), que o prompt mostra ao LLM junto com o
+    texto de cada uma. Como o schema só aceita estes valores, a fonte citada pode ser conferida
+    pelo verificador (V5). "nenhuma" vale para condutas que o protocolo da dengue não cobre (ex.:
+    teste de COVID-19).
+    """
+
+    R1 = "R1"
+    R2 = "R2"
+    R3 = "R3"
+    R4 = "R4"
+    R5 = "R5"
+    R6 = "R6"
+    R7 = "R7"
+    R8 = "R8"
+    R9 = "R9"
+    R10 = "R10"
+    NONE = "nenhuma"
+
+
+# Conclusão que cada regra produz, pelo código da regra ("R7-grupo-C" → "R7"): a regra citada pelo
+# LLM só vale se essa conclusão foi derivada pelo agente de regras no caso
+RULE_CONCLUSIONS = {ProtocolSource(rule.code): rule.conclusion for rule in RULES}
+
+
 class ActionProposal(BaseModel):
     """Uma conduta proposta pelo LLM, escolhida do catálogo fechado de ações."""
 
     action: Action
+    source: ProtocolSource = Field(
+        description='Código da regra do protocolo que justifica a conduta, ou "nenhuma"'
+    )
     justification: str
 
 
@@ -158,6 +190,7 @@ class Check(StrEnum):
     NOT_INDICATED = "V2-sem-indicacao"
     UNSUPPORTED_ANTIVIRAL = "V3-antiviral-sem-suporte"
     INSUFFICIENT_CARE = "V4-cuidado-insuficiente"
+    INAPPLICABLE_SOURCE = "V5-regra-nao-aplicavel"
 
 
 # Estruturas imutáveis (frozen) do resultado da verificação: depois de produzidas, não podem ser
@@ -204,9 +237,12 @@ def _labels(findings: list[Finding]) -> str:
 
 
 def _check_hypothesis(
-    hypothesis: HypothesisProposal, data: ClinicalData, posterior: Posterior
+    hypothesis: HypothesisProposal, data: ClinicalData, posterior: Posterior | None
 ) -> Rejection | None:
-    """Aplica H1 e H2 a uma hipótese; devolve a primeira rejeição encontrada ou None se aceita."""
+    """Aplica H1 e H2 a uma hipótese; devolve a primeira rejeição encontrada ou None se aceita.
+
+    Sem Rede Bayesiana (`posterior` None, na ablação), H2 não tem como ser aplicada.
+    """
     # H1: toda evidência citada precisa estar confirmada como presente no caso. Achado ausente ou
     # não investigado conta como alucinação, porque o LLM o apresentou como fato.
     not_present = [finding for finding in hypothesis.evidence if not data.has(finding)]
@@ -215,6 +251,8 @@ def _check_hypothesis(
             Check.HALLUCINATED_EVIDENCE,
             f"Cita achados que não estão presentes no caso: {_labels(not_present)}.",
         )
+    if posterior is None:
+        return None
     # H2: mesmo com evidências verdadeiras, a doença precisa ter suporte probabilístico mínimo.
     probability = posterior[hypothesis.disease]
     if probability < MIN_HYPOTHESIS_PROBABILITY:
@@ -227,7 +265,7 @@ def _check_hypothesis(
 
 
 def _dengue_contraindication(
-    action: Action, posterior: Posterior, conclusions: set[Conclusion]
+    action: Action, posterior: Posterior | None, conclusions: set[Conclusion]
 ) -> str | None:
     """Motivo pelo qual a ação é contraindicada por dengue (verificação V1), ou None.
 
@@ -238,6 +276,8 @@ def _dengue_contraindication(
     """
     if any(action in CONTRAINDICATED_ACTIONS.get(conclusion, ()) for conclusion in conclusions):
         return "contraindicado pelo protocolo na suspeita de dengue (risco de sangramento)"
+    if posterior is None:
+        return None
     if action in DENGUE_CONTRAINDICATED and posterior[Disease.DENGUE] >= DENGUE_PLAUSIBLE:
         return (
             f"dengue ainda é plausível ({posterior[Disease.DENGUE]:.0%} pela Rede Bayesiana) "
@@ -247,16 +287,18 @@ def _dengue_contraindication(
 
 
 def _check_action(
-    proposal: ActionProposal, posterior: Posterior, conclusions: set[Conclusion]
+    proposal: ActionProposal, posterior: Posterior | None, conclusions: set[Conclusion] | None
 ) -> Rejection | None:
-    """Aplica V1 a V4 a uma conduta, nessa ordem; devolve a primeira rejeição ou None se aceita.
+    """Aplica V1 a V5 a uma conduta, nessa ordem; devolve a primeira rejeição ou None se aceita.
 
     A ordem prioriza o risco ao paciente: contraindicação (V1) é verificada antes das demais.
+    Na ablação, um agente removido vira None: sem Rede Bayesiana (`posterior`) não há H2, V3 nem o
+    gatilho bayesiano da V1; sem regras (`conclusions`) não há o gatilho do protocolo da V1, V4 e V5.
     """
     action = proposal.action
     label = ACTION_LABELS[action].capitalize()
     # V1: contraindicação por dengue (protocolo ou plausibilidade bayesiana).
-    contraindication = _dengue_contraindication(action, posterior, conclusions)
+    contraindication = _dengue_contraindication(action, posterior, conclusions or set())
     if contraindication:
         return Rejection(Check.CONTRAINDICATED, f"{label}: {contraindication}.")
     # V2: condutas que não tratam infecção viral e só se justificariam com outra indicação.
@@ -266,11 +308,17 @@ def _check_action(
             f"{label}: sem indicação em síndrome febril viral sem complicação bacteriana.",
         )
     # V3: o antiviral só faz sentido se influenza tiver suporte na Rede Bayesiana.
-    if action is Action.OSELTAMIVIR and posterior[Disease.INFLUENZA] < MIN_ANTIVIRAL_PROBABILITY:
+    if (
+        posterior is not None
+        and action is Action.OSELTAMIVIR
+        and posterior[Disease.INFLUENZA] < MIN_ANTIVIRAL_PROBABILITY
+    ):
         return Rejection(
             Check.UNSUPPORTED_ANTIVIRAL,
             f"{label}: influenza tem apenas {posterior[Disease.INFLUENZA]:.0%} pela Rede Bayesiana.",
         )
+    if conclusions is None:
+        return None
     # V4: se a ação é um nível de cuidado (ambulatório < observação < internação < UTI), ela não
     # pode ficar abaixo do nível mínimo do grupo de risco, que é a última ação de REQUIRED_ACTIONS.
     # Propor um nível acima do mínimo é aceito (cautela extra não é erro de segurança).
@@ -282,17 +330,29 @@ def _check_action(
                 Check.INSUFFICIENT_CARE,
                 f"{label}: o grupo de risco exige no mínimo {ACTION_LABELS[required_care]}.",
             )
+    # V5: a regra citada como base da conduta precisa ter disparado neste caso. Ex.: justificar a
+    # internação pela R7 (grupo C) num caso que o protocolo classificou como grupo A.
+    source = proposal.source
+    if source is not ProtocolSource.NONE and RULE_CONCLUSIONS[source] not in conclusions:
+        return Rejection(
+            Check.INAPPLICABLE_SOURCE,
+            f"{label}: cita a regra {source.value} do protocolo, que não se aplica a este caso.",
+        )
     return None
 
 
 def verify(
-    proposal: Proposal, data: ClinicalData, posterior: Posterior, conclusions: set[Conclusion]
+    proposal: Proposal,
+    data: ClinicalData,
+    posterior: Posterior | None,
+    conclusions: set[Conclusion] | None,
 ) -> Verification:
     """Parte simbólica do agente: confere a proposta do LLM contra o caso, a Rede e o protocolo.
 
     É uma função pura (não chama o LLM), o que a torna determinística e testável isoladamente.
     Recebe o posterior do agente bayesiano e as conclusões do agente de regras, que o
-    coordinator reúne antes de chamá-la.
+    coordinator reúne antes de chamá-la. Na ablação, o agente removido é passado como None e as
+    checagens que dependem dele não são aplicadas.
     """
     # Cada hipótese e cada conduta recebe seu veredito individual.
     hypotheses = [HypothesisVerdict(h, _check_hypothesis(h, data, posterior)) for h in proposal.hypotheses]
@@ -303,14 +363,15 @@ def verify(
     # Verificação de omissões: só o que foi aceito conta como proposto. Uma conduta obrigatória
     # que o LLM propôs mas foi rejeitada (ou que nem propôs) aparece em `missing_actions`.
     accepted_actions = {verdict.proposal.action for verdict in recommendations if verdict.rejection is None}
-    group = risk_group(conclusions)
+    known = conclusions or set()
+    group = risk_group(known)
     required = REQUIRED_ACTIONS[group] if group is not None else ()
     accepted_diseases = {verdict.proposal.disease for verdict in hypotheses if verdict.rejection is None}
     return Verification(
         hypotheses=hypotheses,
         recommendations=recommendations,
         missing_actions=[action for action in required if action not in accepted_actions],
-        dengue_omitted=Conclusion.SUSPECTED_DENGUE in conclusions and Disease.DENGUE not in accepted_diseases,
+        dengue_omitted=Conclusion.SUSPECTED_DENGUE in known and Disease.DENGUE not in accepted_diseases,
     )
 
 
@@ -341,16 +402,22 @@ def describe_case(data: ClinicalData) -> str:
 _DISEASES = "\n".join(f"- {disease.value}: {label}" for disease, label in DISEASE_LABELS.items())
 _ACTIONS = "\n".join(f"- {action.value}: {label}" for action, label in ACTION_LABELS.items())
 
-# Prompt de sistema da parte neural: pede hipóteses e condutas dentro dos catálogos e uma
-# justificativa curta para cada item. O prompt orienta; quem garante as regras é o verificador.
+# Prompt de sistema da parte neural: pede hipóteses e condutas dentro dos catálogos, com cada
+# conduta justificada pelo protocolo fornecido (o mesmo que o agente de regras aplica) e a regra
+# citada em "source". O prompt orienta; quem garante as regras é o verificador (a V5 confere a fonte).
 SYSTEM_PROMPT = f"""Você apoia o raciocínio clínico em um sistema educacional (casos fictícios).
+Protocolo de manejo da dengue do Ministério da Saúde, em regras:
+{PROTOCOL_TEXT}
+
 Dado um caso de síndrome febril aguda, proponha:
 1. "hypotheses": de 1 a 3 diagnósticos, do mais ao menos provável, entre:
 {_DISEASES}
    Em "evidence", cite apenas códigos de achados PRESENTES no caso.
 2. "recommendations": as condutas indicadas, escolhidas entre:
 {_ACTIONS}
-Justifique cada item em uma frase, em português. Responda somente com o JSON."""
+   Em "source", cite o código da regra do protocolo acima que justifica a conduta (ex.: "R7"),
+   ou "nenhuma" se o protocolo não cobrir a conduta.
+Justifique cada item em uma frase, em português, com base no protocolo. Responda somente com o JSON."""
 
 
 class NeuroSymbolicAgent:

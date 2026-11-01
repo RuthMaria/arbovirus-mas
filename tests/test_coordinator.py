@@ -4,7 +4,7 @@ import pytest
 from fakes import FakeLLM
 
 from arbomas.agents.bayesian import BayesianAgent
-from arbomas.agents.neurosymbolic import ActionProposal, HypothesisProposal, Proposal, verify
+from arbomas.agents.neurosymbolic import ActionProposal, HypothesisProposal, Proposal, ProtocolSource, verify
 from arbomas.agents.rules import evaluate
 from arbomas.anamnesis import GroundTruthPatient
 from arbomas.cases import generate_cases
@@ -34,7 +34,10 @@ def bayes() -> BayesianAgent:
 def _proposal(disease: Disease, *actions: Action) -> Proposal:
     return Proposal(
         hypotheses=[HypothesisProposal(disease=disease, evidence=[F.FEVER], justification="...")],
-        recommendations=[ActionProposal(action=action, justification="motivo do LLM") for action in actions],
+        recommendations=[
+            ActionProposal(action=action, source=ProtocolSource.NONE, justification="motivo do LLM")
+            for action in actions
+        ],
     )
 
 

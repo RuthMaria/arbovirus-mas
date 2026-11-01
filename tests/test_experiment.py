@@ -6,7 +6,7 @@ import pytest
 from fakes import FakeLLM
 
 from arbomas.agents.bayesian import BayesianAgent
-from arbomas.agents.neurosymbolic import ActionProposal, HypothesisProposal, Proposal
+from arbomas.agents.neurosymbolic import ActionProposal, HypothesisProposal, Proposal, ProtocolSource
 from arbomas.agents.rules import Conclusion
 from arbomas.cases import generate_cases
 from arbomas.experiment import (
@@ -72,8 +72,14 @@ def _proposal() -> str:
         hypotheses=[
             HypothesisProposal(disease=Disease.DENGUE, evidence=[Finding.FEVER], justification="...")
         ],
-        recommendations=[ActionProposal(action=A.ANTIPYRETIC, justification="...")],
+        recommendations=[
+            ActionProposal(action=A.ANTIPYRETIC, source=ProtocolSource.NONE, justification="...")
+        ],
     ).model_dump_json()
+
+
+# Propostas pedidas por caso: sistema completo, sem entrevistador, sem Rede Bayesiana e sem regras
+PROPOSALS_PER_CASE = 4
 
 
 def test_experiment_runs_every_configuration_and_caches_llm_calls(
@@ -82,7 +88,7 @@ def test_experiment_runs_every_configuration_and_caches_llm_calls(
     case = DENGUE_D
     extraction = json.dumps({"present": [f.value for f in case.revealed], "age": 35, "fever_days": 7})
     llm_only = LLMOnlyAnswer(diagnosis=Disease.CHIKUNGUNYA, risk_group="A", recommendations=[A.NSAID])
-    llm = FakeLLM(extraction, llm_only.model_dump_json(), _proposal())
+    llm = FakeLLM(extraction, llm_only.model_dump_json(), *[_proposal()] * PROPOSALS_PER_CASE)
 
     outcomes = Experiment(llm, bayes, tmp_path).run_case(case)
     by_config = {outcome.config: outcome for outcome in outcomes}
@@ -94,6 +100,13 @@ def test_experiment_runs_every_configuration_and_caches_llm_calls(
     assert A.ICU_TRANSFER in by_config[Config.BAYES_RULES].actions
     assert A.ANTIPYRETIC in by_config[Config.FULL].actions
     assert by_config[Config.LLM_FULL_DATA].actions == (A.ANTIPYRETIC,)
+    # Remoções: sem regras não há grupo nem UTI; sem Rede Bayesiana o diagnóstico vem do LLM
+    assert by_config[Config.NO_RULES].risk_group is None
+    assert A.ICU_TRANSFER not in by_config[Config.NO_RULES].actions
+    assert by_config[Config.NO_BAYES].diagnosis is Disease.DENGUE
+    assert by_config[Config.NO_BAYES].risk_group is G.GROUP_D
+    assert by_config[Config.NO_INTERVIEWER].questions > by_config[Config.FULL].questions
+    assert {A.ANTIPYRETIC, A.ICU_TRANSFER} <= set(by_config[Config.NO_VERIFIER].actions)
 
     # Segunda execução usa apenas o cache: nenhuma chamada nova ao LLM
     cached_llm = FakeLLM()
@@ -106,7 +119,7 @@ def test_failed_proposal_degrades_to_protocol_only(bayes: BayesianAgent, tmp_pat
     case = DENGUE_D
     extraction = json.dumps({"present": [f.value for f in case.revealed], "age": 35, "fever_days": 7})
     llm_only = LLMOnlyAnswer(diagnosis=Disease.DENGUE, risk_group="D", recommendations=[]).model_dump_json()
-    llm = FakeLLM(extraction, llm_only, '{"truncado": ')
+    llm = FakeLLM(extraction, llm_only, *['{"truncado": '] * PROPOSALS_PER_CASE)
     outcomes = {o.config: o for o in Experiment(llm, bayes, tmp_path).run_case(case)}
     assert outcomes[Config.LLM_FULL_DATA].failed
     assert not outcomes[Config.FULL].failed

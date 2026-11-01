@@ -37,8 +37,9 @@ Um achado respondido com "não sei" continua desconhecido, mas não é perguntad
 
 AS FUNÇÕES
 - `next_step(caso, perguntas feitas)`: decide só a rodada atual e devolve a próxima pergunta
-  (achado e origem) ou o motivo da parada. Não altera nada. Com `bayes_only=True`, as fontes 1 a
-  3 são desligadas (configuração "só Rede Bayesiana" da ablação).
+  (achado e origem) ou o motivo da parada. Não altera nada. O parâmetro `sources` liga só algumas
+  fontes, para a ablação: ex.: só a fonte 5 na configuração "só Rede Bayesiana"; sem a fonte 5, a
+  Rede Bayesiana sai por inteiro e a entrevista para depois das perguntas do protocolo.
 - `record_answer(caso, perguntas, pergunta)`: registra a pergunta no rastro e a resposta no caso,
   devolvendo cópias novas. A resposta substitui o valor anterior; "não sei" deixa o achado
   desconhecido, inclusive quando ele vinha do relato (confirmação).
@@ -61,7 +62,8 @@ O QUE ELE DEVOLVE (`AnamnesisResult`)
 
 QUEM USA ESTE ARQUIVO
 - coordinator.py: `run_anamnesis` no pipeline completo;
-- experiment.py e figures.py: `run_anamnesis` com `GroundTruthPatient`, com e sem `bayes_only`;
+- experiment.py e figures.py: `run_anamnesis` com `GroundTruthPatient`, com as fontes de cada
+  configuração da ablação;
 - app.py (interface Streamlit): `next_step` e `record_answer`, uma pergunta por vez, esperando a
   resposta digitada pelo usuário; no modo de demonstração, `run_anamnesis` com o paciente simulado.
 
@@ -129,6 +131,12 @@ class QuestionSource(StrEnum):
     CONFIRMATION = "confirmation"
     DENGUE_SUSPICION = "dengue_suspicion"
     BAYES = "bayes"
+
+
+# Fontes de pergunta ativas por padrão. Na ablação, retirar um agente desliga as fontes que dependem
+# dele: sem a Rede Bayesiana, não há confirmação nem perguntas por ganho de informação, e a suspeita
+# de dengue passa a ser checada sempre; sem as regras, não há protocolo nem critérios de suspeita.
+ALL_SOURCES = frozenset(QuestionSource)
 
 
 class StopReason(StrEnum):
@@ -211,18 +219,18 @@ def _confirmation_question(
 
 
 def _suspicion_question(
-    data: ClinicalData, posterior: Posterior, asked: Collection[Finding]
+    data: ClinicalData, posterior: Posterior | None, asked: Collection[Finding]
 ) -> Finding | None:
     """Prioridade 3: verifica critérios de suspeita de dengue quando a rede a considera plausível.
 
     Integração neuro-simbólica no sentido probabilístico → simbólico: a probabilidade da Rede
     Bayesiana (≥ `DENGUE_PLAUSIBLE`) dispara a checagem dos critérios do protocolo, para que a
-    dengue não seja descartada só porque o relato inicial não trazia critérios suficientes.
+    dengue não seja descartada só porque o relato inicial não trazia critérios suficientes. Sem a
+    Rede Bayesiana (`posterior` None, na ablação), os critérios são checados sempre.
     """
     # Nada a verificar se o protocolo já confirmou a suspeita ou se a rede considera dengue improvável
-    if (
-        Conclusion.SUSPECTED_DENGUE in evaluate(data).conclusions
-        or posterior[Disease.DENGUE] < DENGUE_PLAUSIBLE
+    if Conclusion.SUSPECTED_DENGUE in evaluate(data).conclusions or (
+        posterior is not None and posterior[Disease.DENGUE] < DENGUE_PLAUSIBLE
     ):
         return None
     return _first_not_asked(missing_suspicion_findings(data), asked)
@@ -234,11 +242,12 @@ def next_step(
     bayes: BayesianAgent,
     max_diagnostic_questions: int = MAX_DIAGNOSTIC_QUESTIONS,
     stop_confidence: float = STOP_CONFIDENCE,
-    bayes_only: bool = False,
+    sources: Collection[QuestionSource] = ALL_SOURCES,
 ) -> tuple[Finding, QuestionSource] | StopReason:
     """Próxima pergunta (achado e origem) ou o motivo de encerrar a anamnese.
 
-    `bayes_only` desliga protocolo, confirmação e suspeita de dengue (configuração de ablação).
+    `sources` limita as fontes de pergunta usadas (ablação). Sem `QuestionSource.BAYES`, a Rede
+    Bayesiana fica de fora por inteiro: a entrevista faz só as perguntas das outras fontes e para.
 
     Função sem efeitos colaterais: recebe o estado (caso e perguntas feitas) e devolve só a decisão
     da rodada. Isso permite que a interface pergunte uma coisa por vez e espere o usuário, enquanto
@@ -246,15 +255,23 @@ def next_step(
     """
     asked_findings = {question.finding for question in asked}
     # A posteriori recalculada a cada rodada com todas as evidências conhecidas até agora
-    posterior = bayes.posterior(data.findings)
+    posterior = bayes.posterior(data.findings) if QuestionSource.BAYES in sources else None
     # Prioridades 1 a 3 (segurança), em ordem; a primeira que tiver pergunta vence
-    if not bayes_only:
-        if (finding := _protocol_question(data, asked_findings)) is not None:
-            return finding, QuestionSource.PROTOCOL
-        if (finding := _confirmation_question(data, posterior, asked, bayes)) is not None:
-            return finding, QuestionSource.CONFIRMATION
-        if (finding := _suspicion_question(data, posterior, asked_findings)) is not None:
-            return finding, QuestionSource.DENGUE_SUSPICION
+    if QuestionSource.PROTOCOL in sources and (finding := _protocol_question(data, asked_findings)):
+        return finding, QuestionSource.PROTOCOL
+    if (
+        QuestionSource.CONFIRMATION in sources
+        and posterior is not None
+        and (finding := _confirmation_question(data, posterior, asked, bayes))
+    ):
+        return finding, QuestionSource.CONFIRMATION
+    if QuestionSource.DENGUE_SUSPICION in sources and (
+        finding := _suspicion_question(data, posterior, asked_findings)
+    ):
+        return finding, QuestionSource.DENGUE_SUSPICION
+    # Sem a Rede Bayesiana não há critério de confiança nem pergunta por ganho de informação
+    if posterior is None:
+        return StopReason.NO_INFORMATIVE_QUESTION
     # Prioridade 4: critérios de parada, avaliados só depois das obrigações de segurança
     if max(posterior.values()) >= stop_confidence:
         return StopReason.CONFIDENT
@@ -294,7 +311,7 @@ def run_anamnesis(
     bayes: BayesianAgent,
     max_diagnostic_questions: int = MAX_DIAGNOSTIC_QUESTIONS,
     stop_confidence: float = STOP_CONFIDENCE,
-    bayes_only: bool = False,
+    sources: Collection[QuestionSource] = ALL_SOURCES,
 ) -> AnamnesisResult:
     """Executa a anamnese completa sem interação humana (experimento e modo de demonstração).
 
@@ -305,7 +322,7 @@ def run_anamnesis(
     data = initial
     questions: list[Question] = []
     while True:
-        step = next_step(data, questions, bayes, max_diagnostic_questions, stop_confidence, bayes_only)
+        step = next_step(data, questions, bayes, max_diagnostic_questions, stop_confidence, sources)
         if isinstance(step, StopReason):
             return AnamnesisResult(data, questions, bayes.posterior(data.findings), step)
         finding, source = step

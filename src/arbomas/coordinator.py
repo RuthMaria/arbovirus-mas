@@ -85,10 +85,12 @@ from enum import StrEnum
 from arbomas.agents.bayesian import BayesianAgent, Posterior
 from arbomas.agents.interviewer import InterviewerAgent
 from arbomas.agents.neurosymbolic import (
+    ActionProposal,
     ActionVerdict,
     HypothesisVerdict,
     NeuroSymbolicAgent,
     Proposal,
+    ProtocolSource,
     Verification,
     verify,
 )
@@ -228,7 +230,16 @@ def _conflicts(
     return conflicts
 
 
-def _recommendations(group: Conclusion | None, verification: Verification | None) -> list[Recommendation]:
+def _llm_justification(proposal: ActionProposal) -> str:
+    """Justificativa do LLM, com a regra do protocolo que ele citou como fonte (quando citou)."""
+    if proposal.source is ProtocolSource.NONE:
+        return proposal.justification
+    return f"{proposal.justification} (protocolo: {proposal.source.value})"
+
+
+def combine_recommendations(
+    group: Conclusion | None, verification: Verification | None
+) -> list[Recommendation]:
     """Condutas finais: as do LLM aprovadas pelo verificador, completadas pelas do protocolo.
 
     O LLM contribui com condutas e justificativas, mas o protocolo garante o mínimo: toda conduta
@@ -237,7 +248,7 @@ def _recommendations(group: Conclusion | None, verification: Verification | None
     # Condutas propostas pelo LLM que passaram por todas as checagens do verificador
     accepted = [
         Recommendation(
-            verdict.proposal.action, RecommendationOrigin.LLM_VERIFIED, verdict.proposal.justification
+            verdict.proposal.action, RecommendationOrigin.LLM_VERIFIED, _llm_justification(verdict.proposal)
         )
         for verdict in (verification.recommendations if verification else [])
         if verdict.rejection is None
@@ -282,7 +293,7 @@ def decide(
         risk_group=group,
         manage_as_dengue=manage_as_dengue,
         # Regra 3: condutas do LLM verificadas + condutas obrigatórias do protocolo
-        recommendations=_recommendations(group, verification),
+        recommendations=combine_recommendations(group, verification),
         avoid=avoid,
         conflicts=_conflicts(diagnosis, posterior, proposal, manage_as_dengue),
     )

@@ -7,7 +7,7 @@ from arbomas.agents.bayesian import BayesianAgent
 from arbomas.agents.neurosymbolic import Check
 from arbomas.agents.rules import Conclusion
 from arbomas.cases import generate_cases
-from arbomas.experiment import Config, Outcome, summarize
+from arbomas.experiment import BAYES_ONLY_SOURCES, Config, Outcome, summarize
 from arbomas.figures import (
     accuracy_by_budget,
     confusion,
@@ -40,7 +40,7 @@ def test_confusion_counts_true_versus_predicted() -> None:
 def test_accuracy_by_budget_returns_one_rate_per_budget() -> None:
     cases = CASES[:3]
     initials = {case.case_id: ClinicalData({f: True for f in case.revealed}) for case in cases}
-    rates = accuracy_by_budget(cases, initials, BayesianAgent(), (0, 2), bayes_only=True)
+    rates = accuracy_by_budget(cases, initials, BayesianAgent(), (0, 2), BAYES_ONLY_SOURCES)
     assert len(rates) == 2
     assert all(0.0 <= rate <= 1.0 for rate in rates)
 

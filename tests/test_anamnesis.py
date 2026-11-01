@@ -151,6 +151,15 @@ def test_unsure_confirmation_makes_finding_unknown_again() -> None:
 
 
 def test_bayes_only_policy_asks_no_protocol_questions(bayes: BayesianAgent) -> None:
-    result = run_anamnesis(DENGUE_COMPLAINT, AlwaysNo(), bayes, bayes_only=True)
+    result = run_anamnesis(DENGUE_COMPLAINT, AlwaysNo(), bayes, sources={QuestionSource.BAYES})
     assert result.questions
     assert all(q.source is QuestionSource.BAYES for q in result.questions)
+
+
+def test_without_bayes_asks_protocol_and_suspicion_then_stops(bayes: BayesianAgent) -> None:
+    sources = {QuestionSource.PROTOCOL, QuestionSource.DENGUE_SUSPICION}
+    # Só febre: sem a rede para dizer se a dengue é plausível, os critérios de suspeita são checados
+    result = run_anamnesis(ClinicalData({F.FEVER: True}), AlwaysNo(), bayes, sources=sources)
+    assert result.questions
+    assert {q.source for q in result.questions} <= sources
+    assert result.stop_reason is StopReason.NO_INFORMATIVE_QUESTION
