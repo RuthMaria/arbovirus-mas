@@ -330,7 +330,7 @@ def render_current_question() -> None:
         if finding in EXAM_FINDINGS:
             columns = st.columns(3)
             for column, answer in zip(columns, (True, False, None), strict=True):
-                if column.button(ANSWER_LABELS[answer], key=f"{finding}-{answer}", use_container_width=True):
+                if column.button(ANSWER_LABELS[answer], key=f"{finding}-{answer}", width="stretch"):
                     # A pergunta só entra no histórico depois de respondida, para não duplicar no rerun
                     st.session_state.messages.append(Message("assistant", text, SOURCE_CAPTIONS[source]))
                     answer_current(finding, source, answer, ANSWER_LABELS[answer])
@@ -439,7 +439,7 @@ def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
             help="O paciente simulado responde a anamnese a partir do gabarito do caso.",
         )
         st.checkbox("Gerar explicação em texto (LLM, ~1 min)", key="explain", value=True)
-        st.button("Novo caso", on_click=reset, use_container_width=True)
+        st.button("Novo caso", on_click=reset, width="stretch")
 
 
 def main() -> None:
@@ -467,9 +467,7 @@ def main() -> None:
         st.subheader("Probabilidades (Rede Bayesiana)")
         # A posteriori recalculada com os achados atuais, para mostrar o efeito de cada resposta
         data: ClinicalData = st.session_state.data
-        st.altair_chart(
-            posterior_chart(get_coordinator().bayes.posterior(data.findings)), use_container_width=True
-        )
+        st.altair_chart(posterior_chart(get_coordinator().bayes.posterior(data.findings)), width="stretch")
         st.caption(f"{len(st.session_state.questions)} pergunta(s) feita(s) na anamnese.")
     with chat_column:
         st.subheader("Anamnese")
