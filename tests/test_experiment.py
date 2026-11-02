@@ -124,8 +124,21 @@ def test_failed_proposal_degrades_to_protocol_only(bayes: BayesianAgent, tmp_pat
     llm = FakeLLM(extraction, llm_only, *['{"truncado": '] * PROPOSALS_PER_CASE)
     outcomes = {o.config: o for o in Experiment(llm, bayes, tmp_path).run_case(case)}
     assert outcomes[Config.LLM_FULL_DATA].failed
-    assert not outcomes[Config.FULL].failed
+    assert outcomes[Config.FULL].failed
+    assert not outcomes[Config.BAYES_RULES].failed
     assert outcomes[Config.FULL].actions == outcomes[Config.BAYES_RULES].actions
+
+
+def test_failed_extraction_counts_in_every_configuration_that_uses_it(
+    bayes: BayesianAgent, tmp_path: Path
+) -> None:
+    case = DENGUE_D
+    llm_only = LLMOnlyAnswer(diagnosis=Disease.DENGUE, risk_group="D", recommendations=[]).model_dump_json()
+    llm = FakeLLM('{"truncado": ', llm_only, *['{"truncado": '] * PROPOSALS_PER_CASE)
+    outcomes = {o.config: o for o in Experiment(llm, bayes, tmp_path).run_case(case)}
+    assert not outcomes[Config.LLM_ONLY].failed
+    assert outcomes[Config.BAYES_ONLY].failed
+    assert outcomes[Config.BAYES_RULES].failed
 
 
 def test_summary_counts_per_configuration() -> None:

@@ -56,7 +56,8 @@ AS MÉTRICAS (`summarize`, uma linha por configuração)
   correto que foram recomendadas (só casos de dengue). Complementa a anterior: lá se mede o que
   foi recomendado e não devia; aqui, o que devia ser recomendado e faltou;
 - perguntas e tempo por caso, e falhas do LLM (timeout ou JSON inválido), que são contadas como
-  dado do experimento em vez de interromper o lote.
+  dado do experimento em vez de interromper o lote. Uma falha na extração do relato conta em todas
+  as configurações que partem dela; uma falha na proposta, em todas que usam a proposta.
 
 O CACHE DAS CHAMADAS AO LLM (results/raw)
 Chamar o LLM local é a parte lenta do experimento. Cada tipo de chamada tem um arquivo de cache
@@ -507,8 +508,8 @@ class Experiment:
             cache.set(case_id, cached)
         return cached
 
-    def _extraction(self, case: SyntheticCase) -> tuple[ClinicalData, float]:
-        """Dados iniciais extraídos do relato pelo entrevistador (LLM), com o tempo gasto.
+    def _extraction(self, case: SyntheticCase) -> tuple[ClinicalData, float, bool]:
+        """Dados iniciais extraídos do relato pelo entrevistador (LLM), com o tempo gasto e se falhou.
 
         A mesma extração alimenta todas as configurações que usam o entrevistador, para que elas
         partam do mesmo ponto e a diferença entre elas venha só dos componentes que mudam.
@@ -516,18 +517,20 @@ class Experiment:
         raw = self._cached(
             self._extractions, case.case_id, lambda: data_to_dict(self._interviewer.extract(case.narrative))
         )
-        # Falha na extração: a anamnese começa do zero
-        data = data_from_dict(raw["value"]) if "value" in raw else ClinicalData()
-        return data, raw["seconds"]
+        # Falha na extração: a anamnese começa do zero, e a falha é contada nas configurações que a usam
+        if "value" not in raw:
+            return ClinicalData(), raw["seconds"], True
+        return data_from_dict(raw["value"]), raw["seconds"], False
 
     def _llm_only_outcome(self, case: SyntheticCase) -> Outcome:
         """Configuração 1: o LLM lê só o relato e responde diagnóstico, grupo e condutas."""
+        # A validação fica dentro da chamada: resposta fora do schema conta como falha do LLM
         raw = self._cached(
             self._llm_only,
             case.case_id,
-            lambda: json.loads(
+            lambda: LLMOnlyAnswer.model_validate_json(
                 self._llm.complete(LLM_ONLY_SYSTEM_PROMPT, f"Relato:\n{case.narrative}", LLMOnlyAnswer)
-            ),
+            ).model_dump(mode="json"),
         )
         # Sem resposta válida: a saída fica vazia e marcada como falha (conta como erro de diagnóstico)
         if "value" not in raw:
@@ -571,12 +574,13 @@ class Experiment:
         return result, time.time() - start
 
     def _with_verified_llm(
-        self, case: SyntheticCase, config: Config, initial: ClinicalData, initial_seconds: float
+        self, case: SyntheticCase, config: Config, initial: ClinicalData, initial_seconds: float, failed: bool
     ) -> Outcome:
         """Sistema completo, ou o sistema completo sem o entrevistador (`initial` vazio).
 
         Anamnese completa, regras, proposta do LLM filtrada pelo verificador e decisão do
-        coordenador. Se o LLM não produzir proposta válida, o sistema segue só com o protocolo.
+        coordenador. Se o LLM não produzir proposta válida, o sistema segue só com o protocolo, e a
+        falha é contada. `failed` indica que a extração do relato já tinha falhado.
         """
         anamnesis, anamnesis_seconds = self._anamnesis(case, initial)
         data, posterior = anamnesis.data, anamnesis.posterior
@@ -592,9 +596,12 @@ class Experiment:
             tuple(rec.action for rec in decision.recommendations),
             len(anamnesis.questions),
             initial_seconds + anamnesis_seconds + proposal_seconds,
+            failed or proposal is None,
         )
 
-    def _without_bayes(self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float) -> Outcome:
+    def _without_bayes(
+        self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float, failed: bool
+    ) -> Outcome:
         """Sistema completo sem a Rede Bayesiana.
 
         A anamnese faz só as perguntas do protocolo e dos critérios de suspeita de dengue. O
@@ -619,10 +626,12 @@ class Experiment:
             len(anamnesis.questions),
             initial_seconds + anamnesis_seconds + proposal_seconds,
             # Sem proposta não há diagnóstico: nesta configuração ele vem do LLM
-            failed=proposal is None,
+            failed or proposal is None,
         )
 
-    def _without_rules(self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float) -> Outcome:
+    def _without_rules(
+        self, case: SyntheticCase, initial: ClinicalData, initial_seconds: float, failed: bool
+    ) -> Outcome:
         """Sistema completo sem o agente de regras.
 
         A anamnese perde as perguntas do protocolo e dos critérios de suspeita. Sem protocolo não há
@@ -641,6 +650,7 @@ class Experiment:
             tuple(rec.action for rec in combine_recommendations(None, verification)),
             len(anamnesis.questions),
             initial_seconds + anamnesis_seconds + proposal_seconds,
+            failed or proposal is None,
         )
 
     def run_case(self, case: SyntheticCase) -> list[Outcome]:
@@ -648,9 +658,10 @@ class Experiment:
 
         As etapas são compartilhadas sempre que possível: a extração serve a todas as configurações
         com o entrevistador; a anamnese completa e a proposta do LLM sobre ela servem à 1b, à 3, à 4
-        e à configuração sem verificador. Os tempos somam apenas as etapas que cada configuração usa.
+        e à configuração sem verificador. Os tempos somam apenas as etapas que cada configuração usa,
+        e a falha do LLM em uma etapa é contada em todas as configurações que dependem dela.
         """
-        initial, extraction_seconds = self._extraction(case)
+        initial, extraction_seconds, extraction_failed = self._extraction(case)
         llm_only = self._llm_only_outcome(case)
 
         # Configuração 2: só Rede Bayesiana. O diagnóstico é a doença de maior probabilidade a
@@ -664,6 +675,7 @@ class Experiment:
             (),
             len(bayes_only.questions),
             extraction_seconds + bayes_only_seconds,
+            extraction_failed,
         )
 
         # Configuração 3: Rede Bayesiana + regras, ou seja, o sistema sem o agente neuro-simbólico.
@@ -683,22 +695,28 @@ class Experiment:
             tuple(rec.action for rec in protocol_decision.recommendations),
             questions,
             base_seconds,
+            extraction_failed,
         )
 
         # Configurações 1b e sem verificador usam a mesma proposta do sistema completo
         proposal, proposal_seconds = self._proposal(case, data, Config.FULL)
         seconds = base_seconds + proposal_seconds
         if proposal is None:
-            llm_full = Outcome(
-                case.case_id, Config.LLM_FULL_DATA, None, None, (), questions, proposal_seconds, True
-            )
-            no_verifier = replace(bayes_rules, config=Config.NO_VERIFIER, seconds=seconds)
+            llm_full = Outcome(case.case_id, Config.LLM_FULL_DATA, None, None, (), questions, seconds, True)
+            no_verifier = replace(bayes_rules, config=Config.NO_VERIFIER, seconds=seconds, failed=True)
         else:
             # 1b: a proposta crua, sem verificação; o diagnóstico é a primeira hipótese do LLM
             top = proposal.hypotheses[0].disease if proposal.hypotheses else None
             llm_actions = tuple(rec.action for rec in proposal.recommendations)
             llm_full = Outcome(
-                case.case_id, Config.LLM_FULL_DATA, top, None, llm_actions, questions, proposal_seconds
+                case.case_id,
+                Config.LLM_FULL_DATA,
+                top,
+                None,
+                llm_actions,
+                questions,
+                seconds,
+                extraction_failed,
             )
             # Sem verificador: todas as condutas do LLM entram, completadas pelas do protocolo
             required = REQUIRED_ACTIONS[group] if group is not None else ()
@@ -710,6 +728,7 @@ class Experiment:
                 llm_actions + tuple(action for action in required if action not in llm_actions),
                 questions,
                 seconds,
+                extraction_failed,
             )
 
         return [
@@ -717,10 +736,10 @@ class Experiment:
             llm_full,
             bayes_only_outcome,
             bayes_rules,
-            self._with_verified_llm(case, Config.FULL, initial, extraction_seconds),
-            self._with_verified_llm(case, Config.NO_INTERVIEWER, ClinicalData(), 0.0),
-            self._without_bayes(case, initial, extraction_seconds),
-            self._without_rules(case, initial, extraction_seconds),
+            self._with_verified_llm(case, Config.FULL, initial, extraction_seconds, extraction_failed),
+            self._with_verified_llm(case, Config.NO_INTERVIEWER, ClinicalData(), 0.0, False),
+            self._without_bayes(case, initial, extraction_seconds, extraction_failed),
+            self._without_rules(case, initial, extraction_seconds, extraction_failed),
             no_verifier,
         ]
 

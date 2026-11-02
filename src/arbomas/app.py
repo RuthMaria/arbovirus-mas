@@ -168,22 +168,22 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
     para as barras não trocarem de lugar a cada resposta, o que facilita ver a evolução.
     """
     leader = max(posterior, key=posterior.__getitem__)
-    # Uma linha por doença; "líder" controla a cor e "rótulo" só é preenchido para a líder
+    # Uma linha por doença; "leader" controla a cor e "label" só é preenchido para a líder
     rows = [
         {
-            "doença": DISEASE_LABELS[disease],
-            "probabilidade": probability,
-            "rótulo": f"{probability:.0%}" if disease is leader else "",
-            "líder": disease is leader,
+            "disease": DISEASE_LABELS[disease],
+            "probability": probability,
+            "label": f"{probability:.0%}" if disease is leader else "",
+            "leader": disease is leader,
         }
         for disease, probability in posterior.items()
     ]
     order = [DISEASE_LABELS[disease] for disease in Disease]
     # Codificação comum às duas camadas: doença no eixo Y e probabilidade (0 a 100%) no eixo X
     base = alt.Chart(pd.DataFrame(rows)).encode(
-        y=alt.Y("doença:N", sort=order, title=None),
+        y=alt.Y("disease:N", sort=order, title=None),
         x=alt.X(
-            "probabilidade:Q",
+            "probability:Q",
             scale=alt.Scale(domain=[0, 1]),
             axis=alt.Axis(format="%", grid=False, values=AXIS_TICKS),
             title=None,
@@ -191,12 +191,15 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
     )
     # Camada 1: barras, com tooltip mostrando a probabilidade exata de qualquer doença
     bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
-        color=alt.condition("datum.líder", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
-        tooltip=[alt.Tooltip("doença:N"), alt.Tooltip("probabilidade:Q", format=".1%")],
+        color=alt.condition("datum.leader", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
+        tooltip=[
+            alt.Tooltip("disease:N", title="doença"),
+            alt.Tooltip("probability:Q", title="probabilidade", format=".1%"),
+        ],
     )
     # Camada 2: texto ao lado da barra, com cor escolhida pelo tema ativo para manter a legibilidade
     label_color = LABEL_COLORS["dark" if st.context.theme.type == "dark" else "light"]
-    labels = base.mark_text(align="left", dx=6, fontWeight="bold", color=label_color).encode(text="rótulo:N")
+    labels = base.mark_text(align="left", dx=6, fontWeight="bold", color=label_color).encode(text="label:N")
     chart: alt.LayerChart = (bars + labels).properties(height=190)
     return chart
 
@@ -272,11 +275,14 @@ def handle_start(narrative: str) -> None:
         Message(
             "assistant",
             f"Entendi: {', '.join(reported) or 'nenhum sintoma reconhecido'} "
-            f"(idade: {initial.age or 'não informada'}; febre há {initial.fever_days or '?'} dia(s)).",
+            f"(idade: {'não informada' if initial.age is None else initial.age}; "
+            f"febre há {'?' if initial.fever_days is None else initial.fever_days} dia(s)).",
             "Entrevistador (LLM): extração restrita ao vocabulário de sintomas.",
         ),
     ]
     case: SyntheticCase | None = get_cases().get(st.session_state.case_id)
+    # O gabarito comparado na conclusão é o do caso escolhido agora, mesmo que a barra lateral mude depois
+    st.session_state.started_case = case
     # Modo de demonstração: o paciente simulado responde tudo; as perguntas e respostas são
     # reproduzidas no chat para o usuário acompanhar o raciocínio
     if st.session_state.auto_answer and case is not None:
@@ -475,8 +481,9 @@ def main() -> None:
     if st.session_state.phase == "done":
         st.divider()
         st.header("Conclusão")
-        if case is not None:
-            render_ground_truth(case, st.session_state.report)
+        started_case: SyntheticCase | None = st.session_state.started_case
+        if started_case is not None:
+            render_ground_truth(started_case, st.session_state.report)
         render_report(st.session_state.report)
 
 

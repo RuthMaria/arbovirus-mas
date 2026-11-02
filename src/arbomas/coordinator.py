@@ -324,6 +324,11 @@ def _findings_text(findings: list[Finding]) -> str:
     return ", ".join(FINDING_LABELS[finding] for finding in findings) or "nenhum"
 
 
+def _or_unknown(value: int | None) -> str:
+    """Número do relato em texto, ou "não informado" quando o relato não trouxe o dado."""
+    return "não informado" if value is None else str(value)
+
+
 def _anamnesis_trace(anamnesis: AnamnesisResult) -> list[str]:
     """Resumo da anamnese: quantas perguntas de cada origem, motivo da parada e respostas positivas."""
     counts = {source: sum(q.source is source for q in anamnesis.questions) for source in QuestionSource}
@@ -414,7 +419,7 @@ def build_trace(
     reported = [finding for finding, present in initial.findings.items() if present]
     return [
         f"Queixa inicial: {_findings_text(reported)} "
-        f"(idade: {initial.age}; dias de febre: {initial.fever_days}).",
+        f"(idade: {_or_unknown(initial.age)}; dias de febre: {_or_unknown(initial.fever_days)}).",
         *_anamnesis_trace(anamnesis),
         _bayes_trace(bayes, anamnesis.data, decision.posterior),
         _rules_trace(rules),
