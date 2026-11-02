@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from arbomas.agents.rules import evaluate
-from arbomas.cases import PROFILES, SyntheticCase, generate_cases
+from arbomas.agents.rules import Conclusion, evaluate
+from arbomas.cases import PROFILES, CaseCategory, SyntheticCase, generate_cases
 from arbomas.knowledge import SEVERITY_SIGNS, SYMPTOMS, WARNING_SIGNS, Disease, Finding
 
 
@@ -25,6 +25,17 @@ def test_generation_is_deterministic_for_the_same_seed() -> None:
 def test_every_profile_and_disease_is_covered(cases: list[SyntheticCase]) -> None:
     assert {case.profile for case in cases} == {profile.name for profile in PROFILES}
     assert {case.disease for case in cases} == set(Disease)
+
+
+def test_base_has_easy_ambiguous_and_missing_data_cases(cases: list[SyntheticCase]) -> None:
+    assert {case.category for case in cases} == set(CaseCategory)
+
+
+def test_missing_data_cases_hide_what_decides_the_risk_group(cases: list[SyntheticCase]) -> None:
+    for case in cases:
+        if case.category is CaseCategory.MISSING_DATA:
+            assert not any(finding in WARNING_SIGNS + SEVERITY_SIGNS for finding in case.revealed)
+            assert case.expected_group is not None and case.expected_group is not Conclusion.GROUP_A
 
 
 def test_ground_truth_specifies_every_finding(cases: list[SyntheticCase]) -> None:

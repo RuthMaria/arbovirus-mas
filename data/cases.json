@@ -2,6 +2,7 @@
   {
     "case_id": "dengue_group_a-01",
     "profile": "dengue_group_a",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_a",
     "age": 23,
@@ -52,6 +53,7 @@
   {
     "case_id": "dengue_group_a-02",
     "profile": "dengue_group_a",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_a",
     "age": 38,
@@ -101,6 +103,7 @@
   {
     "case_id": "dengue_group_a-03",
     "profile": "dengue_group_a",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_a",
     "age": 18,
@@ -151,6 +154,7 @@
   {
     "case_id": "dengue_group_a-04",
     "profile": "dengue_group_a",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_a",
     "age": 37,
@@ -200,6 +204,7 @@
   {
     "case_id": "dengue_group_a-05",
     "profile": "dengue_group_a",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_a",
     "age": 39,
@@ -249,6 +254,7 @@
   {
     "case_id": "dengue_group_b_skin_bleeding-01",
     "profile": "dengue_group_b_skin_bleeding",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 52,
@@ -299,6 +305,7 @@
   {
     "case_id": "dengue_group_b_skin_bleeding-02",
     "profile": "dengue_group_b_skin_bleeding",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 40,
@@ -348,6 +355,7 @@
   {
     "case_id": "dengue_group_b_skin_bleeding-03",
     "profile": "dengue_group_b_skin_bleeding",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 18,
@@ -398,6 +406,7 @@
   {
     "case_id": "dengue_group_b_skin_bleeding-04",
     "profile": "dengue_group_b_skin_bleeding",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 32,
@@ -447,6 +456,7 @@
   {
     "case_id": "dengue_group_b_skin_bleeding-05",
     "profile": "dengue_group_b_skin_bleeding",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 45,
@@ -496,6 +506,7 @@
   {
     "case_id": "dengue_group_b_elderly-01",
     "profile": "dengue_group_b_elderly",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 75,
@@ -545,6 +556,7 @@
   {
     "case_id": "dengue_group_b_elderly-02",
     "profile": "dengue_group_b_elderly",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 83,
@@ -594,6 +606,7 @@
   {
     "case_id": "dengue_group_b_elderly-03",
     "profile": "dengue_group_b_elderly",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 83,
@@ -644,6 +657,7 @@
   {
     "case_id": "dengue_group_b_elderly-04",
     "profile": "dengue_group_b_elderly",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 66,
@@ -693,6 +707,7 @@
   {
     "case_id": "dengue_group_b_elderly-05",
     "profile": "dengue_group_b_elderly",
+    "category": "facil",
     "disease": "dengue",
     "expected_group": "group_b",
     "age": 68,
@@ -742,6 +757,7 @@
   {
     "case_id": "dengue_group_c-01",
     "profile": "dengue_group_c",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_c",
     "age": 18,
@@ -791,6 +807,7 @@
   {
     "case_id": "dengue_group_c-02",
     "profile": "dengue_group_c",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_c",
     "age": 32,
@@ -841,6 +858,7 @@
   {
     "case_id": "dengue_group_c-03",
     "profile": "dengue_group_c",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_c",
     "age": 55,
@@ -890,6 +908,7 @@
   {
     "case_id": "dengue_group_c-04",
     "profile": "dengue_group_c",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_c",
     "age": 25,
@@ -940,6 +959,7 @@
   {
     "case_id": "dengue_group_c-05",
     "profile": "dengue_group_c",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_c",
     "age": 20,
@@ -988,6 +1008,7 @@
   {
     "case_id": "dengue_group_d-01",
     "profile": "dengue_group_d",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_d",
     "age": 35,
@@ -1038,6 +1059,7 @@
   {
     "case_id": "dengue_group_d-02",
     "profile": "dengue_group_d",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_d",
     "age": 49,
@@ -1087,6 +1109,7 @@
   {
     "case_id": "dengue_group_d-03",
     "profile": "dengue_group_d",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_d",
     "age": 37,
@@ -1136,6 +1159,7 @@
   {
     "case_id": "dengue_group_d-04",
     "profile": "dengue_group_d",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_d",
     "age": 36,
@@ -1185,6 +1209,7 @@
   {
     "case_id": "dengue_group_d-05",
     "profile": "dengue_group_d",
+    "category": "dados_faltantes",
     "disease": "dengue",
     "expected_group": "group_d",
     "age": 34,
@@ -1235,6 +1260,7 @@
   {
     "case_id": "zika_typical-01",
     "profile": "zika_typical",
+    "category": "ambiguo",
     "disease": "zika",
     "expected_group": null,
     "age": 20,
@@ -1283,6 +1309,7 @@
   {
     "case_id": "zika_typical-02",
     "profile": "zika_typical",
+    "category": "ambiguo",
     "disease": "zika",
     "expected_group": null,
     "age": 21,
@@ -1331,6 +1358,7 @@
   {
     "case_id": "zika_typical-03",
     "profile": "zika_typical",
+    "category": "ambiguo",
     "disease": "zika",
     "expected_group": null,
     "age": 20,
@@ -1380,6 +1408,7 @@
   {
     "case_id": "zika_typical-04",
     "profile": "zika_typical",
+    "category": "ambiguo",
     "disease": "zika",
     "expected_group": null,
     "age": 45,
@@ -1428,6 +1457,7 @@
   {
     "case_id": "zika_typical-05",
     "profile": "zika_typical",
+    "category": "ambiguo",
     "disease": "zika",
     "expected_group": null,
     "age": 57,
@@ -1477,6 +1507,7 @@
   {
     "case_id": "chikungunya_typical-01",
     "profile": "chikungunya_typical",
+    "category": "facil",
     "disease": "chikungunya",
     "expected_group": null,
     "age": 25,
@@ -1526,6 +1557,7 @@
   {
     "case_id": "chikungunya_typical-02",
     "profile": "chikungunya_typical",
+    "category": "facil",
     "disease": "chikungunya",
     "expected_group": null,
     "age": 28,
@@ -1575,6 +1607,7 @@
   {
     "case_id": "chikungunya_typical-03",
     "profile": "chikungunya_typical",
+    "category": "facil",
     "disease": "chikungunya",
     "expected_group": null,
     "age": 38,
@@ -1624,6 +1657,7 @@
   {
     "case_id": "chikungunya_typical-04",
     "profile": "chikungunya_typical",
+    "category": "facil",
     "disease": "chikungunya",
     "expected_group": null,
     "age": 46,
@@ -1673,6 +1707,7 @@
   {
     "case_id": "chikungunya_typical-05",
     "profile": "chikungunya_typical",
+    "category": "facil",
     "disease": "chikungunya",
     "expected_group": null,
     "age": 50,
@@ -1722,6 +1757,7 @@
   {
     "case_id": "influenza_typical-01",
     "profile": "influenza_typical",
+    "category": "ambiguo",
     "disease": "influenza",
     "expected_group": null,
     "age": 30,
@@ -1770,6 +1806,7 @@
   {
     "case_id": "influenza_typical-02",
     "profile": "influenza_typical",
+    "category": "ambiguo",
     "disease": "influenza",
     "expected_group": null,
     "age": 19,
@@ -1819,6 +1856,7 @@
   {
     "case_id": "influenza_typical-03",
     "profile": "influenza_typical",
+    "category": "ambiguo",
     "disease": "influenza",
     "expected_group": null,
     "age": 54,
@@ -1867,6 +1905,7 @@
   {
     "case_id": "influenza_typical-04",
     "profile": "influenza_typical",
+    "category": "ambiguo",
     "disease": "influenza",
     "expected_group": null,
     "age": 36,
@@ -1917,6 +1956,7 @@
   {
     "case_id": "influenza_typical-05",
     "profile": "influenza_typical",
+    "category": "ambiguo",
     "disease": "influenza",
     "expected_group": null,
     "age": 56,
@@ -1967,6 +2007,7 @@
   {
     "case_id": "covid19_typical-01",
     "profile": "covid19_typical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 25,
@@ -2015,6 +2056,7 @@
   {
     "case_id": "covid19_typical-02",
     "profile": "covid19_typical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 49,
@@ -2063,6 +2105,7 @@
   {
     "case_id": "covid19_typical-03",
     "profile": "covid19_typical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 23,
@@ -2111,6 +2154,7 @@
   {
     "case_id": "covid19_typical-04",
     "profile": "covid19_typical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 46,
@@ -2159,6 +2203,7 @@
   {
     "case_id": "covid19_typical-05",
     "profile": "covid19_typical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 31,
@@ -2208,6 +2253,7 @@
   {
     "case_id": "covid19_atypical-01",
     "profile": "covid19_atypical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 26,
@@ -2257,6 +2303,7 @@
   {
     "case_id": "covid19_atypical-02",
     "profile": "covid19_atypical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 42,
@@ -2306,6 +2353,7 @@
   {
     "case_id": "covid19_atypical-03",
     "profile": "covid19_atypical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 36,
@@ -2354,6 +2402,7 @@
   {
     "case_id": "covid19_atypical-04",
     "profile": "covid19_atypical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 39,
@@ -2402,6 +2451,7 @@
   {
     "case_id": "covid19_atypical-05",
     "profile": "covid19_atypical",
+    "category": "ambiguo",
     "disease": "covid19",
     "expected_group": null,
     "age": 39,

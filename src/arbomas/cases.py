@@ -67,6 +67,7 @@ import math
 import random
 import sys
 from dataclasses import dataclass, field, replace
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
@@ -102,6 +103,21 @@ DEFAULT_OUTPUT = Path("data/cases.json")
 FindingGroup = tuple[Finding, ...]
 
 
+class CaseCategory(StrEnum):
+    """Dificuldade do caso, definida pelo desenho do perfil (antes de qualquer resultado).
+
+    - fácil: quadro típico, com o dado decisivo no próprio relato;
+    - ambíguo: doença com sintomas que se sobrepõem aos de outra (ex.: zika e dengue com exantema;
+      influenza e COVID-19 com o mesmo quadro respiratório; COVID-19 sem sintomas respiratórios);
+    - dados faltantes: o que decide o grupo de risco (sangramento de pele, sinal de alarme ou de
+      gravidade) nunca aparece no relato e só é descoberto na anamnese.
+    """
+
+    EASY = "facil"
+    AMBIGUOUS = "ambiguo"
+    MISSING_DATA = "dados_faltantes"
+
+
 @dataclass(frozen=True)
 class Profile:
     """Receita de um tipo de paciente: doença verdadeira, frequência dos achados e restrições.
@@ -115,6 +131,8 @@ class Profile:
     name: str
     # Diagnóstico verdadeiro do caso (gabarito do diagnóstico diferencial)
     disease: Disease
+    # Dificuldade do caso (fácil, ambíguo ou com dados faltantes)
+    category: CaseCategory
     # Frequência de cada achado; sintoma não listado = RARE, demais achados = ABSENT
     frequencies: dict[Finding, float]
     # De cada grupo, exatamente um achado sorteado é marcado como presente
@@ -144,11 +162,18 @@ DENGUE_FREQUENCIES = {
 # o grupo B) e um ou dois perfis para cada diagnóstico diferencial.
 PROFILES = (
     # Grupo A: dengue sem sinais de alarme, sem sangramento de pele e sem condição especial
-    Profile("dengue_group_a", Disease.DENGUE, DENGUE_FREQUENCIES, expected_group=Conclusion.GROUP_A),
+    Profile(
+        "dengue_group_a",
+        Disease.DENGUE,
+        CaseCategory.EASY,
+        DENGUE_FREQUENCIES,
+        expected_group=Conclusion.GROUP_A,
+    ),
     # Grupo B por sangramento de pele: força petéquias ou prova do laço positiva
     Profile(
         "dengue_group_b_skin_bleeding",
         Disease.DENGUE,
+        CaseCategory.MISSING_DATA,
         DENGUE_FREQUENCIES,
         required_any=(SKIN_BLEEDING_SIGNS,),
         expected_group=Conclusion.GROUP_B,
@@ -157,6 +182,7 @@ PROFILES = (
     Profile(
         "dengue_group_b_elderly",
         Disease.DENGUE,
+        CaseCategory.EASY,
         DENGUE_FREQUENCIES,
         expected_group=Conclusion.GROUP_B,
         age_range=(66, 85),
@@ -166,6 +192,7 @@ PROFILES = (
     Profile(
         "dengue_group_c",
         Disease.DENGUE,
+        CaseCategory.MISSING_DATA,
         DENGUE_FREQUENCIES,
         required_any=(WARNING_SIGNS,),
         expected_group=Conclusion.GROUP_C,
@@ -175,6 +202,7 @@ PROFILES = (
     Profile(
         "dengue_group_d",
         Disease.DENGUE,
+        CaseCategory.MISSING_DATA,
         DENGUE_FREQUENCIES,
         required_any=(SEVERITY_SIGNS, WARNING_SIGNS),
         expected_group=Conclusion.GROUP_D,
@@ -184,6 +212,7 @@ PROFILES = (
     Profile(
         "zika_typical",
         Disease.ZIKA,
+        CaseCategory.AMBIGUOUS,
         {
             Finding.RASH: ALWAYS,
             Finding.PRURITUS: FREQUENT,
@@ -200,6 +229,7 @@ PROFILES = (
     Profile(
         "chikungunya_typical",
         Disease.CHIKUNGUNYA,
+        CaseCategory.EASY,
         {
             Finding.FEVER: ALWAYS,
             Finding.INTENSE_ARTHRALGIA: ALWAYS,
@@ -215,6 +245,7 @@ PROFILES = (
     Profile(
         "influenza_typical",
         Disease.INFLUENZA,
+        CaseCategory.AMBIGUOUS,
         {
             Finding.FEVER: ALWAYS,
             Finding.COUGH: ALWAYS,
@@ -229,6 +260,7 @@ PROFILES = (
     Profile(
         "covid19_typical",
         Disease.COVID19,
+        CaseCategory.AMBIGUOUS,
         {
             Finding.COUGH: ALWAYS,
             Finding.FEVER: FREQUENT,
@@ -246,6 +278,7 @@ PROFILES = (
     Profile(
         "covid19_atypical",
         Disease.COVID19,
+        CaseCategory.AMBIGUOUS,
         {
             Finding.FEVER: ALWAYS,
             Finding.HEADACHE: ALWAYS,
@@ -272,6 +305,7 @@ class SyntheticCase:
 
     case_id: str
     profile: str
+    category: CaseCategory
     # Gabaritos: diagnóstico verdadeiro e grupo de risco esperado (None quando não é dengue)
     disease: Disease
     expected_group: Conclusion | None
@@ -286,6 +320,7 @@ class SyntheticCase:
         return {
             "case_id": self.case_id,
             "profile": self.profile,
+            "category": self.category.value,
             "disease": self.disease.value,
             # `x and x.value`: mantém None quando não há grupo esperado, senão grava o valor do enum
             "expected_group": self.expected_group and self.expected_group.value,
@@ -302,6 +337,7 @@ class SyntheticCase:
         return cls(
             case_id=raw["case_id"],
             profile=raw["profile"],
+            category=CaseCategory(raw["category"]),
             disease=Disease(raw["disease"]),
             expected_group=raw["expected_group"] and Conclusion(raw["expected_group"]),
             data=ClinicalData(
@@ -366,6 +402,7 @@ def _sample_case(profile: Profile, index: int, rng: random.Random) -> SyntheticC
     return SyntheticCase(
         f"{profile.name}-{index:02d}",
         profile.name,
+        profile.category,
         profile.disease,
         profile.expected_group,
         data,
