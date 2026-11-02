@@ -25,7 +25,7 @@
       "oral_hydration"
     ],
     "questions": 24,
-    "seconds": 84.29605460166931,
+    "seconds": 125.40144729614258,
     "failed": false
   },
   {
@@ -35,7 +35,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 41.105429887771606,
+    "seconds": 41.09870147705078,
     "failed": false
   },
   {
@@ -50,7 +50,7 @@
       "outpatient_followup"
     ],
     "questions": 24,
-    "seconds": 41.08893132209778,
+    "seconds": 41.10539269447327,
     "failed": false
   },
   {
@@ -65,7 +65,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 125.4015109539032,
+    "seconds": 125.39154481887817,
     "failed": false
   },
   {
@@ -80,7 +80,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 90.78568863868713,
+    "seconds": 90.77772808074951,
     "failed": false
   },
   {
@@ -108,7 +108,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 113.84801006317139,
+    "seconds": 113.84820580482483,
     "failed": false
   },
   {
@@ -123,7 +123,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 125.38498592376709,
+    "seconds": 125.40144729614258,
     "failed": false
   },
   {
@@ -151,7 +151,7 @@
       "warning_signs_guidance"
     ],
     "questions": 17,
-    "seconds": 131.5481822490692,
+    "seconds": 144.01424431800842,
     "failed": false
   },
   {
@@ -161,7 +161,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 12.480816125869751,
+    "seconds": 12.472782135009766,
     "failed": false
   },
   {
@@ -176,7 +176,7 @@
       "outpatient_followup"
     ],
     "questions": 17,
-    "seconds": 12.470070123672485,
+    "seconds": 12.466062068939209,
     "failed": false
   },
   {
@@ -191,7 +191,7 @@
       "oral_hydration"
     ],
     "questions": 17,
-    "seconds": 144.01837515830994,
+    "seconds": 144.0313560962677,
     "failed": false
   },
   {
@@ -206,7 +206,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 80.93483114242554,
+    "seconds": 80.93340134620667,
     "failed": false
   },
   {
@@ -233,7 +233,7 @@
       "antipyretic"
     ],
     "questions": 3,
-    "seconds": 55.08212733268738,
+    "seconds": 55.08166718482971,
     "failed": false
   },
   {
@@ -248,7 +248,7 @@
       "oral_hydration"
     ],
     "questions": 17,
-    "seconds": 144.0182523727417,
+    "seconds": 144.01424431800842,
     "failed": false
   },
   {
@@ -275,7 +275,7 @@
       "outpatient_followup"
     ],
     "questions": 22,
-    "seconds": 92.49894976615906,
+    "seconds": 105.9795651435852,
     "failed": false
   },
   {
@@ -285,7 +285,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 13.477237462997437,
+    "seconds": 13.474475145339966,
     "failed": false
   },
   {
@@ -300,7 +300,7 @@
       "outpatient_followup"
     ],
     "questions": 22,
-    "seconds": 13.471678972244263,
+    "seconds": 13.480615377426147,
     "failed": false
   },
   {
@@ -315,7 +315,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 105.98156690597534,
+    "seconds": 105.97947120666504,
     "failed": false
   },
   {
@@ -330,7 +330,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 80.70658040046692,
+    "seconds": 80.70637536048889,
     "failed": false
   },
   {
@@ -358,7 +358,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 78.61051273345947,
+    "seconds": 78.59425950050354,
     "failed": false
   },
   {
@@ -373,7 +373,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 105.97062873840332,
+    "seconds": 105.9795651435852,
     "failed": false
   },
   {
@@ -401,7 +401,7 @@
       "observation"
     ],
     "questions": 20,
-    "seconds": 116.21166634559631,
+    "seconds": 126.08067393302917,
     "failed": false
   },
   {
@@ -411,7 +411,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 9.867425203323364,
+    "seconds": 9.865554094314575,
     "failed": false
   },
   {
@@ -426,7 +426,7 @@
       "outpatient_followup"
     ],
     "questions": 20,
-    "seconds": 9.869576930999756,
+    "seconds": 9.869007587432861,
     "failed": false
   },
   {
@@ -442,7 +442,7 @@
       "warning_signs_guidance"
     ],
     "questions": 20,
-    "seconds": 126.0847954750061,
+    "seconds": 126.08090996742249,
     "failed": false
   },
   {
@@ -457,7 +457,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 82.93985438346863,
+    "seconds": 82.9321608543396,
     "failed": false
   },
   {
@@ -472,7 +472,7 @@
       "oral_hydration"
     ],
     "questions": 16,
-    "seconds": 88.99522042274475,
+    "seconds": 88.99422001838684,
     "failed": false
   },
   {
@@ -486,7 +486,7 @@
       "warning_signs_guidance"
     ],
     "questions": 4,
-    "seconds": 86.5062427520752,
+    "seconds": 86.51574683189392,
     "failed": false
   },
   {
@@ -502,7 +502,7 @@
       "warning_signs_guidance"
     ],
     "questions": 20,
-    "seconds": 126.08124327659607,
+    "seconds": 126.08067393302917,
     "failed": false
   },
   {
@@ -530,7 +530,7 @@
       "oral_hydration"
     ],
     "questions": 19,
-    "seconds": 127.01362156867981,
+    "seconds": 136.67919516563416,
     "failed": false
   },
   {
@@ -540,7 +540,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 9.67209005355835,
+    "seconds": 9.660728216171265,
     "failed": false
   },
   {
@@ -555,7 +555,7 @@
       "outpatient_followup"
     ],
     "questions": 19,
-    "seconds": 9.663893461227417,
+    "seconds": 9.665573596954346,
     "failed": false
   },
   {
@@ -570,7 +570,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 136.67503929138184,
+    "seconds": 136.6784384250641,
     "failed": false
   },
   {
@@ -585,7 +585,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 85.1248869895935,
+    "seconds": 85.1192946434021,
     "failed": false
   },
   {
@@ -613,7 +613,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 71.95590949058533,
+    "seconds": 71.95447039604187,
     "failed": false
   },
   {
@@ -628,7 +628,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 136.67751502990723,
+    "seconds": 136.67919516563416,
     "failed": false
   },
   {
@@ -654,10 +654,11 @@
     "actions": [
       "blood_count",
       "antipyretic",
-      "outpatient_followup"
+      "outpatient_followup",
+      "warning_signs_guidance"
     ],
-    "questions": 23,
-    "seconds": 90.25901675224304,
+    "questions": 19,
+    "seconds": 183.1402838230133,
     "failed": false
   },
   {
@@ -667,7 +668,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 10.328068494796753,
+    "seconds": 10.337244272232056,
     "failed": false
   },
   {
@@ -680,8 +681,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 10.359622716903687,
+    "questions": 19,
+    "seconds": 10.342447996139526,
     "failed": false
   },
   {
@@ -694,8 +695,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 100.60299730300903,
+    "questions": 19,
+    "seconds": 183.1676149368286,
     "failed": false
   },
   {
@@ -705,11 +706,12 @@
     "risk_group": "group_b",
     "actions": [
       "blood_count",
-      "oral_hydration",
-      "observation"
+      "antipyretic",
+      "observation",
+      "oral_hydration"
     ],
-    "questions": 22,
-    "seconds": 89.00607633590698,
+    "questions": 18,
+    "seconds": 84.50862145423889,
     "failed": false
   },
   {
@@ -722,8 +724,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 89.57769346237183,
+    "questions": 13,
+    "seconds": 93.18647313117981,
     "failed": false
   },
   {
@@ -736,7 +738,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 75.19186925888062,
+    "seconds": 75.24514079093933,
     "failed": false
   },
   {
@@ -748,11 +750,12 @@
       "blood_count",
       "antipyretic",
       "outpatient_followup",
+      "warning_signs_guidance",
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 100.61863946914673,
+    "questions": 19,
+    "seconds": 183.1402838230133,
     "failed": false
   },
   {
@@ -776,10 +779,11 @@
     "risk_group": null,
     "actions": [
       "antipyretic",
-      "outpatient_followup"
+      "outpatient_followup",
+      "blood_count"
     ],
-    "questions": 27,
-    "seconds": 108.39895296096802,
+    "questions": 24,
+    "seconds": 79.5430793762207,
     "failed": false
   },
   {
@@ -789,7 +793,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 9.1114981174469,
+    "seconds": 9.164998054504395,
     "failed": false
   },
   {
@@ -802,8 +806,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 27,
-    "seconds": 9.12332034111023,
+    "questions": 24,
+    "seconds": 9.159051418304443,
     "failed": false
   },
   {
@@ -816,8 +820,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 27,
-    "seconds": 117.51836228370667,
+    "questions": 24,
+    "seconds": 79.59979486465454,
     "failed": false
   },
   {
@@ -826,12 +830,13 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
+      "observation",
+      "warning_signs_guidance",
       "blood_count",
-      "oral_hydration",
-      "observation"
+      "oral_hydration"
     ],
-    "questions": 25,
-    "seconds": 93.56047749519348,
+    "questions": 22,
+    "seconds": 93.99831032752991,
     "failed": false
   },
   {
@@ -844,8 +849,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 109.6494345664978,
+    "questions": 16,
+    "seconds": 102.56973671913147,
     "failed": false
   },
   {
@@ -858,7 +863,7 @@
       "outpatient_followup"
     ],
     "questions": 8,
-    "seconds": 70.55330228805542,
+    "seconds": 70.65298914909363,
     "failed": false
   },
   {
@@ -873,8 +878,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 27,
-    "seconds": 117.52227330207825,
+    "questions": 24,
+    "seconds": 79.5430793762207,
     "failed": false
   },
   {
@@ -902,11 +907,10 @@
     "actions": [
       "blood_count",
       "antipyretic",
-      "outpatient_followup",
-      "warning_signs_guidance"
+      "outpatient_followup"
     ],
-    "questions": 18,
-    "seconds": 107.56189060211182,
+    "questions": 15,
+    "seconds": 102.08745551109314,
     "failed": false
   },
   {
@@ -916,7 +920,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 11.415006399154663,
+    "seconds": 11.436785221099854,
     "failed": false
   },
   {
@@ -929,8 +933,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 11.42734408378601,
+    "questions": 15,
+    "seconds": 11.441160678863525,
     "failed": false
   },
   {
@@ -943,8 +947,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 118.99399304389954,
+    "questions": 15,
+    "seconds": 102.09701299667358,
     "failed": false
   },
   {
@@ -953,12 +957,12 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
+      "observation",
       "blood_count",
-      "oral_hydration",
-      "observation"
+      "oral_hydration"
     ],
-    "questions": 21,
-    "seconds": 118.73773789405823,
+    "questions": 18,
+    "seconds": 87.34998178482056,
     "failed": false
   },
   {
@@ -971,8 +975,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 16,
-    "seconds": 112.65089130401611,
+    "questions": 13,
+    "seconds": 117.49866342544556,
     "failed": false
   },
   {
@@ -985,7 +989,7 @@
       "outpatient_followup"
     ],
     "questions": 2,
-    "seconds": 90.72083973884583,
+    "seconds": 90.7459807395935,
     "failed": false
   },
   {
@@ -997,12 +1001,11 @@
       "blood_count",
       "antipyretic",
       "outpatient_followup",
-      "warning_signs_guidance",
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 118.98923468589783,
+    "questions": 15,
+    "seconds": 102.08745551109314,
     "failed": false
   },
   {
@@ -1028,10 +1031,10 @@
       "volume_expansion",
       "antipyretic",
       "blood_count",
-      "outpatient_followup"
+      "warning_signs_guidance"
     ],
-    "questions": 23,
-    "seconds": 134.177907705307,
+    "questions": 19,
+    "seconds": 104.1795003414154,
     "failed": false
   },
   {
@@ -1041,7 +1044,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 10.705952882766724,
+    "seconds": 10.776085376739502,
     "failed": false
   },
   {
@@ -1054,8 +1057,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 10.70508861541748,
+    "questions": 19,
+    "seconds": 10.777770280838013,
     "failed": false
   },
   {
@@ -1068,8 +1071,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 144.87772250175476,
+    "questions": 19,
+    "seconds": 104.16529965400696,
     "failed": false
   },
   {
@@ -1079,11 +1082,11 @@
     "risk_group": "group_b",
     "actions": [
       "blood_count",
-      "oral_hydration",
-      "observation"
+      "observation",
+      "oral_hydration"
     ],
-    "questions": 25,
-    "seconds": 87.70883226394653,
+    "questions": 21,
+    "seconds": 76.69893527030945,
     "failed": false
   },
   {
@@ -1092,13 +1095,14 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
-      "antipyretic",
       "blood_count",
+      "warning_signs_guidance",
+      "antipyretic",
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 146.67889046669006,
+    "questions": 15,
+    "seconds": 116.7233054637909,
     "failed": false
   },
   {
@@ -1111,7 +1115,7 @@
       "outpatient_followup"
     ],
     "questions": 5,
-    "seconds": 59.82056260108948,
+    "seconds": 59.89069128036499,
     "failed": false
   },
   {
@@ -1123,12 +1127,12 @@
       "volume_expansion",
       "antipyretic",
       "blood_count",
-      "outpatient_followup",
+      "warning_signs_guidance",
       "oral_hydration",
       "observation"
     ],
-    "questions": 23,
-    "seconds": 144.8829963207245,
+    "questions": 19,
+    "seconds": 104.1795003414154,
     "failed": false
   },
   {
@@ -1153,10 +1157,11 @@
     "actions": [
       "blood_count",
       "antipyretic",
-      "outpatient_followup"
+      "outpatient_followup",
+      "warning_signs_guidance"
     ],
-    "questions": 17,
-    "seconds": 105.83277082443237,
+    "questions": 13,
+    "seconds": 90.17141914367676,
     "failed": false
   },
   {
@@ -1166,7 +1171,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 9.731725692749023,
+    "seconds": 9.782140731811523,
     "failed": false
   },
   {
@@ -1179,8 +1184,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 9.739579200744629,
+    "questions": 13,
+    "seconds": 9.74436640739441,
     "failed": false
   },
   {
@@ -1190,12 +1195,11 @@
     "risk_group": "group_b",
     "actions": [
       "blood_count",
-      "antipyretic",
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 115.56500744819641,
+    "questions": 13,
+    "seconds": 90.16504645347595,
     "failed": false
   },
   {
@@ -1205,11 +1209,12 @@
     "risk_group": "group_b",
     "actions": [
       "blood_count",
-      "oral_hydration",
-      "observation"
+      "antipyretic",
+      "observation",
+      "oral_hydration"
     ],
-    "questions": 22,
-    "seconds": 91.97170162200928,
+    "questions": 18,
+    "seconds": 88.55957841873169,
     "failed": false
   },
   {
@@ -1219,12 +1224,11 @@
     "risk_group": "group_b",
     "actions": [
       "blood_count",
-      "antipyretic",
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 93.21813154220581,
+    "questions": 13,
+    "seconds": 83.96419978141785,
     "failed": false
   },
   {
@@ -1237,7 +1241,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 58.71866965293884,
+    "seconds": 58.748993158340454,
     "failed": false
   },
   {
@@ -1249,11 +1253,12 @@
       "blood_count",
       "antipyretic",
       "outpatient_followup",
+      "warning_signs_guidance",
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 115.572350025177,
+    "questions": 13,
+    "seconds": 90.17141914367676,
     "failed": false
   },
   {
@@ -1277,10 +1282,11 @@
     "risk_group": null,
     "actions": [
       "antipyretic",
-      "outpatient_followup"
+      "outpatient_followup",
+      "warning_signs_guidance"
     ],
-    "questions": 19,
-    "seconds": 119.38417339324951,
+    "questions": 14,
+    "seconds": 81.2272162437439,
     "failed": false
   },
   {
@@ -1290,7 +1296,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 10.307481527328491,
+    "seconds": 10.328561305999756,
     "failed": false
   },
   {
@@ -1303,8 +1309,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 10.311515092849731,
+    "questions": 14,
+    "seconds": 10.33199954032898,
     "failed": false
   },
   {
@@ -1317,8 +1323,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 129.6947042942047,
+    "questions": 14,
+    "seconds": 81.23585057258606,
     "failed": false
   },
   {
@@ -1333,7 +1339,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 89.76543951034546,
+    "seconds": 89.82382678985596,
     "failed": false
   },
   {
@@ -1342,13 +1348,12 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
-      "antipyretic",
       "blood_count",
       "oral_hydration",
       "observation"
     ],
-    "questions": 16,
-    "seconds": 101.97937965393066,
+    "questions": 11,
+    "seconds": 60.05324411392212,
     "failed": false
   },
   {
@@ -1362,7 +1367,7 @@
       "warning_signs_guidance"
     ],
     "questions": 3,
-    "seconds": 81.53401207923889,
+    "seconds": 81.55735397338867,
     "failed": false
   },
   {
@@ -1373,12 +1378,13 @@
     "actions": [
       "antipyretic",
       "outpatient_followup",
+      "warning_signs_guidance",
       "blood_count",
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 129.69568848609924,
+    "questions": 14,
+    "seconds": 81.2272162437439,
     "failed": false
   },
   {
@@ -1403,10 +1409,11 @@
     "risk_group": null,
     "actions": [
       "antipyretic",
-      "outpatient_followup"
+      "outpatient_followup",
+      "warning_signs_guidance"
     ],
-    "questions": 19,
-    "seconds": 110.85668301582336,
+    "questions": 14,
+    "seconds": 78.4625153541565,
     "failed": false
   },
   {
@@ -1416,7 +1423,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 9.734262228012085,
+    "seconds": 9.777550458908081,
     "failed": false
   },
   {
@@ -1429,8 +1436,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 9.748862266540527,
+    "questions": 14,
+    "seconds": 9.781324625015259,
     "failed": false
   },
   {
@@ -1443,8 +1450,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 120.60165643692017,
+    "questions": 14,
+    "seconds": 78.48517489433289,
     "failed": false
   },
   {
@@ -1459,7 +1466,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 102.21063899993896,
+    "seconds": 102.24425649642944,
     "failed": false
   },
   {
@@ -1472,8 +1479,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 16,
-    "seconds": 101.47003650665283,
+    "questions": 11,
+    "seconds": 66.82661843299866,
     "failed": false
   },
   {
@@ -1487,7 +1494,7 @@
       "observation"
     ],
     "questions": 3,
-    "seconds": 90.88589429855347,
+    "seconds": 90.9333860874176,
     "failed": false
   },
   {
@@ -1498,12 +1505,13 @@
     "actions": [
       "antipyretic",
       "outpatient_followup",
+      "warning_signs_guidance",
       "blood_count",
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 120.60554528236389,
+    "questions": 14,
+    "seconds": 78.4625153541565,
     "failed": false
   },
   {
@@ -1529,11 +1537,10 @@
     "risk_group": null,
     "actions": [
       "antipyretic",
-      "warning_signs_guidance",
       "outpatient_followup"
     ],
-    "questions": 18,
-    "seconds": 82.84618330001831,
+    "questions": 13,
+    "seconds": 72.74084711074829,
     "failed": false
   },
   {
@@ -1543,7 +1550,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 11.25279450416565,
+    "seconds": 11.26540994644165,
     "failed": false
   },
   {
@@ -1556,8 +1563,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 11.243645429611206,
+    "questions": 13,
+    "seconds": 11.273250341415405,
     "failed": false
   },
   {
@@ -1570,8 +1577,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 94.0962278842926,
+    "questions": 13,
+    "seconds": 72.73693513870239,
     "failed": false
   },
   {
@@ -1586,7 +1593,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 90.26952314376831,
+    "seconds": 90.31766128540039,
     "failed": false
   },
   {
@@ -1599,8 +1606,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 16,
-    "seconds": 86.56998085975647,
+    "questions": 11,
+    "seconds": 93.11026048660278,
     "failed": false
   },
   {
@@ -1614,7 +1621,7 @@
       "warning_signs_guidance"
     ],
     "questions": 2,
-    "seconds": 79.46845269203186,
+    "seconds": 79.49937653541565,
     "failed": false
   },
   {
@@ -1624,14 +1631,13 @@
     "risk_group": "group_b",
     "actions": [
       "antipyretic",
-      "warning_signs_guidance",
       "outpatient_followup",
       "blood_count",
       "oral_hydration",
       "observation"
     ],
-    "questions": 18,
-    "seconds": 94.08982872962952,
+    "questions": 13,
+    "seconds": 72.74084711074829,
     "failed": false
   },
   {
@@ -1656,12 +1662,13 @@
     "diagnosis": "dengue",
     "risk_group": null,
     "actions": [
-      "warning_signs_guidance",
+      "antipyretic",
       "observation",
-      "antipyretic"
+      "outpatient_followup",
+      "blood_count"
     ],
-    "questions": 17,
-    "seconds": 135.5428431034088,
+    "questions": 12,
+    "seconds": 109.80150723457336,
     "failed": false
   },
   {
@@ -1671,7 +1678,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 10.377010822296143,
+    "seconds": 10.397043704986572,
     "failed": false
   },
   {
@@ -1684,8 +1691,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 10.377382516860962,
+    "questions": 12,
+    "seconds": 10.407828569412231,
     "failed": false
   },
   {
@@ -1698,8 +1705,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 17,
-    "seconds": 145.91261100769043,
+    "questions": 12,
+    "seconds": 109.79915976524353,
     "failed": false
   },
   {
@@ -1714,7 +1721,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 91.4319372177124,
+    "seconds": 91.50898814201355,
     "failed": false
   },
   {
@@ -1723,13 +1730,12 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
-      "antipyretic",
-      "observation",
       "blood_count",
-      "oral_hydration"
+      "oral_hydration",
+      "observation"
     ],
-    "questions": 16,
-    "seconds": 111.74413013458252,
+    "questions": 11,
+    "seconds": 93.29601788520813,
     "failed": false
   },
   {
@@ -1744,7 +1750,7 @@
       "blood_count"
     ],
     "questions": 1,
-    "seconds": 88.14507412910461,
+    "seconds": 88.1619644165039,
     "failed": false
   },
   {
@@ -1753,14 +1759,14 @@
     "diagnosis": "dengue",
     "risk_group": "group_b",
     "actions": [
-      "warning_signs_guidance",
-      "observation",
       "antipyretic",
+      "observation",
+      "outpatient_followup",
       "blood_count",
       "oral_hydration"
     ],
-    "questions": 17,
-    "seconds": 145.92022562026978,
+    "questions": 12,
+    "seconds": 109.80150723457336,
     "failed": false
   },
   {
@@ -1786,8 +1792,8 @@
       "antipyretic",
       "outpatient_followup"
     ],
-    "questions": 19,
-    "seconds": 110.40100073814392,
+    "questions": 14,
+    "seconds": 73.91557741165161,
     "failed": false
   },
   {
@@ -1797,7 +1803,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 10.792379140853882,
+    "seconds": 10.837153673171997,
     "failed": false
   },
   {
@@ -1810,8 +1816,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 10.80069637298584,
+    "questions": 14,
+    "seconds": 10.834998607635498,
     "failed": false
   },
   {
@@ -1824,8 +1830,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 121.19982385635376,
+    "questions": 14,
+    "seconds": 73.92910718917847,
     "failed": false
   },
   {
@@ -1840,7 +1846,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 88.97398924827576,
+    "seconds": 89.02770161628723,
     "failed": false
   },
   {
@@ -1853,8 +1859,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 16,
-    "seconds": 73.71955585479736,
+    "questions": 11,
+    "seconds": 62.07158184051514,
     "failed": false
   },
   {
@@ -1867,7 +1873,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 65.13856101036072,
+    "seconds": 65.16735363006592,
     "failed": false
   },
   {
@@ -1882,8 +1888,8 @@
       "oral_hydration",
       "observation"
     ],
-    "questions": 19,
-    "seconds": 121.20169711112976,
+    "questions": 14,
+    "seconds": 73.91557741165161,
     "failed": false
   },
   {
@@ -1911,7 +1917,7 @@
       "outpatient_followup"
     ],
     "questions": 11,
-    "seconds": 113.87685894966125,
+    "seconds": 123.77257776260376,
     "failed": false
   },
   {
@@ -1921,7 +1927,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 9.865958213806152,
+    "seconds": 9.942501783370972,
     "failed": false
   },
   {
@@ -1935,7 +1941,7 @@
       "hospital_admission"
     ],
     "questions": 11,
-    "seconds": 9.87246298789978,
+    "seconds": 9.895718812942505,
     "failed": false
   },
   {
@@ -1950,7 +1956,7 @@
       "hospital_admission"
     ],
     "questions": 11,
-    "seconds": 123.73858714103699,
+    "seconds": 123.79466915130615,
     "failed": false
   },
   {
@@ -1964,7 +1970,7 @@
       "hospital_admission"
     ],
     "questions": 14,
-    "seconds": 55.80134677886963,
+    "seconds": 55.8411386013031,
     "failed": false
   },
   {
@@ -1992,7 +1998,7 @@
       "outpatient_followup"
     ],
     "questions": 4,
-    "seconds": 73.908371925354,
+    "seconds": 73.95547795295715,
     "failed": false
   },
   {
@@ -2008,7 +2014,7 @@
       "hospital_admission"
     ],
     "questions": 11,
-    "seconds": 123.74932193756104,
+    "seconds": 123.77257776260376,
     "failed": false
   },
   {
@@ -2036,7 +2042,7 @@
       "outpatient_followup"
     ],
     "questions": 13,
-    "seconds": 91.16951704025269,
+    "seconds": 103.8336033821106,
     "failed": false
   },
   {
@@ -2046,7 +2052,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 12.633081436157227,
+    "seconds": 12.678998470306396,
     "failed": false
   },
   {
@@ -2060,7 +2066,7 @@
       "hospital_admission"
     ],
     "questions": 13,
-    "seconds": 12.619722843170166,
+    "seconds": 12.66408634185791,
     "failed": false
   },
   {
@@ -2075,7 +2081,7 @@
       "hospital_admission"
     ],
     "questions": 13,
-    "seconds": 103.7900230884552,
+    "seconds": 103.81814217567444,
     "failed": false
   },
   {
@@ -2089,7 +2095,7 @@
       "hospital_admission"
     ],
     "questions": 13,
-    "seconds": 59.246105432510376,
+    "seconds": 59.24530792236328,
     "failed": false
   },
   {
@@ -2117,7 +2123,7 @@
       "warning_signs_guidance"
     ],
     "questions": 7,
-    "seconds": 115.10838317871094,
+    "seconds": 115.16288590431213,
     "failed": false
   },
   {
@@ -2134,7 +2140,7 @@
       "hospital_admission"
     ],
     "questions": 13,
-    "seconds": 103.78923988342285,
+    "seconds": 103.8336033821106,
     "failed": false
   },
   {
@@ -2162,7 +2168,7 @@
       "blood_count"
     ],
     "questions": 17,
-    "seconds": 99.61496353149414,
+    "seconds": 110.03318166732788,
     "failed": false
   },
   {
@@ -2172,7 +2178,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 10.394905090332031,
+    "seconds": 10.419159412384033,
     "failed": false
   },
   {
@@ -2186,7 +2192,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 10.395453929901123,
+    "seconds": 10.41821813583374,
     "failed": false
   },
   {
@@ -2200,7 +2206,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 110.01695466041565,
+    "seconds": 110.03760027885437,
     "failed": false
   },
   {
@@ -2215,7 +2221,7 @@
       "hospital_admission"
     ],
     "questions": 20,
-    "seconds": 76.73571014404297,
+    "seconds": 76.76918387413025,
     "failed": false
   },
   {
@@ -2229,7 +2235,7 @@
       "hospital_admission"
     ],
     "questions": 14,
-    "seconds": 86.00008344650269,
+    "seconds": 85.99807810783386,
     "failed": false
   },
   {
@@ -2243,7 +2249,7 @@
       "warning_signs_guidance"
     ],
     "questions": 3,
-    "seconds": 69.76241970062256,
+    "seconds": 69.76939368247986,
     "failed": false
   },
   {
@@ -2259,7 +2265,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 110.01041746139526,
+    "seconds": 110.03318166732788,
     "failed": false
   },
   {
@@ -2289,7 +2295,7 @@
       "blood_count"
     ],
     "questions": 16,
-    "seconds": 94.60673093795776,
+    "seconds": 107.93405199050903,
     "failed": false
   },
   {
@@ -2299,7 +2305,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 13.25530743598938,
+    "seconds": 13.330092191696167,
     "failed": false
   },
   {
@@ -2313,7 +2319,7 @@
       "hospital_admission"
     ],
     "questions": 16,
-    "seconds": 13.250666618347168,
+    "seconds": 13.32732105255127,
     "failed": false
   },
   {
@@ -2327,7 +2333,7 @@
       "hospital_admission"
     ],
     "questions": 16,
-    "seconds": 107.85526823997498,
+    "seconds": 107.93608260154724,
     "failed": false
   },
   {
@@ -2342,7 +2348,7 @@
       "hospital_admission"
     ],
     "questions": 13,
-    "seconds": 80.72579431533813,
+    "seconds": 80.75065541267395,
     "failed": false
   },
   {
@@ -2356,7 +2362,7 @@
       "hospital_admission"
     ],
     "questions": 8,
-    "seconds": 97.6212055683136,
+    "seconds": 97.61920142173767,
     "failed": false
   },
   {
@@ -2370,7 +2376,7 @@
       "observation"
     ],
     "questions": 8,
-    "seconds": 92.4890604019165,
+    "seconds": 92.55452299118042,
     "failed": false
   },
   {
@@ -2387,7 +2393,7 @@
       "hospital_admission"
     ],
     "questions": 16,
-    "seconds": 107.85739755630493,
+    "seconds": 107.93405199050903,
     "failed": false
   },
   {
@@ -2414,7 +2420,7 @@
       "outpatient_followup"
     ],
     "questions": 17,
-    "seconds": 115.24027442932129,
+    "seconds": 123.89077138900757,
     "failed": false
   },
   {
@@ -2424,7 +2430,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 8.57285737991333,
+    "seconds": 8.639984130859375,
     "failed": false
   },
   {
@@ -2438,7 +2444,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 8.591962099075317,
+    "seconds": 8.65049695968628,
     "failed": false
   },
   {
@@ -2452,7 +2458,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 123.8326153755188,
+    "seconds": 123.90779376029968,
     "failed": false
   },
   {
@@ -2466,7 +2472,7 @@
       "hospital_admission"
     ],
     "questions": 19,
-    "seconds": 78.01808404922485,
+    "seconds": 78.07219743728638,
     "failed": false
   },
   {
@@ -2493,7 +2499,7 @@
       "outpatient_followup"
     ],
     "questions": 4,
-    "seconds": 65.37998747825623,
+    "seconds": 65.4347140789032,
     "failed": false
   },
   {
@@ -2509,7 +2515,7 @@
       "hospital_admission"
     ],
     "questions": 17,
-    "seconds": 123.8322365283966,
+    "seconds": 123.89077138900757,
     "failed": false
   },
   {
@@ -2539,7 +2545,7 @@
       "observation"
     ],
     "questions": 11,
-    "seconds": 139.17536234855652,
+    "seconds": 152.12709641456604,
     "failed": false
   },
   {
@@ -2549,7 +2555,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 12.835434675216675,
+    "seconds": 12.861276149749756,
     "failed": false
   },
   {
@@ -2562,7 +2568,7 @@
       "icu_transfer"
     ],
     "questions": 11,
-    "seconds": 12.851839065551758,
+    "seconds": 12.951734066009521,
     "failed": false
   },
   {
@@ -2575,7 +2581,7 @@
       "icu_transfer"
     ],
     "questions": 11,
-    "seconds": 152.04197812080383,
+    "seconds": 152.095276594162,
     "failed": false
   },
   {
@@ -2588,7 +2594,7 @@
       "icu_transfer"
     ],
     "questions": 12,
-    "seconds": 102.80714297294617,
+    "seconds": 102.85086369514465,
     "failed": false
   },
   {
@@ -2614,7 +2620,7 @@
       "outpatient_followup"
     ],
     "questions": 8,
-    "seconds": 117.71825408935547,
+    "seconds": 117.7869861125946,
     "failed": false
   },
   {
@@ -2630,7 +2636,7 @@
       "observation"
     ],
     "questions": 11,
-    "seconds": 152.02720141410828,
+    "seconds": 152.12709641456604,
     "failed": false
   },
   {
@@ -2661,7 +2667,7 @@
       "observation"
     ],
     "questions": 5,
-    "seconds": 124.55271291732788,
+    "seconds": 137.1100423336029,
     "failed": false
   },
   {
@@ -2671,7 +2677,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 12.532886505126953,
+    "seconds": 12.54188585281372,
     "failed": false
   },
   {
@@ -2684,7 +2690,7 @@
       "icu_transfer"
     ],
     "questions": 5,
-    "seconds": 12.533324241638184,
+    "seconds": 12.557329416275024,
     "failed": false
   },
   {
@@ -2697,7 +2703,7 @@
       "icu_transfer"
     ],
     "questions": 5,
-    "seconds": 137.08683228492737,
+    "seconds": 137.11682081222534,
     "failed": false
   },
   {
@@ -2710,7 +2716,7 @@
       "icu_transfer"
     ],
     "questions": 8,
-    "seconds": 76.30682373046875,
+    "seconds": 76.34772896766663,
     "failed": false
   },
   {
@@ -2725,7 +2731,7 @@
       "blood_count"
     ],
     "questions": 2,
-    "seconds": 105.08020114898682,
+    "seconds": 105.08185315132141,
     "failed": false
   },
   {
@@ -2738,7 +2744,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 77.24692130088806,
+    "seconds": 77.25633001327515,
     "failed": false
   },
   {
@@ -2754,7 +2760,7 @@
       "observation"
     ],
     "questions": 5,
-    "seconds": 137.08603715896606,
+    "seconds": 137.1100423336029,
     "failed": false
   },
   {
@@ -2783,7 +2789,7 @@
       "observation"
     ],
     "questions": 3,
-    "seconds": 99.68441390991211,
+    "seconds": 110.85536122322083,
     "failed": false
   },
   {
@@ -2793,7 +2799,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 11.156450986862183,
+    "seconds": 11.201692342758179,
     "failed": false
   },
   {
@@ -2806,7 +2812,7 @@
       "icu_transfer"
     ],
     "questions": 3,
-    "seconds": 11.166590929031372,
+    "seconds": 11.170947313308716,
     "failed": false
   },
   {
@@ -2819,7 +2825,7 @@
       "volume_expansion"
     ],
     "questions": 3,
-    "seconds": 110.83885097503662,
+    "seconds": 110.85956120491028,
     "failed": false
   },
   {
@@ -2832,7 +2838,7 @@
       "icu_transfer"
     ],
     "questions": 7,
-    "seconds": 59.11483287811279,
+    "seconds": 59.131081104278564,
     "failed": false
   },
   {
@@ -2845,7 +2851,7 @@
       "volume_expansion"
     ],
     "questions": 2,
-    "seconds": 74.96330213546753,
+    "seconds": 74.96129775047302,
     "failed": false
   },
   {
@@ -2858,7 +2864,7 @@
       "outpatient_followup"
     ],
     "questions": 2,
-    "seconds": 65.62078666687012,
+    "seconds": 65.6424069404602,
     "failed": false
   },
   {
@@ -2873,7 +2879,7 @@
       "volume_expansion"
     ],
     "questions": 3,
-    "seconds": 110.85100483894348,
+    "seconds": 110.85536122322083,
     "failed": false
   },
   {
@@ -2905,7 +2911,7 @@
       "warning_signs_guidance"
     ],
     "questions": 5,
-    "seconds": 112.26811575889587,
+    "seconds": 122.68448448181152,
     "failed": false
   },
   {
@@ -2915,7 +2921,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 10.37680721282959,
+    "seconds": 10.424721956253052,
     "failed": false
   },
   {
@@ -2928,7 +2934,7 @@
       "icu_transfer"
     ],
     "questions": 5,
-    "seconds": 10.38147258758545,
+    "seconds": 10.41636872291565,
     "failed": false
   },
   {
@@ -2943,7 +2949,7 @@
       "warning_signs_guidance"
     ],
     "questions": 5,
-    "seconds": 122.64663934707642,
+    "seconds": 122.6759614944458,
     "failed": false
   },
   {
@@ -2958,7 +2964,7 @@
       "warning_signs_guidance"
     ],
     "questions": 7,
-    "seconds": 71.88772130012512,
+    "seconds": 71.91415476799011,
     "failed": false
   },
   {
@@ -2984,7 +2990,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 81.26102709770203,
+    "seconds": 81.29802083969116,
     "failed": false
   },
   {
@@ -3000,7 +3006,7 @@
       "warning_signs_guidance"
     ],
     "questions": 5,
-    "seconds": 122.64958834648132,
+    "seconds": 122.68448448181152,
     "failed": false
   },
   {
@@ -3030,7 +3036,7 @@
       "outpatient_followup"
     ],
     "questions": 9,
-    "seconds": 105.01099753379822,
+    "seconds": 118.46517848968506,
     "failed": false
   },
   {
@@ -3040,7 +3046,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 13.367633581161499,
+    "seconds": 13.406201601028442,
     "failed": false
   },
   {
@@ -3053,7 +3059,7 @@
       "icu_transfer"
     ],
     "questions": 9,
-    "seconds": 13.369140386581421,
+    "seconds": 13.45418095588684,
     "failed": false
   },
   {
@@ -3066,7 +3072,7 @@
       "icu_transfer"
     ],
     "questions": 9,
-    "seconds": 118.38378143310547,
+    "seconds": 118.46589970588684,
     "failed": false
   },
   {
@@ -3079,7 +3085,7 @@
       "icu_transfer"
     ],
     "questions": 13,
-    "seconds": 117.45140981674194,
+    "seconds": 117.54247045516968,
     "failed": false
   },
   {
@@ -3105,7 +3111,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 93.6453766822815,
+    "seconds": 93.73140859603882,
     "failed": false
   },
   {
@@ -3121,7 +3127,7 @@
       "outpatient_followup"
     ],
     "questions": 9,
-    "seconds": 118.38013792037964,
+    "seconds": 118.46517848968506,
     "failed": false
   },
   {
@@ -3148,7 +3154,7 @@
       "warning_signs_guidance"
     ],
     "questions": 3,
-    "seconds": 86.73097229003906,
+    "seconds": 97.31484699249268,
     "failed": false
   },
   {
@@ -3158,7 +3164,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 5,
-    "seconds": 10.59730076789856,
+    "seconds": 10.674471616744995,
     "failed": false
   },
   {
@@ -3168,7 +3174,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 10.57504916191101,
+    "seconds": 10.583874702453613,
     "failed": false
   },
   {
@@ -3181,7 +3187,7 @@
       "warning_signs_guidance"
     ],
     "questions": 3,
-    "seconds": 97.30439949035645,
+    "seconds": 97.3165500164032,
     "failed": false
   },
   {
@@ -3194,7 +3200,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 57.78613042831421,
+    "seconds": 57.804682970047,
     "failed": false
   },
   {
@@ -3221,7 +3227,7 @@
       "antipyretic"
     ],
     "questions": 6,
-    "seconds": 74.78477263450623,
+    "seconds": 74.80554127693176,
     "failed": false
   },
   {
@@ -3234,7 +3240,7 @@
       "warning_signs_guidance"
     ],
     "questions": 3,
-    "seconds": 97.30602145195007,
+    "seconds": 97.31484699249268,
     "failed": false
   },
   {
@@ -3261,7 +3267,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 87.03948092460632,
+    "seconds": 95.33485412597656,
     "failed": false
   },
   {
@@ -3271,7 +3277,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 8.272524356842041,
+    "seconds": 8.301051139831543,
     "failed": false
   },
   {
@@ -3281,7 +3287,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.253684043884277,
+    "seconds": 8.29537320137024,
     "failed": false
   },
   {
@@ -3294,7 +3300,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 95.30337643623352,
+    "seconds": 95.33454656600952,
     "failed": false
   },
   {
@@ -3307,7 +3313,7 @@
       "antipyretic"
     ],
     "questions": 8,
-    "seconds": 65.43201231956482,
+    "seconds": 65.43815755844116,
     "failed": false
   },
   {
@@ -3330,7 +3336,7 @@
       "outpatient_followup"
     ],
     "questions": 5,
-    "seconds": 83.21550703048706,
+    "seconds": 83.25101470947266,
     "failed": false
   },
   {
@@ -3343,7 +3349,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 95.2931649684906,
+    "seconds": 95.33485412597656,
     "failed": false
   },
   {
@@ -3370,7 +3376,7 @@
       "outpatient_followup"
     ],
     "questions": 25,
-    "seconds": 131.71223139762878,
+    "seconds": 141.06653833389282,
     "failed": false
   },
   {
@@ -3380,7 +3386,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 9.29638147354126,
+    "seconds": 9.349608659744263,
     "failed": false
   },
   {
@@ -3395,7 +3401,7 @@
       "outpatient_followup"
     ],
     "questions": 25,
-    "seconds": 9.296616554260254,
+    "seconds": 9.354306936264038,
     "failed": false
   },
   {
@@ -3410,7 +3416,7 @@
       "warning_signs_guidance"
     ],
     "questions": 25,
-    "seconds": 141.00221014022827,
+    "seconds": 141.0543065071106,
     "failed": false
   },
   {
@@ -3425,7 +3431,7 @@
       "warning_signs_guidance"
     ],
     "questions": 26,
-    "seconds": 82.65289545059204,
+    "seconds": 82.74402618408203,
     "failed": false
   },
   {
@@ -3454,7 +3460,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 89.61059546470642,
+    "seconds": 89.71527576446533,
     "failed": false
   },
   {
@@ -3469,7 +3475,7 @@
       "warning_signs_guidance"
     ],
     "questions": 25,
-    "seconds": 141.00884795188904,
+    "seconds": 141.06653833389282,
     "failed": false
   },
   {
@@ -3495,7 +3501,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 80.42502284049988,
+    "seconds": 89.28922080993652,
     "failed": false
   },
   {
@@ -3505,7 +3511,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 8.866037368774414,
+    "seconds": 8.912592887878418,
     "failed": false
   },
   {
@@ -3515,7 +3521,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 8.853785753250122,
+    "seconds": 8.864197969436646,
     "failed": false
   },
   {
@@ -3527,7 +3533,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 89.27842545509338,
+    "seconds": 89.28214740753174,
     "failed": false
   },
   {
@@ -3537,7 +3543,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 44.526287317276,
+    "seconds": 44.52389121055603,
     "failed": false
   },
   {
@@ -3565,7 +3571,7 @@
       "antipyretic"
     ],
     "questions": 4,
-    "seconds": 81.43788576126099,
+    "seconds": 81.44034790992737,
     "failed": false
   },
   {
@@ -3577,7 +3583,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 89.27880859375,
+    "seconds": 89.28922080993652,
     "failed": false
   },
   {
@@ -3606,7 +3612,7 @@
       "blood_count"
     ],
     "questions": 23,
-    "seconds": 138.77989220619202,
+    "seconds": 148.99152541160583,
     "failed": false
   },
   {
@@ -3616,7 +3622,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 10.115338563919067,
+    "seconds": 10.148873567581177,
     "failed": false
   },
   {
@@ -3631,7 +3637,7 @@
       "outpatient_followup"
     ],
     "questions": 23,
-    "seconds": 10.137265682220459,
+    "seconds": 10.211633205413818,
     "failed": false
   },
   {
@@ -3647,7 +3653,7 @@
       "warning_signs_guidance"
     ],
     "questions": 23,
-    "seconds": 148.91433477401733,
+    "seconds": 148.95507335662842,
     "failed": false
   },
   {
@@ -3662,7 +3668,7 @@
       "warning_signs_guidance"
     ],
     "questions": 26,
-    "seconds": 88.52029347419739,
+    "seconds": 88.5718686580658,
     "failed": false
   },
   {
@@ -3690,7 +3696,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 89.31215524673462,
+    "seconds": 89.35952925682068,
     "failed": false
   },
   {
@@ -3706,7 +3712,7 @@
       "warning_signs_guidance"
     ],
     "questions": 23,
-    "seconds": 148.91715788841248,
+    "seconds": 148.99152541160583,
     "failed": false
   },
   {
@@ -3732,7 +3738,7 @@
       "outpatient_followup"
     ],
     "questions": 21,
-    "seconds": 99.30430436134338,
+    "seconds": 110.68572854995728,
     "failed": false
   },
   {
@@ -3742,7 +3748,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 11.355993509292603,
+    "seconds": 11.358352422714233,
     "failed": false
   },
   {
@@ -3757,7 +3763,7 @@
       "outpatient_followup"
     ],
     "questions": 21,
-    "seconds": 11.359423875808716,
+    "seconds": 11.381424188613892,
     "failed": false
   },
   {
@@ -3772,7 +3778,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 110.66456818580627,
+    "seconds": 110.67425394058228,
     "failed": false
   },
   {
@@ -3787,7 +3793,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 82.2021598815918,
+    "seconds": 82.2133584022522,
     "failed": false
   },
   {
@@ -3815,7 +3821,7 @@
       "outpatient_followup"
     ],
     "questions": 5,
-    "seconds": 82.18907976150513,
+    "seconds": 82.21294283866882,
     "failed": false
   },
   {
@@ -3830,7 +3836,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 110.6637282371521,
+    "seconds": 110.68572854995728,
     "failed": false
   },
   {
@@ -3858,7 +3864,7 @@
       "warning_signs_guidance"
     ],
     "questions": 2,
-    "seconds": 98.53401279449463,
+    "seconds": 107.23890161514282,
     "failed": false
   },
   {
@@ -3868,7 +3874,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 8.7006676197052,
+    "seconds": 8.729053020477295,
     "failed": false
   },
   {
@@ -3878,7 +3884,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 8.7006676197052,
+    "seconds": 8.704888820648193,
     "failed": false
   },
   {
@@ -3892,7 +3898,7 @@
       "warning_signs_guidance"
     ],
     "questions": 2,
-    "seconds": 107.25207495689392,
+    "seconds": 107.26219749450684,
     "failed": false
   },
   {
@@ -3907,7 +3913,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 77.92042589187622,
+    "seconds": 77.96230983734131,
     "failed": false
   },
   {
@@ -3922,7 +3928,7 @@
       "outpatient_followup"
     ],
     "questions": 20,
-    "seconds": 117.68231558799744,
+    "seconds": 117.68160796165466,
     "failed": false
   },
   {
@@ -3935,7 +3941,7 @@
       "outpatient_followup"
     ],
     "questions": 2,
-    "seconds": 124.92020726203918,
+    "seconds": 124.92245149612427,
     "failed": false
   },
   {
@@ -3949,7 +3955,7 @@
       "warning_signs_guidance"
     ],
     "questions": 2,
-    "seconds": 107.23468041419983,
+    "seconds": 107.23890161514282,
     "failed": false
   },
   {
@@ -3977,7 +3983,7 @@
       "blood_count"
     ],
     "questions": 2,
-    "seconds": 100.94379830360413,
+    "seconds": 112.39781093597412,
     "failed": false
   },
   {
@@ -3987,7 +3993,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 0,
-    "seconds": 11.455242156982422,
+    "seconds": 11.46714472770691,
     "failed": false
   },
   {
@@ -4012,7 +4018,7 @@
       "blood_count"
     ],
     "questions": 2,
-    "seconds": 112.39983248710632,
+    "seconds": 112.39781093597412,
     "failed": false
   },
   {
@@ -4027,7 +4033,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 88.03508734703064,
+    "seconds": 88.09133076667786,
     "failed": false
   },
   {
@@ -4059,7 +4065,7 @@
       "antipyretic"
     ],
     "questions": 2,
-    "seconds": 87.42894697189331,
+    "seconds": 87.41333436965942,
     "failed": false
   },
   {
@@ -4101,7 +4107,7 @@
       "outpatient_followup"
     ],
     "questions": 21,
-    "seconds": 100.62588858604431,
+    "seconds": 112.15389204025269,
     "failed": false
   },
   {
@@ -4111,7 +4117,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 11.484133958816528,
+    "seconds": 11.516160249710083,
     "failed": false
   },
   {
@@ -4126,7 +4132,7 @@
       "outpatient_followup"
     ],
     "questions": 21,
-    "seconds": 11.499396324157715,
+    "seconds": 11.528003454208374,
     "failed": false
   },
   {
@@ -4141,7 +4147,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 112.11790466308594,
+    "seconds": 112.15657687187195,
     "failed": false
   },
   {
@@ -4156,7 +4162,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 74.60969924926758,
+    "seconds": 74.62378668785095,
     "failed": false
   },
   {
@@ -4171,7 +4177,7 @@
       "oral_hydration"
     ],
     "questions": 16,
-    "seconds": 93.88602805137634,
+    "seconds": 93.88803243637085,
     "failed": false
   },
   {
@@ -4184,7 +4190,7 @@
       "outpatient_followup"
     ],
     "questions": 5,
-    "seconds": 73.0392279624939,
+    "seconds": 73.04506945610046,
     "failed": false
   },
   {
@@ -4199,7 +4205,7 @@
       "warning_signs_guidance"
     ],
     "questions": 21,
-    "seconds": 112.12528491020203,
+    "seconds": 112.15389204025269,
     "failed": false
   },
   {
@@ -4227,7 +4233,7 @@
       "blood_count"
     ],
     "questions": 17,
-    "seconds": 108.07737898826599,
+    "seconds": 118.99210786819458,
     "failed": false
   },
   {
@@ -4237,7 +4243,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 1,
-    "seconds": 10.922268629074097,
+    "seconds": 10.912731170654297,
     "failed": false
   },
   {
@@ -4252,7 +4258,7 @@
       "outpatient_followup"
     ],
     "questions": 17,
-    "seconds": 10.912138223648071,
+    "seconds": 10.914728879928589,
     "failed": false
   },
   {
@@ -4268,7 +4274,7 @@
       "warning_signs_guidance"
     ],
     "questions": 17,
-    "seconds": 118.99961280822754,
+    "seconds": 118.99259686470032,
     "failed": false
   },
   {
@@ -4283,7 +4289,7 @@
       "warning_signs_guidance"
     ],
     "questions": 23,
-    "seconds": 75.2244770526886,
+    "seconds": 75.24559354782104,
     "failed": false
   },
   {
@@ -4299,7 +4305,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 117.61100387573242,
+    "seconds": 117.59512186050415,
     "failed": false
   },
   {
@@ -4313,7 +4319,7 @@
       "blood_count"
     ],
     "questions": 1,
-    "seconds": 79.73180484771729,
+    "seconds": 79.75569415092468,
     "failed": false
   },
   {
@@ -4329,7 +4335,7 @@
       "warning_signs_guidance"
     ],
     "questions": 17,
-    "seconds": 118.98951721191406,
+    "seconds": 118.99210786819458,
     "failed": false
   },
   {
@@ -4356,7 +4362,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 87.6710307598114,
+    "seconds": 95.85470461845398,
     "failed": false
   },
   {
@@ -4366,7 +4372,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.149757385253906,
+    "seconds": 8.180548429489136,
     "failed": false
   },
   {
@@ -4376,7 +4382,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 7,
-    "seconds": 8.159171104431152,
+    "seconds": 8.183673858642578,
     "failed": false
   },
   {
@@ -4389,7 +4395,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 95.8108184337616,
+    "seconds": 95.86912941932678,
     "failed": false
   },
   {
@@ -4402,7 +4408,7 @@
       "outpatient_followup"
     ],
     "questions": 11,
-    "seconds": 54.44184350967407,
+    "seconds": 54.50626754760742,
     "failed": false
   },
   {
@@ -4412,7 +4418,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 8,
-    "seconds": 67.93370580673218,
+    "seconds": 67.93287992477417,
     "failed": false
   },
   {
@@ -4425,7 +4431,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 58.969475507736206,
+    "seconds": 59.06244158744812,
     "failed": false
   },
   {
@@ -4438,7 +4444,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 95.83020186424255,
+    "seconds": 95.85470461845398,
     "failed": false
   },
   {
@@ -4465,7 +4471,7 @@
       "outpatient_followup"
     ],
     "questions": 19,
-    "seconds": 101.59286308288574,
+    "seconds": 111.73219394683838,
     "failed": false
   },
   {
@@ -4475,7 +4481,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 10.122164487838745,
+    "seconds": 10.128432512283325,
     "failed": false
   },
   {
@@ -4490,7 +4496,7 @@
       "outpatient_followup"
     ],
     "questions": 19,
-    "seconds": 10.118863582611084,
+    "seconds": 10.139330863952637,
     "failed": false
   },
   {
@@ -4505,7 +4511,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 111.71473550796509,
+    "seconds": 111.75902438163757,
     "failed": false
   },
   {
@@ -4520,7 +4526,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 75.14796757698059,
+    "seconds": 75.15217232704163,
     "failed": false
   },
   {
@@ -4548,7 +4554,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 61.78491520881653,
+    "seconds": 61.80864095687866,
     "failed": false
   },
   {
@@ -4563,7 +4569,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 111.71172666549683,
+    "seconds": 111.73219394683838,
     "failed": false
   },
   {
@@ -4590,7 +4596,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 80.47198486328125,
+    "seconds": 88.6536271572113,
     "failed": false
   },
   {
@@ -4600,7 +4606,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.12188196182251,
+    "seconds": 8.1939697265625,
     "failed": false
   },
   {
@@ -4610,7 +4616,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.108386039733887,
+    "seconds": 8.181642293930054,
     "failed": false
   },
   {
@@ -4623,7 +4629,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 88.60886764526367,
+    "seconds": 88.6199700832367,
     "failed": false
   },
   {
@@ -4635,7 +4641,7 @@
       "outpatient_followup"
     ],
     "questions": 10,
-    "seconds": 46.121094942092896,
+    "seconds": 46.14661264419556,
     "failed": false
   },
   {
@@ -4661,7 +4667,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 45.48172998428345,
+    "seconds": 45.518523931503296,
     "failed": false
   },
   {
@@ -4674,7 +4680,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 88.58037090301514,
+    "seconds": 88.6536271572113,
     "failed": false
   },
   {
@@ -4701,7 +4707,7 @@
       "outpatient_followup"
     ],
     "questions": 20,
-    "seconds": 94.0502622127533,
+    "seconds": 105.0053141117096,
     "failed": false
   },
   {
@@ -4711,7 +4717,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 3,
-    "seconds": 10.91545057296753,
+    "seconds": 10.93086838722229,
     "failed": false
   },
   {
@@ -4726,7 +4732,7 @@
       "outpatient_followup"
     ],
     "questions": 20,
-    "seconds": 10.926687717437744,
+    "seconds": 10.955051898956299,
     "failed": false
   },
   {
@@ -4741,7 +4747,7 @@
       "warning_signs_guidance"
     ],
     "questions": 20,
-    "seconds": 104.97653818130493,
+    "seconds": 105.02077746391296,
     "failed": false
   },
   {
@@ -4756,7 +4762,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 75.19666838645935,
+    "seconds": 75.25757908821106,
     "failed": false
   },
   {
@@ -4771,7 +4777,7 @@
       "warning_signs_guidance"
     ],
     "questions": 16,
-    "seconds": 81.38970732688904,
+    "seconds": 81.38266444206238,
     "failed": false
   },
   {
@@ -4785,7 +4791,7 @@
       "warning_signs_guidance"
     ],
     "questions": 4,
-    "seconds": 94.63020539283752,
+    "seconds": 94.67163252830505,
     "failed": false
   },
   {
@@ -4800,7 +4806,7 @@
       "warning_signs_guidance"
     ],
     "questions": 20,
-    "seconds": 104.97694993019104,
+    "seconds": 105.0053141117096,
     "failed": false
   },
   {
@@ -4827,7 +4833,7 @@
       "outpatient_followup"
     ],
     "questions": 10,
-    "seconds": 64.76383066177368,
+    "seconds": 78.1641526222229,
     "failed": false
   },
   {
@@ -4837,7 +4843,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 13.304648399353027,
+    "seconds": 13.324321508407593,
     "failed": false
   },
   {
@@ -4847,7 +4853,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 10,
-    "seconds": 13.33103322982788,
+    "seconds": 13.400321960449219,
     "failed": false
   },
   {
@@ -4860,7 +4866,7 @@
       "outpatient_followup"
     ],
     "questions": 10,
-    "seconds": 78.09287166595459,
+    "seconds": 78.18932056427002,
     "failed": false
   },
   {
@@ -4875,7 +4881,7 @@
       "warning_signs_guidance"
     ],
     "questions": 24,
-    "seconds": 75.55171632766724,
+    "seconds": 75.59821605682373,
     "failed": false
   },
   {
@@ -4904,7 +4910,7 @@
       "warning_signs_guidance"
     ],
     "questions": 9,
-    "seconds": 87.6525330543518,
+    "seconds": 87.74600291252136,
     "failed": false
   },
   {
@@ -4917,7 +4923,7 @@
       "outpatient_followup"
     ],
     "questions": 10,
-    "seconds": 78.09486389160156,
+    "seconds": 78.1641526222229,
     "failed": false
   },
   {
@@ -4944,7 +4950,7 @@
       "outpatient_followup"
     ],
     "questions": 13,
-    "seconds": 82.74319791793823,
+    "seconds": 91.36877298355103,
     "failed": false
   },
   {
@@ -4954,7 +4960,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.576051950454712,
+    "seconds": 8.631875991821289,
     "failed": false
   },
   {
@@ -4964,7 +4970,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 13,
-    "seconds": 8.566581964492798,
+    "seconds": 8.625575065612793,
     "failed": false
   },
   {
@@ -4974,7 +4980,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 13,
-    "seconds": 91.31679773330688,
+    "seconds": 91.37143135070801,
     "failed": false
   },
   {
@@ -4986,7 +4992,7 @@
       "outpatient_followup"
     ],
     "questions": 10,
-    "seconds": 43.88837242126465,
+    "seconds": 43.92477583885193,
     "failed": false
   },
   {
@@ -4996,7 +5002,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 9,
-    "seconds": 82.11578845977783,
+    "seconds": 82.11378502845764,
     "failed": false
   },
   {
@@ -5009,7 +5015,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 53.64958882331848,
+    "seconds": 53.74649524688721,
     "failed": false
   },
   {
@@ -5022,7 +5028,7 @@
       "outpatient_followup"
     ],
     "questions": 13,
-    "seconds": 91.30977988243103,
+    "seconds": 91.36877298355103,
     "failed": false
   },
   {
@@ -5050,7 +5056,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 87.38341546058655,
+    "seconds": 95.99656701087952,
     "failed": false
   },
   {
@@ -5060,7 +5066,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.549280405044556,
+    "seconds": 8.572472333908081,
     "failed": false
   },
   {
@@ -5070,7 +5076,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 7,
-    "seconds": 8.571517944335938,
+    "seconds": 8.613151550292969,
     "failed": false
   },
   {
@@ -5083,7 +5089,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 95.9394359588623,
+    "seconds": 96.00044870376587,
     "failed": false
   },
   {
@@ -5096,7 +5102,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 48.460105180740356,
+    "seconds": 48.54943919181824,
     "failed": false
   },
   {
@@ -5109,7 +5115,7 @@
       "outpatient_followup"
     ],
     "questions": 1,
-    "seconds": 53.86608147621155,
+    "seconds": 53.85963153839111,
     "failed": false
   },
   {
@@ -5122,7 +5128,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 79.41383004188538,
+    "seconds": 79.48321151733398,
     "failed": false
   },
   {
@@ -5135,7 +5141,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 95.95493340492249,
+    "seconds": 95.99656701087952,
     "failed": false
   },
   {
@@ -5163,7 +5169,7 @@
       "warning_signs_guidance"
     ],
     "questions": 6,
-    "seconds": 108.07685089111328,
+    "seconds": 116.33723425865173,
     "failed": false
   },
   {
@@ -5173,7 +5179,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.163353204727173,
+    "seconds": 8.230411767959595,
     "failed": false
   },
   {
@@ -5183,7 +5189,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.182636499404907,
+    "seconds": 8.260383367538452,
     "failed": false
   },
   {
@@ -5197,7 +5203,7 @@
       "warning_signs_guidance"
     ],
     "questions": 6,
-    "seconds": 116.25020217895508,
+    "seconds": 116.32107138633728,
     "failed": false
   },
   {
@@ -5210,7 +5216,7 @@
       "outpatient_followup"
     ],
     "questions": 11,
-    "seconds": 64.7530128955841,
+    "seconds": 64.82472825050354,
     "failed": false
   },
   {
@@ -5233,7 +5239,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 55.865517377853394,
+    "seconds": 55.93305063247681,
     "failed": false
   },
   {
@@ -5247,7 +5253,7 @@
       "warning_signs_guidance"
     ],
     "questions": 6,
-    "seconds": 116.25948739051819,
+    "seconds": 116.33723425865173,
     "failed": false
   },
   {
@@ -5275,7 +5281,7 @@
       "warning_signs_guidance"
     ],
     "questions": 7,
-    "seconds": 94.07727551460266,
+    "seconds": 102.5174469947815,
     "failed": false
   },
   {
@@ -5285,7 +5291,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 8.352210283279419,
+    "seconds": 8.444053888320923,
     "failed": false
   },
   {
@@ -5295,7 +5301,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 7,
-    "seconds": 8.357106685638428,
+    "seconds": 8.440171480178833,
     "failed": false
   },
   {
@@ -5309,7 +5315,7 @@
       "warning_signs_guidance"
     ],
     "questions": 7,
-    "seconds": 102.42549157142639,
+    "seconds": 102.52881455421448,
     "failed": false
   },
   {
@@ -5322,7 +5328,7 @@
       "outpatient_followup"
     ],
     "questions": 8,
-    "seconds": 56.95209336280823,
+    "seconds": 56.97829508781433,
     "failed": false
   },
   {
@@ -5336,7 +5342,7 @@
       "warning_signs_guidance"
     ],
     "questions": 8,
-    "seconds": 74.39901733398438,
+    "seconds": 74.40866327285767,
     "failed": false
   },
   {
@@ -5350,7 +5356,7 @@
       "warning_signs_guidance"
     ],
     "questions": 6,
-    "seconds": 67.06847023963928,
+    "seconds": 67.15545344352722,
     "failed": false
   },
   {
@@ -5364,7 +5370,7 @@
       "warning_signs_guidance"
     ],
     "questions": 7,
-    "seconds": 102.43438220024109,
+    "seconds": 102.5174469947815,
     "failed": false
   },
   {
@@ -5392,7 +5398,7 @@
       "outpatient_followup"
     ],
     "questions": 4,
-    "seconds": 108.72387742996216,
+    "seconds": 120.6524760723114,
     "failed": false
   },
   {
@@ -5402,7 +5408,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 11.925137042999268,
+    "seconds": 11.955244541168213,
     "failed": false
   },
   {
@@ -5412,7 +5418,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 4,
-    "seconds": 11.920758247375488,
+    "seconds": 11.928598642349243,
     "failed": false
   },
   {
@@ -5426,7 +5432,7 @@
       "outpatient_followup"
     ],
     "questions": 4,
-    "seconds": 120.63521981239319,
+    "seconds": 120.66353178024292,
     "failed": false
   },
   {
@@ -5438,7 +5444,7 @@
       "outpatient_followup"
     ],
     "questions": 8,
-    "seconds": 48.08077836036682,
+    "seconds": 48.13401246070862,
     "failed": false
   },
   {
@@ -5465,7 +5471,7 @@
       "warning_signs_guidance"
     ],
     "questions": 4,
-    "seconds": 88.73692655563354,
+    "seconds": 88.79638457298279,
     "failed": false
   },
   {
@@ -5479,7 +5485,7 @@
       "outpatient_followup"
     ],
     "questions": 4,
-    "seconds": 120.64463567733765,
+    "seconds": 120.6524760723114,
     "failed": false
   },
   {
@@ -5506,7 +5512,7 @@
       "outpatient_followup"
     ],
     "questions": 22,
-    "seconds": 120.96159052848816,
+    "seconds": 131.38543486595154,
     "failed": false
   },
   {
@@ -5516,7 +5522,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 10.329046487808228,
+    "seconds": 10.407172679901123,
     "failed": false
   },
   {
@@ -5531,7 +5537,7 @@
       "outpatient_followup"
     ],
     "questions": 22,
-    "seconds": 10.330073118209839,
+    "seconds": 10.423844337463379,
     "failed": false
   },
   {
@@ -5546,7 +5552,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 131.292742729187,
+    "seconds": 131.33649468421936,
     "failed": false
   },
   {
@@ -5561,7 +5567,7 @@
       "warning_signs_guidance"
     ],
     "questions": 26,
-    "seconds": 102.71605825424194,
+    "seconds": 102.78449082374573,
     "failed": false
   },
   {
@@ -5576,7 +5582,7 @@
       "warning_signs_guidance"
     ],
     "questions": 16,
-    "seconds": 79.2952356338501,
+    "seconds": 79.28577876091003,
     "failed": false
   },
   {
@@ -5589,7 +5595,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 76.25563764572144,
+    "seconds": 76.31058049201965,
     "failed": false
   },
   {
@@ -5604,7 +5610,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 131.291663646698,
+    "seconds": 131.38543486595154,
     "failed": false
   },
   {
@@ -5631,7 +5637,7 @@
       "outpatient_followup"
     ],
     "questions": 25,
-    "seconds": 104.04794931411743,
+    "seconds": 114.86340117454529,
     "failed": false
   },
   {
@@ -5641,7 +5647,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 10.7436363697052,
+    "seconds": 10.827571630477905,
     "failed": false
   },
   {
@@ -5656,7 +5662,7 @@
       "outpatient_followup"
     ],
     "questions": 25,
-    "seconds": 10.744385957717896,
+    "seconds": 10.815451860427856,
     "failed": false
   },
   {
@@ -5671,7 +5677,7 @@
       "warning_signs_guidance"
     ],
     "questions": 25,
-    "seconds": 114.7925443649292,
+    "seconds": 114.79971933364868,
     "failed": false
   },
   {
@@ -5686,7 +5692,7 @@
       "warning_signs_guidance"
     ],
     "questions": 27,
-    "seconds": 95.01257967948914,
+    "seconds": 95.01009035110474,
     "failed": false
   },
   {
@@ -5701,7 +5707,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 77.64169883728027,
+    "seconds": 77.64370274543762,
     "failed": false
   },
   {
@@ -5713,7 +5719,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 57.007349252700806,
+    "seconds": 57.01811957359314,
     "failed": false
   },
   {
@@ -5728,7 +5734,7 @@
       "warning_signs_guidance"
     ],
     "questions": 25,
-    "seconds": 114.79233527183533,
+    "seconds": 114.86340117454529,
     "failed": false
   },
   {
@@ -5756,7 +5762,7 @@
       "warning_signs_guidance"
     ],
     "questions": 8,
-    "seconds": 83.38299679756165,
+    "seconds": 92.81364464759827,
     "failed": false
   },
   {
@@ -5766,7 +5772,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 6,
-    "seconds": 9.389683246612549,
+    "seconds": 9.391786336898804,
     "failed": false
   },
   {
@@ -5776,7 +5782,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 8,
-    "seconds": 9.378774166107178,
+    "seconds": 9.430647850036621,
     "failed": false
   },
   {
@@ -5790,7 +5796,7 @@
       "warning_signs_guidance"
     ],
     "questions": 8,
-    "seconds": 92.76116466522217,
+    "seconds": 92.85018682479858,
     "failed": false
   },
   {
@@ -5805,7 +5811,7 @@
       "warning_signs_guidance"
     ],
     "questions": 27,
-    "seconds": 95.38228416442871,
+    "seconds": 95.47584843635559,
     "failed": false
   },
   {
@@ -5833,7 +5839,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 59.10811758041382,
+    "seconds": 59.13953137397766,
     "failed": false
   },
   {
@@ -5847,7 +5853,7 @@
       "warning_signs_guidance"
     ],
     "questions": 8,
-    "seconds": 92.76177096366882,
+    "seconds": 92.81364464759827,
     "failed": false
   },
   {
@@ -5873,7 +5879,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 73.43403315544128,
+    "seconds": 82.90125584602356,
     "failed": false
   },
   {
@@ -5883,7 +5889,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 5,
-    "seconds": 9.404746294021606,
+    "seconds": 9.437865972518921,
     "failed": false
   },
   {
@@ -5893,7 +5899,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 7,
-    "seconds": 9.422287225723267,
+    "seconds": 9.467222690582275,
     "failed": false
   },
   {
@@ -5905,7 +5911,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 82.8406240940094,
+    "seconds": 82.86812925338745,
     "failed": false
   },
   {
@@ -5915,7 +5921,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 13,
-    "seconds": 54.25730752944946,
+    "seconds": 54.290783405303955,
     "failed": false
   },
   {
@@ -5941,7 +5947,7 @@
       "outpatient_followup"
     ],
     "questions": 6,
-    "seconds": 56.204946517944336,
+    "seconds": 56.2344925403595,
     "failed": false
   },
   {
@@ -5953,7 +5959,7 @@
       "outpatient_followup"
     ],
     "questions": 7,
-    "seconds": 82.85632038116455,
+    "seconds": 82.90125584602356,
     "failed": false
   },
   {
@@ -5980,7 +5986,7 @@
       "outpatient_followup"
     ],
     "questions": 19,
-    "seconds": 90.54301881790161,
+    "seconds": 102.1344997882843,
     "failed": false
   },
   {
@@ -5990,7 +5996,7 @@
     "risk_group": null,
     "actions": [],
     "questions": 2,
-    "seconds": 11.56962513923645,
+    "seconds": 11.581751823425293,
     "failed": false
   },
   {
@@ -6005,7 +6011,7 @@
       "outpatient_followup"
     ],
     "questions": 19,
-    "seconds": 11.569051265716553,
+    "seconds": 11.59148097038269,
     "failed": false
   },
   {
@@ -6020,7 +6026,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 102.11665296554565,
+    "seconds": 102.12971329689026,
     "failed": false
   },
   {
@@ -6035,7 +6041,7 @@
       "warning_signs_guidance"
     ],
     "questions": 22,
-    "seconds": 85.67319774627686,
+    "seconds": 85.71124815940857,
     "failed": false
   },
   {
@@ -6050,7 +6056,7 @@
       "warning_signs_guidance"
     ],
     "questions": 16,
-    "seconds": 85.02931332588196,
+    "seconds": 85.03517770767212,
     "failed": false
   },
   {
@@ -6063,7 +6069,7 @@
       "outpatient_followup"
     ],
     "questions": 3,
-    "seconds": 60.569899559020996,
+    "seconds": 60.59820055961609,
     "failed": false
   },
   {
@@ -6078,7 +6084,7 @@
       "warning_signs_guidance"
     ],
     "questions": 19,
-    "seconds": 102.11207008361816,
+    "seconds": 102.1344997882843,
     "failed": false
   }
 ]

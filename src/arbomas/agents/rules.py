@@ -333,7 +333,7 @@ def risk_group(conclusions: set[Conclusion]) -> Conclusion | None:
 def _pending_findings(data: ClinicalData, conclusions: set[Conclusion]) -> list[Finding]:
     """Achados que o protocolo exige conhecer para fechar a classificação de risco.
 
-    Gravidade e alarme decidem os grupos D e C; enquanto o caso não for C nem D,
+    Gravidade e alarme decidem os grupos D e C; enquanto o caso estiver no grupo A,
     sangramento de pele e condições especiais ainda podem colocá-lo no grupo B.
 
     Sem suspeita de dengue o protocolo não se aplica; no grupo D a classificação já é a mais grave
@@ -345,6 +345,9 @@ def _pending_findings(data: ClinicalData, conclusions: set[Conclusion]) -> list[
     # No grupo C, só um sinal de gravidade ainda mudaria a classificação (para D).
     if Conclusion.GROUP_C in conclusions:
         return data.unknown(SEVERITY_SIGNS)
+    # No grupo B, pele e condições especiais não mudam mais nada; só gravidade e alarme agravam.
+    if Conclusion.GROUP_B in conclusions:
+        return data.unknown(SEVERITY_SIGNS + WARNING_SIGNS)
     return data.unknown(SEVERITY_SIGNS + WARNING_SIGNS + SKIN_BLEEDING_SIGNS + SPECIAL_CONDITIONS)
 
 

@@ -28,13 +28,14 @@ AS CINCO FIGURAS
    de doenças o LLM sozinho confunde e se o sistema completo corrige essas confusões.
 4. Acerto × perguntas feitas (4_acerto_por_perguntas): refaz a anamnese de todos os casos com
    limites de 0, 1, 2, 3, 4, 6 e 8 perguntas diagnósticas da Rede Bayesiana, em duas curvas: só
-   perguntas da rede e política completa (protocolo + confirmação + Rede Bayesiana; protocolo e
-   confirmação não contam no limite). Mostra quantas perguntas bastam para o acerto estabilizar e
-   se as perguntas do protocolo e de confirmação ajudam o diagnóstico.
+   perguntas da rede e política completa (protocolo, confirmação, suspeita de dengue e Rede
+   Bayesiana; só as perguntas da rede contam no limite). Mostra quantas perguntas bastam para o
+   acerto estabilizar e se as outras perguntas ajudam o diagnóstico.
 5. Rejeições do verificador (5_rejeicoes_verificador): quantas afirmações do LLM o verificador
    neuro-simbólico rejeitou nas propostas do sistema completo, por tipo de checagem (H1 evidência
    alucinada, H2 hipótese sem suporte, V1 contraindicação, V2 sem indicação, V3 antiviral sem
-   suporte, V4 cuidado insuficiente). Mostra que tipo de erro do LLM o componente simbólico barra.
+   suporte, V4 cuidado insuficiente, V5 regra não aplicável). Mostra que tipo de erro do LLM o
+   componente simbólico barra.
 
 COMO RODAR
 .venv/Scripts/python -m arbomas.figures, depois de rodar o experimento (requer o extra "analysis",
@@ -171,8 +172,8 @@ def accuracy_by_budget(
 
     Refaz a anamnese de todos os casos com cada limite, a partir das extrações reais do LLM.
     Mostra quantas perguntas são necessárias para o acerto estabilizar e se as perguntas do
-    protocolo e de confirmação (com todas as fontes em `sources`), que não contam no limite,
-    ajudam o diagnóstico. O diagnóstico é a doença de maior probabilidade a posteriori.
+    protocolo, de confirmação e de suspeita de dengue (com todas as fontes em `sources`), que não
+    contam no limite, ajudam o diagnóstico. O diagnóstico é a doença de maior probabilidade a posteriori.
     """
     accuracies = []
     for budget in budgets:
@@ -385,16 +386,16 @@ def plot_budget(
 ) -> None:
     """Figura 4: acerto do diagnóstico em função do limite de perguntas da Rede Bayesiana.
 
-    Duas curvas: a anamnese só com perguntas da rede e a política completa (protocolo +
-    confirmação dos achados extraídos + Rede Bayesiana). O valor final de cada curva é escrito
-    à direita do último ponto, para leitura direta sem consultar o eixo.
+    Duas curvas: a anamnese só com perguntas da rede e a política completa (protocolo,
+    confirmação dos achados extraídos, suspeita de dengue e Rede Bayesiana). O valor final de cada
+    curva é escrito à direita do último ponto, para leitura direta sem consultar o eixo.
     """
     fig, ax = plt.subplots(figsize=(8, 4))
     # Margem direita maior para caber o rótulo do último ponto de cada curva
     fig.subplots_adjust(top=0.8, right=0.78)
     series = (
         ("Só Rede Bayesiana", bayes_only, SECOND_SERIES),
-        ("Protocolo + confirmação + Rede Bayesiana", full_policy, ACCENT),
+        ("Anamnese completa", full_policy, ACCENT),
     )
     for label, values, color in series:
         # Marcadores com borda da cor do fundo, para os pontos se destacarem da linha
@@ -429,7 +430,7 @@ def plot_budget(
     _title(
         fig,
         "Acerto do diagnóstico × perguntas feitas",
-        "50 casos, a partir da extração real do LLM · protocolo e confirmação não contam no limite",
+        "50 casos, a partir da extração real do LLM · só as perguntas da rede contam no limite",
     )
     _save(fig, out_dir, "4_acerto_por_perguntas")
 

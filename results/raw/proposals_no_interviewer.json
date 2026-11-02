@@ -229,251 +229,6 @@
     },
     "seconds": 85.10070419311523
   },
-  "dengue_group_b_skin_bleeding-01": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "petechiae"
-          ],
-          "justification": "Febre, mialgia e petéquias são manifestações compatíveis com dengue (R1)."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações compatíveis com chikungunya, embora menos específicas do que no dengue (R1)."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações comuns na influenza (R1)."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R3",
-          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma (R3)."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R3",
-          "justification": "A presença de petéquias indica sangramento de pele, justificando a orientação sobre sinais de alarme e retorno (R3)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial (R9)."
-        }
-      ]
-    },
-    "seconds": 88.99177050590515
-  },
-  "dengue_group_b_skin_bleeding-02": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "headache",
-            "positive_tourniquet_test",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, dor no corpo, dor de cabeça, petéquias e dor retro-orbital são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "headache",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, dor no corpo, dor de cabeça e dor retro-orbital são manifestações compatíveis com chikungunya, embora menos específicas que o dengue."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "volume_expansion",
-          "source": "R6",
-          "justification": "A presença de petéquias e prova do laço positiva indicam sangramento de pele, justificando a expansão volêmica imediata."
-        },
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "A febre é um sintoma comum na dengue, e a conduta recomendada para casos sem sinais de alarme é o uso de antitérmico/analgésico simples."
-        },
-        {
-          "action": "observation",
-          "source": "R9",
-          "justification": "A conduta para casos sem sinais de alarme, condição especial ou sangramento é a observação na unidade até o resultado do exame e reavaliação."
-        }
-      ]
-    },
-    "seconds": 93.53059673309326
-  },
-  "dengue_group_b_skin_bleeding-03": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "nausea_vomiting",
-            "rash",
-            "positive_tourniquet_test",
-            "petechiae"
-          ],
-          "justification": "Febre, manchas vermelhas na pele, prova do laço positiva e petéquias são sinais compatíveis com dengue (R1, R5)."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "nausea_vomiting",
-            "rash"
-          ],
-          "justification": "Febre, náusea/vômito e manchas vermelhas na pele são sinais compatíveis com chikungunya, embora menos específicos que a dengue (R1)."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre e náusea/vômito são sinais compatíveis com influenza, embora menos específicos que a dengue e chikungunya (R1)."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "volume_expansion",
-          "source": "R6",
-          "justification": "Petéquias e prova do laço positiva indicam sangramento de pele, justificando a expansão volêmica imediata (R6)."
-        },
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é antitérmico/analgésico simples (R9)."
-        },
-        {
-          "action": "observation",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é observação na unidade de saúde (R9)."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta inclui orientação sobre sinais de alarme e retorno (R9)."
-        }
-      ]
-    },
-    "seconds": 118.71708941459656
-  },
-  "dengue_group_b_skin_bleeding-04": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "headache",
-            "petechiae",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, dor no corpo, dor de cabeça, petéquias e dor retro-orbital são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "headache",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, dor no corpo, dor de cabeça e dor retro-orbital são manifestações compatíveis com chikungunya."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "volume_expansion",
-          "source": "R6",
-          "justification": "A presença de petéquias indica sangramento de pele, e o paciente deve ser classificado no grupo D, que requer expansão volêmica imediata."
-        },
-        {
-          "action": "blood_count",
-          "source": "R6",
-          "justification": "A presença de petéquias indica sangramento de pele, e o hemograma é obrigatório no grupo D."
-        },
-        {
-          "action": "observation",
-          "source": "R6",
-          "justification": "A presença de petéquias indica sangramento de pele, e o paciente deve ser observado na unidade até o resultado do exame."
-        }
-      ]
-    },
-    "seconds": 87.67056584358215
-  },
-  "dengue_group_b_skin_bleeding-05": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "petechiae"
-          ],
-          "justification": "Febre, mialgia e petéquias são manifestações compatíveis com dengue (R1)."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações compatíveis com chikungunya, embora menos específicas do que no dengue (R1)."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações comuns na influenza (R1)."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R3",
-          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma (R3)."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R3",
-          "justification": "A presença de petéquias indica sangramento de pele, justificando a orientação sobre sinais de alarme e retorno (R3)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial (R9)."
-        }
-      ]
-    },
-    "seconds": 91.95376825332642
-  },
   "dengue_group_b_elderly-01": {
     "value": {
       "hypotheses": [
@@ -2180,5 +1935,251 @@
       ]
     },
     "seconds": 85.65399408340454
+  },
+  "dengue_group_b_skin_bleeding-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "petechiae"
+          ],
+          "justification": "Febre, mialgia e petéquias são manifestações compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações compatíveis com chikungunya, embora menos específicas do que no dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações comuns da influenza (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R8",
+          "justification": "Hemograma obrigatório para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R8",
+          "justification": "Antitérmico/analgésico simples (dipirona ou paracetamol) para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        },
+        {
+          "action": "observation",
+          "source": "R8",
+          "justification": "Observação na unidade até o resultado do exame e a reavaliação para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        }
+      ]
+    },
+    "seconds": 84.45395708084106
+  },
+  "dengue_group_b_skin_bleeding-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, dor no corpo, dor de cabeça e petéquias são sinais compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são sinais compatíveis com chikungunya, mas não há petéquias."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são sinais compatíveis com influenza, mas não há petéquias."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "A presença de petéquias e prova do laço positiva indica sangramento de pele, justificando a expansão volêmica imediata."
+        },
+        {
+          "action": "observation",
+          "source": "R8",
+          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento de pele justifica a conduta de hemograma obrigatório, hidratação oral e observação na unidade até o resultado do exame e a reavaliação."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "Embora não seja explicitamente mencionado no protocolo, é importante orientar o paciente sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 93.92850041389465
+  },
+  "dengue_group_b_skin_bleeding-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "nausea_vomiting",
+            "rash",
+            "positive_tourniquet_test",
+            "petechiae"
+          ],
+          "justification": "Febre, manchas na pele, prova do laço positiva e petéquias são sinais compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "nausea_vomiting",
+            "rash"
+          ],
+          "justification": "Febre, náusea/vômito e manchas na pele são sinais compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "nausea_vomiting",
+            "rash"
+          ],
+          "justification": "Febre, náusea/vômito e manchas na pele são sinais compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando a orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "observation",
+          "source": "R8",
+          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento justifica a observação na unidade até o resultado do exame."
+        }
+      ]
+    },
+    "seconds": 87.31669330596924
+  },
+  "dengue_group_b_skin_bleeding-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dor no corpo, dor de cabeça e petéquias são manifestações compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações compatíveis com influenza (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando a expansão volêmica imediata (R6)."
+        },
+        {
+          "action": "blood_count",
+          "source": "R8",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma obrigatório (R8)."
+        },
+        {
+          "action": "observation",
+          "source": "R8",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando a observação na unidade até o resultado do exame e a reavaliação (R8)."
+        }
+      ]
+    },
+    "seconds": 76.59224915504456
+  },
+  "dengue_group_b_skin_bleeding-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "petechiae"
+          ],
+          "justification": "Febre, mialgia e petéquias são manifestações compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações compatíveis com chikungunya, embora menos específicas do que no dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações comuns da influenza (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R8",
+          "justification": "Hemograma obrigatório para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R8",
+          "justification": "Antitérmico/analgésico simples (dipirona ou paracetamol) para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        },
+        {
+          "action": "observation",
+          "source": "R8",
+          "justification": "Observação na unidade até o resultado do exame e a reavaliação para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento (R8)."
+        }
+      ]
+    },
+    "seconds": 88.51024508476257
   }
 }

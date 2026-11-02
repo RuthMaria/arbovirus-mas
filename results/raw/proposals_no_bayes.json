@@ -198,474 +198,6 @@
     },
     "seconds": 76.07866477966309
   },
-  "dengue_group_b_skin_bleeding-01": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "pruritus",
-            "myalgia",
-            "petechiae"
-          ],
-          "justification": "Febre, coceira, dor no corpo, petéquias e presença de petéquias são sinais compatíveis com dengue (R1)."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "coryza",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre, dor no corpo, coriza, náusea/vômito são sinais compatíveis com influenza (R1)."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol) (R9)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno (R9)."
-        }
-      ]
-    },
-    "seconds": 79.26410794258118
-  },
-  "dengue_group_b_skin_bleeding-02": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "anosmia",
-            "myalgia",
-            "positive_tourniquet_test"
-          ],
-          "justification": "Febre, dor retro-orbital, anosmia, mialgia e petéquias são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "zika",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "anosmia",
-            "myalgia"
-          ],
-          "justification": "Febre, dor retro-orbital, anosmia e mialgia são manifestações compatíveis com zika, embora menos específicas que o dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "anosmia",
-            "myalgia"
-          ],
-          "justification": "Febre, dor retro-orbital, anosmia e mialgia são manifestações compatíveis com chikungunya, embora menos específicas que o dengue."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R3",
-          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma."
-        },
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com antitérmico/analgésico simples."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com orientação sobre sinais de alarme e retorno."
-        }
-      ]
-    },
-    "seconds": 100.57716917991638
-  },
-  "dengue_group_b_skin_bleeding-03": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "rash",
-            "retro_orbital_pain",
-            "positive_tourniquet_test"
-          ],
-          "justification": "Febre, manchas vermelhas na pele, dor retro-orbital e prova do laço positiva são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "rash",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com chikungunya, embora menos provável que dengue."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R3",
-          "justification": "A presença de petéquias (pontinhos vermelhos na pele) indica sangramento de pele, justificando o hemograma."
-        },
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica a conduta com antitérmico/analgésico simples (dipirona ou paracetamol)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica o acompanhamento ambulatorial."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R9",
-          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica a orientação sobre sinais de alarme e retorno."
-        }
-      ]
-    },
-    "seconds": 101.23588490486145
-  },
-  "dengue_group_b_skin_bleeding-04": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "lymphadenopathy",
-            "headache",
-            "petechiae"
-          ],
-          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "lymphadenopathy",
-            "headache",
-            "petechiae"
-          ],
-          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com chikungunya."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "myalgia",
-            "lymphadenopathy",
-            "headache",
-            "petechiae"
-          ],
-          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R3",
-          "justification": "A presença de petéquias indica a necessidade de hemograma para avaliar possíveis sinais de gravidade."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R3",
-          "justification": "A presença de petéquias indica a necessidade de orientação sobre sinais de alarme e retorno."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento indica acompanhamento ambulatorial."
-        },
-        {
-          "action": "antipyretic",
-          "source": "nenhuma",
-          "justification": "A febre é uma manifestação comum e pode ser tratada com antitérmico/analgésico simples."
-        },
-        {
-          "action": "nsaid",
-          "source": "nenhuma",
-          "justification": "A febre e dores musculares podem ser tratadas com anti-inflamatórios não esteroidais, mas a contraindicação de AINEs e ácido acetilsalicílico não se aplica."
-        },
-        {
-          "action": "aspirin",
-          "source": "nenhuma",
-          "justification": "A contraindicação de ácido acetilsalicílico (AAS) não se aplica."
-        }
-      ]
-    },
-    "seconds": 135.9994833469391
-  },
-  "dengue_group_b_skin_bleeding-05": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "headache",
-            "petechiae"
-          ],
-          "justification": "Febre, dor retro-orbital, cefaleia e petéquias são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "headache",
-            "petechiae"
-          ],
-          "justification": "Febre, dor retro-orbital, cefaleia e petéquias podem ser sintomas da influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "blood_count",
-          "source": "R8",
-          "justification": "Hemograma obrigatório devido à presença de petéquias."
-        },
-        {
-          "action": "antipyretic",
-          "source": "R8",
-          "justification": "Antitérmico/analgésico simples (dipirona ou paracetamol) para controle da febre."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R8",
-          "justification": "Acompanhamento ambulatorial, hidratação oral e observação na unidade até o resultado do exame e a reavaliação."
-        }
-      ]
-    },
-    "seconds": 83.49190092086792
-  },
-  "dengue_group_b_elderly-01": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "warning_signs_guidance",
-          "source": "R3",
-          "justification": "A presença de dor retro-orbital e náusea/vômito justifica a presença de sinais de alarme, indicando a necessidade de orientação sobre sinais de alarme e retorno."
-        },
-        {
-          "action": "antipyretic",
-          "source": "nenhuma",
-          "justification": "Embora não seja especificamente indicado no protocolo, o uso de antitérmico/analgésico simples (dipirona ou paracetamol) pode ser recomendado para alívio dos sintomas."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "nenhuma",
-          "justification": "A ausência de sinais de gravidade e a presença de sintomas compatíveis com dengue e influenza justificam o acompanhamento ambulatorial."
-        }
-      ]
-    },
-    "seconds": 91.67891263961792
-  },
-  "dengue_group_b_elderly-02": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "rash",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre, manchas vermelhas na pele e náusea/vômito são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "rash",
-            "nausea_vomiting"
-          ],
-          "justification": "Febre, manchas vermelhas na pele e náusea/vômito são manifestações compatíveis com influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
-        },
-        {
-          "action": "warning_signs_guidance",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
-        }
-      ]
-    },
-    "seconds": 91.73982381820679
-  },
-  "dengue_group_b_elderly-03": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "lymphadenopathy"
-          ],
-          "justification": "Febre, dor retro-orbital e linfonodomegalia são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "retro_orbital_pain",
-            "lymphadenopathy"
-          ],
-          "justification": "Febre, dor retro-orbital e linfonodomegalia também são manifestações compatíveis com influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
-        }
-      ]
-    },
-    "seconds": 75.33342504501343
-  },
-  "dengue_group_b_elderly-04": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "rash",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "chikungunya",
-          "evidence": [
-            "fever",
-            "rash",
-            "retro_orbital_pain"
-          ],
-          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com chikungunya."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever"
-          ],
-          "justification": "Febre é uma manifestação comum da influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "warning_signs_guidance",
-          "source": "R3",
-          "justification": "A presença de dor retro-orbital sugere a necessidade de orientação sobre sinais de alarme."
-        },
-        {
-          "action": "antipyretic",
-          "source": "nenhuma",
-          "justification": "Como não há sinais de gravidade, não há indicação de expansão volêmica ou hidratação venosa."
-        },
-        {
-          "action": "observation",
-          "source": "nenhuma",
-          "justification": "Com a presença de sinais de alarme, a conduta indicada é observação na unidade de saúde até o resultado do exame."
-        },
-        {
-          "action": "blood_count",
-          "source": "nenhuma",
-          "justification": "Hemograma é recomendado em casos de suspeita de dengue sem sinais de gravidade, condição especial ou sangramento."
-        }
-      ]
-    },
-    "seconds": 101.3743622303009
-  },
-  "dengue_group_b_elderly-05": {
-    "value": {
-      "hypotheses": [
-        {
-          "disease": "dengue",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações compatíveis com dengue."
-        },
-        {
-          "disease": "influenza",
-          "evidence": [
-            "fever",
-            "myalgia"
-          ],
-          "justification": "Febre e mialgia são manifestações compatíveis com influenza."
-        }
-      ],
-      "recommendations": [
-        {
-          "action": "antipyretic",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
-        },
-        {
-          "action": "outpatient_followup",
-          "source": "R9",
-          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
-        }
-      ]
-    },
-    "seconds": 62.93861985206604
-  },
   "dengue_group_c-01": {
     "value": {
       "hypotheses": [
@@ -2220,5 +1752,473 @@
       ]
     },
     "seconds": 73.47385215759277
+  },
+  "dengue_group_b_skin_bleeding-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "myalgia"
+          ],
+          "justification": "Febre, prurido e mialgia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, mialgia, coriza e náusea/vômito são manifestações compatíveis com influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, mialgia, coriza e náusea/vômito são manifestações compatíveis com COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        },
+        {
+          "action": "blood_count",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, o hemograma é obrigatório."
+        }
+      ]
+    },
+    "seconds": 82.87172889709473
+  },
+  "dengue_group_b_skin_bleeding-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "anosmia",
+            "myalgia",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, dor retro-orbital, anosmia, mialgia e petéquias são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "anosmia",
+            "myalgia"
+          ],
+          "justification": "Febre, dor retro-orbital, anosmia e mialgia são manifestações compatíveis com zika, embora menos específicas que o dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "myalgia"
+          ],
+          "justification": "Febre, dor retro-orbital e mialgia são manifestações compatíveis com chikungunya, embora menos específicas que o dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando a orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 93.49666905403137
+  },
+  "dengue_group_b_skin_bleeding-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, dor retro-orbital e prova do laço positiva são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, dor retro-orbital e prova do laço positiva são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, dor retro-orbital e prova do laço positiva são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias (provado pelo teste do laço) indica sangramento de pele, justificando o hemograma."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 106.08152079582214
+  },
+  "dengue_group_b_skin_bleeding-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre há 4 dias com pelo menos 2 manifestações compatíveis (myalgia, linfonodomegalia, cefaleia, petéquias) define caso suspeito de dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre e sintomas gerais como myalgia e cefaleia são compatíveis com influenza, mas a presença de petéquias sugere dengue (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R1",
+          "justification": "Suspeita de dengue sem sinais de alarme, com condição especial ou sangramento de pele: grupo B. Conduta: Grupo B: hemograma obrigatório (R8)."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R1",
+          "justification": "Suspeita de dengue sem sinais de alarme, com condição especial ou sangramento de pele: grupo B. Conduta: Grupo B: orientação sobre sinais de alarme e retorno (R8)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R1",
+          "justification": "Suspeita de dengue sem sinais de alarme, com condição especial ou sangramento de pele: grupo B. Conduta: Grupo B: acompanhamento ambulatorial (R8)."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R1",
+          "justification": "Suspeita de dengue sem sinais de alarme, com condição especial ou sangramento de pele: grupo B. Conduta: Grupo B: antitérmico/analgésico simples (dipirona ou paracetamol) (R8)."
+        }
+      ]
+    },
+    "seconds": 106.04279780387878
+  },
+  "dengue_group_b_skin_bleeding-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia e petéquias são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia e petéquias podem ser sintomas da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias indica a necessidade de hemograma."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A febre e os sintomas sem sinais de gravidade indicam a conduta do grupo A, que inclui antitérmico/analgésico."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A febre e os sintomas sem sinais de gravidade indicam a conduta do grupo A, que inclui acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 74.2359549999237
+  },
+  "dengue_group_b_elderly-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 49.752777099609375
+  },
+  "dengue_group_b_elderly-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele e náusea/vômito pode indicar dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre e náusea/vômito são sintomas comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A febre é um sintoma da dengue e da influenza, e a conduta recomendada é o uso de antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A conduta para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento é o acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "A orientação sobre sinais de alarme e retorno é recomendada para casos sem sinais de gravidade."
+        }
+      ]
+    },
+    "seconds": 57.09640574455261
+  },
+  "dengue_group_b_elderly-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Febre, dor retro-orbital e linfonodomegalia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Febre, dor retro-orbital e linfonodomegalia também são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A paciente tem febre, mas não apresenta sinais de gravidade, condição especial ou sangramento, portanto, deve ser classificada no grupo A, que recomenda antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A paciente tem febre, mas não apresenta sinais de gravidade, condição especial ou sangramento, portanto, deve ser classificada no grupo A, que recomenda acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "A paciente tem febre, mas não apresenta sinais de gravidade, condição especial ou sangramento, portanto, deve ser classificada no grupo A, que recomenda orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 81.86969828605652
+  },
+  "dengue_group_b_elderly-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele e dor retro-orbital é compatível com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele e dor retro-orbital é compatível com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "A presença de febre é compatível com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de dor retro-orbital sugere a presença de um sinal de alarme, justificando a orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento justifica a conduta de antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento justifica o acompanhamento ambulatorial."
+        },
+        {
+          "action": "blood_count",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento justifica o hemograma obrigatório."
+        }
+      ]
+    },
+    "seconds": 82.92624998092651
+  },
+  "dengue_group_b_elderly-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 51.29064583778381
   }
 }

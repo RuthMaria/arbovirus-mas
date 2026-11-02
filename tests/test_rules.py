@@ -72,6 +72,13 @@ def test_group_c_only_keeps_severity_signs_pending() -> None:
     assert result.pending_findings == list(SEVERITY_SIGNS)
 
 
+def test_group_b_only_keeps_severity_and_warning_signs_pending() -> None:
+    data = ClinicalData({F.FEVER: True, F.RASH: True, F.HEADACHE: True}, age=70)
+    result = evaluate(data)
+    assert Conclusion.GROUP_B in result.conclusions
+    assert result.pending_findings == list(SEVERITY_SIGNS + WARNING_SIGNS)
+
+
 def test_group_d_has_nothing_pending() -> None:
     data = ClinicalData({F.FEVER: True, F.RASH: True, F.HEADACHE: True, F.SHOCK_SIGNS: True})
     assert evaluate(data).pending_findings == []
