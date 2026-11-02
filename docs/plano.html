@@ -382,7 +382,8 @@
 <h3>Política da anamnese (ordem de prioridade a cada pergunta)</h3>
 <ol>
   <li><strong>Protocolo:</strong> achados que faltam para fechar a classificação de risco — sinais de gravidade e de alarme,
-    prova do laço/petéquias e condições especiais (gravidade apenas, se o caso já é grupo C).</li>
+    prova do laço/petéquias e condições especiais (só gravidade e alarme se o caso já é grupo B; só gravidade se é
+    grupo C).</li>
   <li><strong>Confirmação:</strong> achados extraídos do relato, ainda não confirmados, com peso |log<sub>10</sub> RV| ≥ 0,5
     entre as duas hipóteses líderes; no máximo 3 por caso.</li>
   <li><strong>Suspeita de dengue:</strong> se a Rede Bayesiana dá à dengue 20% ou mais e o protocolo ainda não confirmou a
@@ -494,8 +495,8 @@
   <div class="stat"><div class="value">0,95</div><div class="label">precisão e revocação do Entrevistador na extração de sintomas</div></div>
   <div class="stat"><div class="value">~10 s</div><div class="label">tempo médio por extração (LLM local, CPU)</div></div>
 </div>
-<p>A anamnese guiada parte só da queixa inicial (35/50) e chega a <strong>46/50 com 2 a 3 perguntas diagnósticas por
-  caso</strong>, um resultado melhor do que o da Rede Bayesiana conhecendo todos os sintomas (45/50): perguntar o certo
+<p>A anamnese guiada parte só da queixa inicial (35/50) e chega a <strong>46/50 com cerca de 3,5 perguntas diagnósticas por
+  caso</strong> (com o limite reduzido a 3, 2,3 por caso já bastam), um resultado melhor do que o da Rede Bayesiana conhecendo todos os sintomas (45/50): perguntar o certo
   vale mais do que saber tudo. Os erros restantes são COVID-19 atípica (sem sintomas respiratórios) diagnosticada como dengue e confusões entre influenza e COVID-19. Nessas medições o paciente
   simulado responde a partir do gabarito, o que isola o efeito da política de perguntas; o erro do LLM na conversa é
   medido à parte.</p>
@@ -511,7 +512,7 @@
   precisam uns dos outros:</p>
 <ul>
   <li><strong>O protocolo não cobrava prova do laço nem condições especiais.</strong> Um caso do grupo B terminava
-    classificado como A. Agora esses achados são pendências obrigatórias enquanto o caso não for C ou D.</li>
+    classificado como A. Agora esses achados são pendências obrigatórias enquanto o caso estiver no grupo A.</li>
   <li><strong>A Rede Bayesiana parava antes de o protocolo reconhecer a suspeita de dengue.</strong> Com febre, dor de
     cabeça e dor atrás dos olhos (um único critério do protocolo), a rede já estava confiante em dengue e encerrava a
     anamnese sem classificação de risco. Agora a hipótese probabilística plausível dispara a verificação simbólica dos
@@ -718,7 +719,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 </figure>
 <figure>
   <img src="../results/figures/4_acerto_por_perguntas.svg" alt="Figura 5">
-  <figcaption>Figura 5. Acerto em função do limite de perguntas diagnósticas. No sistema com protocolo e confirmação, duas perguntas da Rede Bayesiana já levam o acerto a 90% (o máximo é 92%); protocolo e confirmação somam de 6 a 12 pontos percentuais sobre a Rede Bayesiana sozinha em todos os orçamentos.</figcaption>
+  <figcaption>Figura 5. Acerto em função do limite de perguntas diagnósticas. Com a anamnese completa (protocolo, confirmação e suspeita de dengue), duas perguntas da Rede Bayesiana já levam o acerto a 90% (o máximo é 92%); as perguntas que não são da rede somam de 6 a 12 pontos percentuais sobre a Rede Bayesiana sozinha em todos os orçamentos.</figcaption>
 </figure>
 <figure>
   <img src="../results/figures/5_rejeicoes_verificador.svg" alt="Figura 6">
@@ -853,11 +854,12 @@ ollama pull qwen2.5:7b                     # LLM local
 <div class="table-wrap"><table>
   <thead><tr><th>Bloco</th><th>Tempo</th><th>Conteúdo</th><th>Mensagem principal</th></tr></thead>
   <tbody>
-    <tr><td>Problema</td><td>1,5 min</td><td>Pergunta de pesquisa e por que o domínio.</td><td>A pergunta é sobre cooperação entre paradigmas, não só sobre acertar o diagnóstico.</td></tr>
-    <tr><td>Sistema</td><td>3 min</td><td>Arquitetura (quadro-negro e coordenador) e o papel de cada agente.</td><td>Cada agente cobre um ponto fraco do outro.</td></tr>
+    <tr><td>Problema</td><td>1 min</td><td>Capa e pergunta de pesquisa.</td><td>A pergunta é sobre cooperação entre paradigmas, não só sobre acertar o diagnóstico.</td></tr>
+    <tr><td>Sistema</td><td>4,5 min</td><td>Arquitetura (quadro-negro), os agentes, o coordenador e o verificador neuro-simbólico.</td><td>Cada agente cobre um ponto fraco do outro.</td></tr>
+    <tr><td>Avaliação</td><td>2 min</td><td>Base de casos, ablação (montagem e remoção) e resultados, com o acerto nos casos ambíguos.</td><td>Cada remoção piora uma dimensão diferente; o neuro-simbólico contribui no que as métricas não medem.</td></tr>
+    <tr><td>Resposta</td><td>1,5 min</td><td>O que cada paradigma trouxe de único.</td><td>Nenhum paradigma basta sozinho.</td></tr>
     <tr><td>Demonstração</td><td>10 min</td><td>Caso <code>zika_typical-03</code> de ponta a ponta na interface (roteiro abaixo).</td><td>Os agentes discordam, e o coordenador resolve o conflito de forma explicável.</td></tr>
-    <tr><td>Avaliação</td><td>4 min</td><td>Ablação: montagem (1 a 4), remoção (5 a 8) e diagnóstico por categoria.</td><td>Cada remoção piora uma dimensão diferente; nenhum agente é redundante.</td></tr>
-    <tr><td>Conclusões</td><td>1,5 min</td><td>Resposta à pergunta de pesquisa e limitações.</td><td>Nenhum paradigma basta sozinho; limitações honestas.</td></tr>
+    <tr><td>Encerramento</td><td>1 min</td><td>Limitações e perguntas.</td><td>Limitações honestas.</td></tr>
   </tbody>
 </table></div>
 
@@ -938,8 +940,8 @@ ollama pull qwen2.5:7b                     # LLM local
     enquanto ela não é excluída. Protocolos de zika e chikungunya ficam como extensão.</dd>
 </dl>
 
-<footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 01/11/2026, após a ablação por
-  remoção de agentes, o protocolo no prompt do LLM e a checagem V5.</footer>
+<footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 02/11/2026, após a ablação por
+  remoção de agentes, o protocolo no prompt do LLM, a checagem V5 e a revisão final.</footer>
 </main>
 </body>
 </html>

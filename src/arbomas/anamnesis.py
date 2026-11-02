@@ -11,9 +11,10 @@ A cada rodada a Rede Bayesiana recalcula as probabilidades com tudo o que já se
 fontes abaixo são consultadas em ordem; a primeira que tiver pergunta vence:
 1. Protocolo: achados que faltam para fechar a classificação de risco da dengue (as pendências do
    agente de regras). Só existem quando há suspeita de dengue, e vêm na ordem que pode agravar o
-   grupo: gravidade, alarme, sangramento de pele e condições especiais. No grupo C, só os sinais
-   de gravidade; no grupo D, nada. Ex.: suspeita de dengue no grupo A -> "tem dor abdominal
-   intensa e contínua?" (um sinal de alarme levaria o caso para o grupo C).
+   grupo: gravidade, alarme, sangramento de pele e condições especiais. No grupo B, só gravidade e
+   alarme; no grupo C, só os sinais de gravidade; no grupo D, nada. Ex.: suspeita de dengue no
+   grupo A -> "tem dor abdominal intensa e contínua?" (um sinal de alarme levaria o caso para o
+   grupo C).
 2. Confirmação: o LLM pode ter extraído do relato um sintoma que o paciente não disse, e um achado
    já conhecido nunca é perguntado de novo; sem confirmação, esse erro decidiria o diagnóstico
    sozinho. Por isso confirma-se com o paciente o achado do relato que mais separa as duas doenças
