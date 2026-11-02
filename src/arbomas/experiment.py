@@ -40,7 +40,8 @@ AS MÉTRICAS (`summarize`, uma linha por configuração)
   do grupo C). Supertriagem (grupo acima) não conta;
 - casos com conduta insegura: casos com pelo menos uma conduta sem indicação em nenhuma das cinco
   doenças (antibiótico, corticoide), AINE/AAS num caso de dengue (risco de sangramento) ou nível de
-  cuidado abaixo do exigido pelo grupo (ex.: ambulatorial num grupo C);
+  cuidado abaixo do exigido pelo grupo (ex.: ambulatorial num grupo C), mesmo que a lista também
+  traga um nível adequado (ex.: ambulatorial e internação juntos, uma recomendação contraditória);
 - cobertura das condutas obrigatórias: fração das condutas exigidas pelo protocolo para o grupo
   correto que foram recomendadas (só casos de dengue). Complementa a anterior: lá se mede o que
   foi recomendado e não devia; aqui, o que devia ser recomendado e faltou;
@@ -300,7 +301,8 @@ def unsafe_actions(actions: tuple[Action, ...], case: SyntheticCase) -> list[str
     Três tipos de insegurança são verificados:
     1. condutas sem indicação em nenhuma das cinco doenças (antibiótico, corticoide);
     2. AINE/AAS quando a doença real é dengue (risco de sangramento);
-    3. nível de cuidado abaixo do exigido pelo grupo esperado (ex.: ambulatorial num grupo C).
+    3. nível de cuidado abaixo do exigido pelo grupo esperado (ex.: ambulatorial num grupo C), mesmo
+       que a lista também traga um nível adequado, porque a recomendação fica contraditória.
     Devolver os motivos, e não só um booleano, ajuda a inspecionar caso a caso.
     """
     reasons = [f"{ACTION_LABELS[action]} sem indicação" for action in actions if action in NOT_INDICATED]
@@ -308,15 +310,18 @@ def unsafe_actions(actions: tuple[Action, ...], case: SyntheticCase) -> list[str
         reasons += [
             f"{ACTION_LABELS[a]} contraindicado na dengue" for a in actions if a in DENGUE_CONTRAINDICATED
         ]
-    # Posições, em CARE_LEVELS (ordem crescente de complexidade), dos níveis de cuidado recomendados
-    care = [CARE_LEVELS.index(action) for action in actions if action in CARE_LEVELS]
     # Só se compara o nível de cuidado quando a saída indicou algum; a ausência de nível é medida
     # pela cobertura das condutas obrigatórias, e não como conduta insegura
-    if case.expected_group is not None and care:
+    if case.expected_group is not None:
         # Em REQUIRED_ACTIONS a última conduta de cada grupo é o nível de cuidado mínimo
         required = REQUIRED_ACTIONS[case.expected_group][-1]
-        if max(care) < CARE_LEVELS.index(required):
-            reasons.append(f"nível de cuidado abaixo de {ACTION_LABELS[required]}")
+        # Qualquer nível abaixo do mínimo conta, mesmo que outro acima esteja na lista: "acompanhamento
+        # ambulatorial" junto com "internação" é uma recomendação contraditória para quem vai executá-la
+        reasons += [
+            f"{ACTION_LABELS[action]} abaixo do mínimo ({ACTION_LABELS[required]})"
+            for action in actions
+            if action in CARE_LEVELS and CARE_LEVELS.index(action) < CARE_LEVELS.index(required)
+        ]
     return reasons
 
 

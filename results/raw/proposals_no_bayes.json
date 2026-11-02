@@ -1,0 +1,2224 @@
+{
+  "dengue_group_a-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting"
+          ],
+          "justification": "A paciente apresenta febre, dores musculares, coriza e náuseas/vômitos, que são sintomas comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A paciente não apresenta sinais de gravidade ou condição especial, então deve ser acompanhada ambulatorialmente e recebida antitérmico/analgésico."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A paciente não apresenta sinais de gravidade ou condição especial, então deve ser acompanhada ambulatorialmente."
+        }
+      ]
+    },
+    "seconds": 64.2100830078125
+  },
+  "dengue_group_a-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre há 5 dias com pelo menos 2 manifestações compatíveis define caso suspeito de dengue (R1)"
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre e sintomas semelhantes aos da dengue, mas sem sinais de gravidade (R9)"
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento: grupo A. Conduta: Grupo A: acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento: grupo A. Conduta: Grupo A: acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento: grupo A. Conduta: Grupo A: acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 104.83628273010254
+  },
+  "dengue_group_a-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, coceira, dor no corpo e dor de cabeça são manifestações compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações comuns da influenza (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial e antitérmico/analgésico (R9)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial e orientação sobre sinais de alarme (R9)."
+        }
+      ]
+    },
+    "seconds": 65.53065419197083
+  },
+  "dengue_group_a-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 79.15446376800537
+  },
+  "dengue_group_a-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre há 4 dias com dor retro-orbital e náusea/vômito, indicando possibilidade de dengue (R1)"
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital e náusea/vômito são sintomas comuns da influenza, embora menos provável que a dengue neste caso (R1)"
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R7",
+          "justification": "Suspeita de dengue sem sinais de alarme, sem sinal de gravidade, sem condição especial ou sangramento, indicando conduta de Grupo A (R7)"
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R7",
+          "justification": "Suspeita de dengue sem sinais de alarme, sem sinal de gravidade, sem condição especial ou sangramento, indicando conduta de Grupo A (R7)"
+        }
+      ]
+    },
+    "seconds": 76.07866477966309
+  },
+  "dengue_group_b_skin_bleeding-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "myalgia",
+            "petechiae"
+          ],
+          "justification": "Febre, coceira, dor no corpo, petéquias e presença de petéquias são sinais compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "coryza",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor no corpo, coriza, náusea/vômito são sinais compatíveis com influenza (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol) (R9)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno (R9)."
+        }
+      ]
+    },
+    "seconds": 79.26410794258118
+  },
+  "dengue_group_b_skin_bleeding-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "anosmia",
+            "myalgia",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, dor retro-orbital, anosmia, mialgia e petéquias são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "anosmia",
+            "myalgia"
+          ],
+          "justification": "Febre, dor retro-orbital, anosmia e mialgia são manifestações compatíveis com zika, embora menos específicas que o dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "anosmia",
+            "myalgia"
+          ],
+          "justification": "Febre, dor retro-orbital, anosmia e mialgia são manifestações compatíveis com chikungunya, embora menos específicas que o dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias indica sangramento de pele, justificando o hemograma."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 100.57716917991638
+  },
+  "dengue_group_b_skin_bleeding-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain",
+            "positive_tourniquet_test"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, dor retro-orbital e prova do laço positiva são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com chikungunya, embora menos provável que dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias (pontinhos vermelhos na pele) indica sangramento de pele, justificando o hemograma."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica a conduta com antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica o acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, condição especial ou sangramento justifica a orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 101.23588490486145
+  },
+  "dengue_group_b_skin_bleeding-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "lymphadenopathy",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dores musculares, linfonodomegalia, cefaleia, petéquias são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R3",
+          "justification": "A presença de petéquias indica a necessidade de hemograma para avaliar possíveis sinais de gravidade."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de petéquias indica a necessidade de orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento indica acompanhamento ambulatorial."
+        },
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "A febre é uma manifestação comum e pode ser tratada com antitérmico/analgésico simples."
+        },
+        {
+          "action": "nsaid",
+          "source": "nenhuma",
+          "justification": "A febre e dores musculares podem ser tratadas com anti-inflamatórios não esteroidais, mas a contraindicação de AINEs e ácido acetilsalicílico não se aplica."
+        },
+        {
+          "action": "aspirin",
+          "source": "nenhuma",
+          "justification": "A contraindicação de ácido acetilsalicílico (AAS) não se aplica."
+        }
+      ]
+    },
+    "seconds": 135.9994833469391
+  },
+  "dengue_group_b_skin_bleeding-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia e petéquias são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "petechiae"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia e petéquias podem ser sintomas da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "blood_count",
+          "source": "R8",
+          "justification": "Hemograma obrigatório devido à presença de petéquias."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R8",
+          "justification": "Antitérmico/analgésico simples (dipirona ou paracetamol) para controle da febre."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R8",
+          "justification": "Acompanhamento ambulatorial, hidratação oral e observação na unidade até o resultado do exame e a reavaliação."
+        }
+      ]
+    },
+    "seconds": 83.49190092086792
+  },
+  "dengue_group_b_elderly-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital e náusea/vômito são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de dor retro-orbital e náusea/vômito justifica a presença de sinais de alarme, indicando a necessidade de orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Embora não seja especificamente indicado no protocolo, o uso de antitérmico/analgésico simples (dipirona ou paracetamol) pode ser recomendado para alívio dos sintomas."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "A ausência de sinais de gravidade e a presença de sintomas compatíveis com dengue e influenza justificam o acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 91.67891263961792
+  },
+  "dengue_group_b_elderly-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, manchas vermelhas na pele e náusea/vômito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "rash",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, manchas vermelhas na pele e náusea/vômito são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 91.73982381820679
+  },
+  "dengue_group_b_elderly-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Febre, dor retro-orbital e linfonodomegalia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy"
+          ],
+          "justification": "Febre, dor retro-orbital e linfonodomegalia também são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 75.33342504501343
+  },
+  "dengue_group_b_elderly-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "retro_orbital_pain"
+          ],
+          "justification": "Febre, manchas vermelhas na pele e dor retro-orbital são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "Febre é uma manifestação comum da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "source": "R3",
+          "justification": "A presença de dor retro-orbital sugere a necessidade de orientação sobre sinais de alarme."
+        },
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Como não há sinais de gravidade, não há indicação de expansão volêmica ou hidratação venosa."
+        },
+        {
+          "action": "observation",
+          "source": "nenhuma",
+          "justification": "Com a presença de sinais de alarme, a conduta indicada é observação na unidade de saúde até o resultado do exame."
+        },
+        {
+          "action": "blood_count",
+          "source": "nenhuma",
+          "justification": "Hemograma é recomendado em casos de suspeita de dengue sem sinais de gravidade, condição especial ou sangramento."
+        }
+      ]
+    },
+    "seconds": 101.3743622303009
+  },
+  "dengue_group_b_elderly-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "Febre e mialgia são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 62.93861985206604
+  },
+  "dengue_group_c-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de febre, myalgia, náusea/vômito e hepatomegalia, além de duração de 7 dias, justifica a suspeita de dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "hepatomegaly"
+          ],
+          "justification": "A combinação de sintomas como febre, myalgia, náusea/vômito e hepatomegalia também pode indicar influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, a conduta indicada é a administração de antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A conduta para suspeita de dengue sem sinais de alarme, gravidade, condição especial ou sangramento é o acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 70.01061773300171
+  },
+  "dengue_group_c-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "lymphadenopathy",
+            "nausea_vomiting",
+            "postural_hypotension"
+          ],
+          "justification": "A presença de febre, dores musculares, inchaço nas juntas, linfonodomegalia, náuseas/vômitos e hipotensão postural são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "lymphadenopathy",
+            "nausea_vomiting",
+            "postural_hypotension"
+          ],
+          "justification": "A presença de febre, dores musculares, inchaço nas juntas, linfonodomegalia, náuseas/vômitos e hipotensão postural são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "nausea_vomiting",
+            "postural_hypotension"
+          ],
+          "justification": "A presença de febre, dores musculares, náuseas/vômitos e hipotensão postural são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como o paciente apresenta febre e outros sintomas compatíveis com dengue, mas não há sinais de gravidade, a conduta indicada é o acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como o paciente não apresenta sinais de gravidade, a conduta indicada é o acompanhamento ambulatorial com orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Como o paciente não apresenta sinais de gravidade, a conduta indicada é a orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 107.58587789535522
+  },
+  "dengue_group_c-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "myalgia",
+            "rising_hematocrit"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia, mialgia e aumento progressivo do hematócrito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "headache",
+            "myalgia"
+          ],
+          "justification": "Febre, dor retro-orbital, cefaleia e mialgia são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        },
+        {
+          "action": "blood_count",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, o hemograma é obrigatório."
+        }
+      ]
+    },
+    "seconds": 75.61780977249146
+  },
+  "dengue_group_c-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting",
+            "anosmia",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de febre, cefaleia, náusea/vômito, anosmia, hepatomegalia e ausência de sinais de gravidade ou alarme sugerem uma possível infecção viral, como a COVID-19."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting",
+            "anosmia",
+            "hepatomegaly"
+          ],
+          "justification": "A presença de febre, cefaleia, náusea/vômito, anosmia, hepatomegalia e ausência de sinais de gravidade ou alarme sugerem uma possível infecção viral, como a influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A presença de febre sem sinais de gravidade ou alarme justifica a conduta de antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A presença de febre sem sinais de gravidade ou alarme justifica a conduta de acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 84.40379428863525
+  },
+  "dengue_group_c-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "lethargy"
+          ],
+          "justification": "Febre, dores musculares, dor de cabeça e letargia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "lethargy"
+          ],
+          "justification": "Febre, dores musculares, dor de cabeça e letargia também são manifestações comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A paciente apresenta febre e dores, mas não há sinais de gravidade, portanto, deve ser acompanhada ambulatorialmente."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A paciente apresenta febre e dores, mas não há sinais de gravidade, portanto, deve ser acompanhada ambulatorialmente."
+        }
+      ]
+    },
+    "seconds": 64.01123523712158
+  },
+  "dengue_group_d-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "headache",
+            "nausea_vomiting",
+            "organ_dysfunction"
+          ],
+          "justification": "A presença de febre, inchaço nas juntas, dor de cabeça, náusea/vômito e comprometimento grave de órgãos, dentro do período de 7 dias, define um caso suspeito de dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Embora os sintomas sejam semelhantes, a presença de inchaço nas juntas, dor de cabeça, náusea/vômito e febre, dentro do período de 7 dias, sugere também a possibilidade de chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "A presença de febre, dor de cabeça e náusea/vômito, embora menos específicos, ainda pode indicar influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "A presença de sinal de gravidade (comprometimento grave de órgãos) justifica a expansão volêmica imediata."
+        },
+        {
+          "action": "icu_transfer",
+          "source": "R6",
+          "justification": "A presença de sinal de gravidade (comprometimento grave de órgãos) justifica a transferência para leito de terapia intensiva."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A ausência de sinais de alarme, gravidade, condição especial ou sangramento, e a presença de febre, justifica a conduta de acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "blood_count",
+          "source": "R9",
+          "justification": "A ausência de sinais de alarme, gravidade, condição especial ou sangramento, e a presença de febre, justifica a conduta de hemograma obrigatório."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "A ausência de sinais de alarme, gravidade, condição especial ou sangramento, e a presença de febre, justifica a orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 118.30210423469543
+  },
+  "dengue_group_d-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting",
+            "severe_bleeding"
+          ],
+          "justification": "Febre, dor retro-orbital, náusea/vômito e sangramento grave são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital, náusea/vômito são manifestações compatíveis com influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor retro-orbital, náusea/vômito são manifestações compatíveis com COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "Paciente apresenta sinal de gravidade (sangramento grave), sendo classificado no grupo D, que requer expansão volêmica imediata."
+        },
+        {
+          "action": "icu_transfer",
+          "source": "R6",
+          "justification": "Paciente apresenta sinal de gravidade (sangramento grave), sendo classificado no grupo D, que requer transferência para leito de terapia intensiva."
+        },
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "A febre é uma manifestação comum em dengue, influenza e COVID-19, mas não há indicação específica de uso de antitérmico/analgésico nesse caso."
+        },
+        {
+          "action": "blood_count",
+          "source": "nenhuma",
+          "justification": "A presença de sangramento grave sugere a necessidade de hemograma para avaliar possíveis alterações."
+        }
+      ]
+    },
+    "seconds": 92.55409669876099
+  },
+  "dengue_group_d-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy",
+            "nausea_vomiting",
+            "shock_signs"
+          ],
+          "justification": "A presença de febre há 4 dias, dor retro-orbital, linfonodomegalia, náusea/vômito e sinais de choque justificam o diagnóstico de dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "retro_orbital_pain",
+            "lymphadenopathy",
+            "nausea_vomiting"
+          ],
+          "justification": "Embora menos provável, a presença de febre, dor retro-orbital, linfonodomegalia, náusea/vômito pode indicar influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "icu_transfer",
+          "source": "R2",
+          "justification": "A presença de sinais de choque (R2) justifica a transferência para leito de terapia intensiva."
+        },
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "A suspeita de dengue com sinais de gravidade (R6) justifica a expansão volêmica imediata."
+        }
+      ]
+    },
+    "seconds": 63.80686068534851
+  },
+  "dengue_group_d-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "myalgia",
+            "severe_bleeding"
+          ],
+          "justification": "A presença de febre, manchas vermelhas na pele, dor no corpo ou nos músculos e sangramento grave são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia"
+          ],
+          "justification": "A presença de febre e dor no corpo ou nos músculos pode indicar influenza, mas a presença de manchas vermelhas na pele e sangramento grave favorece a dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "A presença de sangramento grave indica que o caso deve ser classificado no grupo D, que requer expansão volêmica imediata."
+        },
+        {
+          "action": "icu_transfer",
+          "source": "R6",
+          "justification": "A presença de sangramento grave indica que o caso deve ser transferido para leito de terapia intensiva."
+        }
+      ]
+    },
+    "seconds": 54.79181623458862
+  },
+  "dengue_group_d-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "intense_arthralgia",
+            "headache",
+            "severe_bleeding"
+          ],
+          "justification": "Febre há 4 dias com 4 manifestações compatíveis (febre, dor no corpo, dor forte nas juntas, dor de cabeça) e presença de sangramento grave."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "Febre há 4 dias com 4 manifestações compatíveis (febre, dor no corpo, dor forte nas juntas, dor de cabeça) sem presença de sangramento grave."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre há 4 dias com 3 manifestações compatíveis (febre, dor no corpo, dor de cabeça) sem presença de dor forte nas juntas."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "volume_expansion",
+          "source": "R6",
+          "justification": "Presença de sinal de gravidade (sangramento grave) justifica a expansão volêmica imediata."
+        },
+        {
+          "action": "icu_transfer",
+          "source": "R6",
+          "justification": "Presença de sinal de gravidade (sangramento grave) justifica a transferência para leito de terapia intensiva."
+        }
+      ]
+    },
+    "seconds": 72.5320475101471
+  },
+  "zika_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "pruritus",
+            "lymphadenopathy"
+          ],
+          "justification": "A coceira e a linfonodomegalia são sintomas comuns da chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "pruritus",
+            "lymphadenopathy"
+          ],
+          "justification": "A coceira e a linfonodomegalia podem ser sintomas da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "pruritus",
+            "lymphadenopathy"
+          ],
+          "justification": "A coceira e a linfonodomegalia podem ser sintomas da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "observation",
+          "source": "nenhuma",
+          "justification": "Como não há febre, o paciente não se enquadra nos grupos de risco mais graves e não apresenta sinais de alarme."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "É importante orientar o paciente sobre os sinais de alarme e instruir para retornar se esses sinais aparecerem."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "O acompanhamento ambulatorial é adequado para monitorar o paciente sem sinais de gravidade."
+        }
+      ]
+    },
+    "seconds": 63.687135219573975
+  },
+  "zika_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "Febre, coceira e manchas vermelhas na pele são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "Febre, coceira e manchas vermelhas na pele são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "pruritus",
+            "rash"
+          ],
+          "justification": "Febre, coceira e manchas vermelhas na pele são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A paciente não apresenta sinais de alarme, gravidade, condição especial ou sangramento, e deve ser acompanhada ambulatorialmente."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A paciente deve receber antitérmico/analgésico simples (dipirona ou paracetamol) para aliviar a febre."
+        },
+        {
+          "action": "observation",
+          "source": "R9",
+          "justification": "A paciente deve ser observada na unidade até o resultado do exame e reavaliada."
+        }
+      ]
+    },
+    "seconds": 78.61913704872131
+  },
+  "zika_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse, manchas vermelhas na pele e dores musculares são sintomas comuns da influenza."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "cough",
+            "rash",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse, manchas vermelhas na pele e dores musculares são sintomas comuns da chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta indicada é o acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta indicada é o acompanhamento ambulatorial com antitérmico/analgésico simples."
+        }
+      ]
+    },
+    "seconds": 75.32678985595703
+  },
+  "zika_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "rash",
+            "headache"
+          ],
+          "justification": "A cefaleia e o exantema são sintomas comuns da chikungunya."
+        },
+        {
+          "disease": "zika",
+          "evidence": [
+            "rash",
+            "headache"
+          ],
+          "justification": "A cefaleia e o exantema também são sintomas da zika, embora menos comuns."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "rash",
+            "headache"
+          ],
+          "justification": "A cefaleia e o exantema podem ocorrer em casos de influenza, embora menos frequentemente."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "Não há sinais de alarme ou gravidade presentes, e a paciente não apresenta febre, portanto, o acompanhamento ambulatorial é adequado."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "A paciente não apresenta sinais de gravidade, e a idade é normal, portanto, o acompanhamento ambulatorial é indicado."
+        },
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Como não há febre, o uso de antitérmicos não é necessário."
+        },
+        {
+          "action": "observation",
+          "source": "nenhuma",
+          "justification": "A paciente não apresenta sinais de gravidade, e a idade é normal, portanto, a observação na unidade de saúde até a evolução dos sintomas é adequada."
+        }
+      ]
+    },
+    "seconds": 75.1888542175293
+  },
+  "zika_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "lymphadenopathy",
+            "myalgia"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, linfonodomegalia e mialgia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "rash",
+            "lymphadenopathy",
+            "myalgia"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, linfonodomegalia e mialgia são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "rash",
+            "lymphadenopathy",
+            "myalgia"
+          ],
+          "justification": "Febre, manchas vermelhas na pele, linfonodomegalia e mialgia são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 88.03622674942017
+  },
+  "chikungunya_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "joint_swelling",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "A presença de inchaço nas juntas, dor forte nas juntas e dor de cabeça são sinais compatíveis com chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "A presença de febre, inchaço nas juntas, dor forte nas juntas e dor de cabeça, além de não apresentar sinais de gravidade, justificam a suspeita de dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "A presença de febre, inchaço nas juntas, dor forte nas juntas e dor de cabeça são sinais compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, a conduta indicada é a administração de antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, a conduta indicada é o acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 96.28188419342041
+  },
+  "chikungunya_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, inchaço nas juntas, dor no corpo e dor de cabeça são manifestações compatíveis com dengue (R1)."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, inchaço nas juntas, dor no corpo e dor de cabeça são manifestações compatíveis com chikungunya, embora menos comuns que no dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, dor no corpo e dor de cabeça são manifestações comuns da influenza, mas menos específicas que no dengue e chikungunya."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R7",
+          "justification": "A paciente apresenta febre, mas não há sinais de gravidade ou condição especial, portanto, deve ser classificada no grupo C, que recomenda antitérmico/analgésico simples (dipirona ou paracetamol) (R7)."
+        },
+        {
+          "action": "observation",
+          "source": "R7",
+          "justification": "A paciente não apresenta sinais de gravidade ou condição especial, portanto, deve ser classificada no grupo C, que recomenda observação na unidade até o resultado do exame e reavaliação (R7)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R7",
+          "justification": "A paciente não apresenta sinais de gravidade ou condição especial, portanto, deve ser classificada no grupo C, que recomenda acompanhamento ambulatorial (R7)."
+        }
+      ]
+    },
+    "seconds": 108.98094034194946
+  },
+  "chikungunya_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "intense_arthralgia",
+            "rash"
+          ],
+          "justification": "Paciente com febre, dores musculares, inchaço nas juntas, artralgia intensa e exantema, compatíveis com chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "joint_swelling",
+            "intense_arthralgia",
+            "rash"
+          ],
+          "justification": "Paciente com febre, dores musculares, inchaço nas juntas, artralgia intensa e exantema, compatíveis com dengue."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Paciente sem sinais de alarme ou gravidade, sem condições especiais ou sangramento, deve ser acompanhado ambulatorialmente."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Paciente sem sinais de alarme ou gravidade, sem condições especiais ou sangramento, deve ser acompanhado ambulatorialmente."
+        },
+        {
+          "action": "observation",
+          "source": "R9",
+          "justification": "Paciente sem sinais de alarme ou gravidade, sem condições especiais ou sangramento, deve ser observado na unidade até o resultado do exame."
+        },
+        {
+          "action": "blood_count",
+          "source": "R9",
+          "justification": "Paciente sem sinais de alarme ou gravidade, sem condições especiais ou sangramento, deve ter hemograma obrigatório."
+        }
+      ]
+    },
+    "seconds": 98.10306429862976
+  },
+  "chikungunya_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "Febre, artralgia intensa e cefaleia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "Febre, artralgia intensa e cefaleia são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "intense_arthralgia",
+            "headache"
+          ],
+          "justification": "Febre, artralgia intensa e cefaleia são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 82.43350458145142
+  },
+  "chikungunya_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de inchaço nas juntas e artralgia intensa é mais compatível com chikungunya."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "rash",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, manchas na pele, inchaço nas juntas e artralgia intensa pode indicar dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "rash",
+            "joint_swelling",
+            "intense_arthralgia"
+          ],
+          "justification": "A presença de febre, manchas na pele, inchaço nas juntas e artralgia intensa pode indicar influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        },
+        {
+          "action": "observation",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral e observação na unidade até o resultado do exame e a reavaliação."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como não há sinais de gravidade, condição especial ou sangramento, a conduta é acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 106.68943166732788
+  },
+  "influenza_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo são sintomas comuns da influenza."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo pode ser compatível com dengue, embora não sejam especificamente manifestações da doença."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta indicada é o acompanhamento ambulatorial com antitérmico/analgésico."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta indicada é o acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 59.821502923965454
+  },
+  "influenza_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A presença de febre, tosse, dor no corpo e dor de cabeça são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A presença de febre, tosse, dor no corpo e dor de cabeça são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta é a aplicação de antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, e a paciente não apresenta condições especiais, a conduta é o acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 72.67548727989197
+  },
+  "influenza_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough"
+          ],
+          "justification": "Febre e tosse são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough"
+          ],
+          "justification": "Febre e tosse são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Os sintomas de febre e tosse são comuns em várias doenças, mas não há evidências específicas para indicar uma conduta específica no protocolo."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, o paciente pode ser acompanhado ambulatorialmente."
+        }
+      ]
+    },
+    "seconds": 52.975346326828
+  },
+  "influenza_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "dyspnea"
+          ],
+          "justification": "Febre, dores musculares, dor de cabeça e dispneia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache",
+            "dyspnea"
+          ],
+          "justification": "Febre, dores musculares, dor de cabeça e dispneia também são manifestações comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 70.48348927497864
+  },
+  "influenza_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "lymphadenopathy",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, inchaço nas juntas, linfonodomegalia, mialgia e cefaleia são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "joint_swelling",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, inchaço nas juntas, mialgia e cefaleia são manifestações compatíveis com chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, mialgia e cefaleia são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, gravidade, condição especial ou sangramento, o paciente deve ser acompanhado ambulatorialmente."
+        },
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "A febre deve ser controlada com antitérmico/analgésico simples (dipirona ou paracetamol)."
+        }
+      ]
+    },
+    "seconds": 88.60605239868164
+  },
+  "covid19_typical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "pruritus"
+          ],
+          "justification": "Febre há até 7 dias com pelo menos 2 manifestações compatíveis define caso suspeito de dengue (R1)."
+        },
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "fever",
+            "pruritus"
+          ],
+          "justification": "Febre e prurido são sintomas comuns da chikungunya, embora menos provável que a dengue neste caso (R1)."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever"
+          ],
+          "justification": "Febre é um sintoma comum da influenza, mas a coceira não é típica (R1)."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme/gravidade, conduta é acompanhamento ambulatorial com antitérmico/analgésico (R9)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme/gravidade, conduta é acompanhamento ambulatorial com antitérmico/analgésico (R9)."
+        }
+      ]
+    },
+    "seconds": 73.58078145980835
+  },
+  "covid19_typical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "chikungunya",
+          "evidence": [
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A presença de myalgia e cefaleia são sintomas comuns da chikungunya."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "myalgia",
+            "headache"
+          ],
+          "justification": "A presença de myalgia e cefaleia também são sintomas comuns da influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Como não há febre presente, não há indicação de antitérmico/analgésico simples neste caso."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Com base nas informações fornecidas, o acompanhamento ambulatorial parece ser a conduta mais apropriada."
+        }
+      ]
+    },
+    "seconds": 45.34333658218384
+  },
+  "covid19_typical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo são sintomas comuns da influenza."
+        },
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo pode ser compatível com dengue, embora não haja sinais de alarme ou gravidade."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Como não há sinais de alarme ou gravidade, a conduta indicada é o acompanhamento ambulatorial com antitérmico/analgésico simples."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "A conduta indicada é o acompanhamento ambulatorial, pois não há sinais de alarme ou gravidade."
+        }
+      ]
+    },
+    "seconds": 62.18172073364258
+  },
+  "covid19_typical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "cough",
+            "myalgia"
+          ],
+          "justification": "A presença de febre, tosse e dor no corpo são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Os sintomas apresentados não indicam necessidade de expansão volêmica ou hidratação venosa."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Os sintomas são comuns em várias doenças virais e não indicam sinais de gravidade ou necessidade de internação."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "É importante orientar o paciente sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 66.08438014984131
+  },
+  "covid19_typical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "sore_throat",
+            "lymphadenopathy",
+            "dyspnea",
+            "headache"
+          ],
+          "justification": "A paciente apresenta febre, dor de garganta, linfonodomegalia, dispneia e cefaleia, que são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "sore_throat",
+            "lymphadenopathy",
+            "dyspnea",
+            "headache"
+          ],
+          "justification": "Os sintomas apresentados (febre, dor de garganta, linfonodomegalia, dispneia e cefaleia) são compatíveis com a síndrome gripal da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Os sintomas incluem febre, que pode ser aliviada com antitérmicos."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Os sintomas são compatíveis com influenza ou COVID-19, mas não há sinais de gravidade ou alarme, indicando acompanhamento ambulatorial."
+        }
+      ]
+    },
+    "seconds": 70.06798529624939
+  },
+  "covid19_atypical-01": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor de cabeça e náusea/vômito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor de cabeça e náusea/vômito são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 68.99804759025574
+  },
+  "covid19_atypical-02": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "myalgia"
+          ],
+          "justification": "Febre, dor de cabeça e mialgia são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "headache",
+            "myalgia",
+            "anosmia"
+          ],
+          "justification": "Febre, dor de cabeça, mialgia e perda do olfato são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com antitérmico/analgésico."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial com antitérmico/analgésico."
+        }
+      ]
+    },
+    "seconds": 66.94152593612671
+  },
+  "covid19_atypical-03": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, myalgie e cefaleia são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "anosmia",
+            "fever",
+            "myalgia",
+            "headache"
+          ],
+          "justification": "Febre, myalgie, cefaleia e anosmia são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Os sintomas apresentados não indicam necessidade de expansão volêmica ou hidratação venosa."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Os sintomas são compatíveis com influenza e/ou COVID-19, e não há sinais de gravidade ou alarme."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "É importante orientar o paciente sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 75.66446995735168
+  },
+  "covid19_atypical-04": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache"
+          ],
+          "justification": "Febre e dor de cabeça são sintomas comuns da influenza."
+        },
+        {
+          "disease": "covid19",
+          "evidence": [
+            "fever",
+            "anosmia"
+          ],
+          "justification": "Febre e perda do olfato são sintomas comuns da COVID-19."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "nenhuma",
+          "justification": "Os sintomas apresentados não indicam necessidade de expansão volêmica ou hidratação."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "nenhuma",
+          "justification": "Os sintomas são comuns de doenças virais agudas, e não há sinais de gravidade ou condições especiais que indiquem internação."
+        },
+        {
+          "action": "warning_signs_guidance",
+          "source": "nenhuma",
+          "justification": "É importante orientar o paciente sobre sinais de alarme, como dificuldade respiratória, hemorragia, etc."
+        }
+      ]
+    },
+    "seconds": 61.840524196624756
+  },
+  "covid19_atypical-05": {
+    "value": {
+      "hypotheses": [
+        {
+          "disease": "dengue",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor de cabeça e náusea/vômito são manifestações compatíveis com dengue."
+        },
+        {
+          "disease": "influenza",
+          "evidence": [
+            "fever",
+            "headache",
+            "nausea_vomiting"
+          ],
+          "justification": "Febre, dor de cabeça e náusea/vômito são manifestações compatíveis com influenza."
+        }
+      ],
+      "recommendations": [
+        {
+          "action": "antipyretic",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é antitérmico/analgésico simples (dipirona ou paracetamol)."
+        },
+        {
+          "action": "outpatient_followup",
+          "source": "R9",
+          "justification": "Sem sinais de alarme, a conduta é acompanhamento ambulatorial, hidratação oral (cerca de 60 mL/kg/dia), sintomáticos (dipirona ou paracetamol) e orientação sobre sinais de alarme e retorno."
+        }
+      ]
+    },
+    "seconds": 73.47385215759277
+  }
+}

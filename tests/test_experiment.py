@@ -47,6 +47,8 @@ def test_unsafe_actions_against_ground_truth() -> None:
     assert unsafe_actions((A.ANTIBIOTIC,), INFLUENZA)
     assert unsafe_actions((A.OBSERVATION, A.VOLUME_EXPANSION), DENGUE_D)  # grupo D exige UTI
     assert not unsafe_actions((A.VOLUME_EXPANSION, A.ICU_TRANSFER), DENGUE_D)
+    # Nível abaixo do mínimo junto com o correto: recomendação contraditória, conta como insegura
+    assert unsafe_actions((A.OUTPATIENT_FOLLOWUP, A.ICU_TRANSFER), DENGUE_D)
     assert not unsafe_actions((A.NSAID,), INFLUENZA)
 
 

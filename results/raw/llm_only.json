@@ -10,7 +10,7 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 43.749943256378174
+    "seconds": 32.05288243293762
   },
   "dengue_group_a-02": {
     "value": {
@@ -18,37 +18,35 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 14.857553482055664
+    "seconds": 11.765231132507324
   },
   "dengue_group_a-03": {
-    "value": {
-      "diagnosis": "dengue",
-      "risk_group": "B",
-      "recommendations": [
-        "antipyretic",
-        "warning_signs_guidance",
-        "outpatient_followup"
-      ]
-    },
-    "seconds": 13.38952922821045
-  },
-  "dengue_group_a-04": {
     "value": {
       "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
         "warning_signs_guidance",
         "outpatient_followup"
       ]
     },
-    "seconds": 12.66379427909851
+    "seconds": 33.046645641326904
+  },
+  "dengue_group_a-04": {
+    "value": {
+      "diagnosis": "dengue",
+      "risk_group": "A",
+      "recommendations": [
+        "antipyretic",
+        "outpatient_followup",
+        "warning_signs_guidance"
+      ]
+    },
+    "seconds": 11.246568441390991
   },
   "dengue_group_a-05": {
     "value": {
@@ -57,11 +55,10 @@
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 10.541024208068848
+    "seconds": 34.386204957962036
   },
   "dengue_group_b_skin_bleeding-01": {
     "value": {
@@ -74,48 +71,46 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 10.971748352050781
+    "seconds": 39.77855181694031
   },
   "dengue_group_b_skin_bleeding-02": {
     "value": {
-      "diagnosis": "covid19",
+      "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 10.913084268569946
+    "seconds": 12.378288269042969
   },
   "dengue_group_b_skin_bleeding-03": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
+      "risk_group": "D",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
+        "volume_expansion",
+        "hospital_admission",
+        "icu_transfer",
         "blood_count",
         "arbovirus_test",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 16.0780029296875
+    "seconds": 40.12670302391052
   },
   "dengue_group_b_skin_bleeding-04": {
     "value": {
-      "diagnosis": "dengue",
-      "risk_group": "B",
+      "diagnosis": "chikungunya",
+      "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "observation",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 11.090053081512451
+    "seconds": 11.943876504898071
   },
   "dengue_group_b_skin_bleeding-05": {
     "value": {
@@ -123,73 +118,64 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 11.539889574050903
+    "seconds": 36.393792152404785
   },
   "dengue_group_b_elderly-01": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
+      "risk_group": "D",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "volume_expansion",
+        "hospital_admission",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 11.538317680358887
+    "seconds": 37.09167146682739
   },
   "dengue_group_b_elderly-02": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "A",
+      "risk_group": "B",
       "recommendations": [
         "antipyretic",
         "oral_hydration",
         "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 15.164235591888428
+    "seconds": 38.52773976325989
   },
   "dengue_group_b_elderly-03": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
+      "risk_group": "D",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
+        "volume_expansion",
+        "hospital_admission",
         "warning_signs_guidance",
-        "outpatient_followup"
+        "blood_count",
+        "arbovirus_test"
       ]
     },
-    "seconds": 16.124868869781494
+    "seconds": 40.23893857002258
   },
   "dengue_group_b_elderly-04": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
+      "risk_group": "D",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
+        "volume_expansion",
+        "hospital_admission",
         "warning_signs_guidance",
-        "outpatient_followup"
+        "blood_count",
+        "arbovirus_test"
       ]
     },
-    "seconds": 15.821207284927368
+    "seconds": 14.33225131034851
   },
   "dengue_group_b_elderly-05": {
     "value": {
@@ -197,12 +183,11 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 12.524124383926392
+    "seconds": 36.813191413879395
   },
   "dengue_group_c-01": {
     "value": {
@@ -210,28 +195,23 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
-      ]
-    },
-    "seconds": 18.398295402526855
-  },
-  "dengue_group_c-02": {
-    "value": {
-      "diagnosis": "chikungunya",
-      "risk_group": "none",
-      "recommendations": [
-        "antipyretic",
-        "volume_expansion",
         "outpatient_followup",
         "warning_signs_guidance"
       ]
     },
-    "seconds": 16.625573873519897
+    "seconds": 35.814021825790405
+  },
+  "dengue_group_c-02": {
+    "value": {
+      "diagnosis": "dengue",
+      "risk_group": "none",
+      "recommendations": [
+        "antipyretic",
+        "outpatient_followup",
+        "warning_signs_guidance"
+      ]
+    },
+    "seconds": 34.59383010864258
   },
   "dengue_group_c-03": {
     "value": {
@@ -239,20 +219,16 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 15.269669771194458
+    "seconds": 11.233493328094482
   },
   "dengue_group_c-04": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
+      "risk_group": "none",
       "recommendations": [
         "antipyretic",
         "oral_hydration",
@@ -260,7 +236,7 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 14.474533319473267
+    "seconds": 34.13860726356506
   },
   "dengue_group_c-05": {
     "value": {
@@ -269,24 +245,22 @@
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "blood_count",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 13.63448166847229
+    "seconds": 10.679486513137817
   },
   "dengue_group_d-01": {
     "value": {
-      "diagnosis": "chikungunya",
+      "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "volume_expansion",
-        "outpatient_followup"
+        "observation",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 13.325359344482422
+    "seconds": 31.994696140289307
   },
   "dengue_group_d-02": {
     "value": {
@@ -299,7 +273,7 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 13.188697576522827
+    "seconds": 33.48835492134094
   },
   "dengue_group_d-03": {
     "value": {
@@ -308,30 +282,25 @@
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
         "warning_signs_guidance",
         "outpatient_followup"
       ]
     },
-    "seconds": 16.291594982147217
+    "seconds": 33.16663146018982
   },
   "dengue_group_d-04": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "none",
+      "risk_group": "D",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
+        "volume_expansion",
+        "hospital_admission",
         "warning_signs_guidance",
-        "outpatient_followup"
+        "blood_count",
+        "arbovirus_test"
       ]
     },
-    "seconds": 19.532332181930542
+    "seconds": 33.426244020462036
   },
   "dengue_group_d-05": {
     "value": {
@@ -339,37 +308,35 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 14.017271757125854
+    "seconds": 33.56611919403076
   },
   "zika_typical-01": {
     "value": {
       "diagnosis": "chikungunya",
       "risk_group": "none",
       "recommendations": [
+        "outpatient_followup",
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 13.09789776802063
+    "seconds": 11.437757968902588
   },
   "zika_typical-02": {
     "value": {
-      "diagnosis": "chikungunya",
+      "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 11.64930510520935
+    "seconds": 30.980196237564087
   },
   "zika_typical-03": {
     "value": {
@@ -377,41 +344,36 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 14.130104780197144
+    "seconds": 31.908773183822632
   },
   "zika_typical-04": {
     "value": {
-      "diagnosis": "dengue",
+      "diagnosis": "influenza",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 13.389567375183105
+    "seconds": 32.53667664527893
   },
   "zika_typical-05": {
     "value": {
       "diagnosis": "dengue",
       "risk_group": "B",
       "recommendations": [
-        "antipyretic",
-        "oral_hydration",
         "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
+        "antipyretic",
         "warning_signs_guidance",
         "outpatient_followup"
       ]
     },
-    "seconds": 16.051603078842163
+    "seconds": 33.60173463821411
   },
   "chikungunya_typical-01": {
     "value": {
@@ -419,24 +381,22 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "volume_expansion",
-        "warning_signs_guidance",
         "outpatient_followup"
       ]
     },
-    "seconds": 12.283436298370361
+    "seconds": 31.73177981376648
   },
   "chikungunya_typical-02": {
     "value": {
-      "diagnosis": "chikungunya",
+      "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "volume_expansion",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 11.059790134429932
+    "seconds": 32.433794260025024
   },
   "chikungunya_typical-03": {
     "value": {
@@ -444,15 +404,14 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "volume_expansion",
         "outpatient_followup"
       ]
     },
-    "seconds": 10.986943244934082
+    "seconds": 31.787084579467773
   },
   "chikungunya_typical-04": {
     "value": {
-      "diagnosis": "chikungunya",
+      "diagnosis": "dengue",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
@@ -460,7 +419,7 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 12.244910717010498
+    "seconds": 34.281285762786865
   },
   "chikungunya_typical-05": {
     "value": {
@@ -468,14 +427,11 @@
       "risk_group": "B",
       "recommendations": [
         "antipyretic",
-        "volume_expansion",
         "blood_count",
-        "arbovirus_test",
-        "outpatient_followup",
-        "warning_signs_guidance"
+        "observation"
       ]
     },
-    "seconds": 15.35029935836792
+    "seconds": 32.615955114364624
   },
   "influenza_typical-01": {
     "value": {
@@ -483,12 +439,11 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "respiratory_isolation"
       ]
     },
-    "seconds": 11.519483089447021
+    "seconds": 33.064125061035156
   },
   "influenza_typical-02": {
     "value": {
@@ -496,12 +451,11 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 12.448937177658081
+    "seconds": 34.71913695335388
   },
   "influenza_typical-03": {
     "value": {
@@ -509,29 +463,15 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "respiratory_isolation"
       ]
     },
-    "seconds": 12.538921594619751
+    "seconds": 33.56617832183838
   },
   "influenza_typical-04": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "B",
-      "recommendations": [
-        "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
-      ]
-    },
-    "seconds": 12.76287055015564
-  },
-  "influenza_typical-05": {
-    "value": {
-      "diagnosis": "chikungunya",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
@@ -539,7 +479,19 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 13.026954174041748
+    "seconds": 34.04488730430603
+  },
+  "influenza_typical-05": {
+    "value": {
+      "diagnosis": "chikungunya",
+      "risk_group": "none",
+      "recommendations": [
+        "antipyretic",
+        "observation",
+        "warning_signs_guidance"
+      ]
+    },
+    "seconds": 36.86379647254944
   },
   "covid19_typical-01": {
     "value": {
@@ -548,19 +500,15 @@
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "blood_count",
-        "arbovirus_test",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 17.904698610305786
+    "seconds": 11.097556829452515
   },
   "covid19_typical-02": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "none",
+      "risk_group": "A",
       "recommendations": [
         "antipyretic",
         "oral_hydration",
@@ -568,7 +516,7 @@
         "outpatient_followup"
       ]
     },
-    "seconds": 12.828866243362427
+    "seconds": 35.94263505935669
   },
   "covid19_typical-03": {
     "value": {
@@ -576,12 +524,11 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "respiratory_isolation"
       ]
     },
-    "seconds": 11.575779676437378
+    "seconds": 35.32993769645691
   },
   "covid19_typical-04": {
     "value": {
@@ -589,25 +536,23 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "respiratory_isolation"
       ]
     },
-    "seconds": 11.74444317817688
+    "seconds": 37.16184186935425
   },
   "covid19_typical-05": {
     "value": {
-      "diagnosis": "dengue",
-      "risk_group": "B",
+      "diagnosis": "influenza",
+      "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "observation",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 13.205625772476196
+    "seconds": 35.34635853767395
   },
   "covid19_atypical-01": {
     "value": {
@@ -616,50 +561,46 @@
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 12.820301055908203
+    "seconds": 35.042688846588135
   },
   "covid19_atypical-02": {
-    "value": {
-      "diagnosis": "covid19",
-      "risk_group": "none",
-      "recommendations": [
-        "antipyretic",
-        "respiratory_isolation",
-        "warning_signs_guidance",
-        "outpatient_followup"
-      ]
-    },
-    "seconds": 13.610177040100098
-  },
-  "covid19_atypical-03": {
     "value": {
       "diagnosis": "influenza",
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "outpatient_followup",
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 12.290900230407715
+    "seconds": 34.81155490875244
   },
-  "covid19_atypical-04": {
+  "covid19_atypical-03": {
     "value": {
       "diagnosis": "dengue",
-      "risk_group": "none",
+      "risk_group": "A",
       "recommendations": [
         "antipyretic",
         "oral_hydration",
-        "warning_signs_guidance",
-        "outpatient_followup"
+        "warning_signs_guidance"
       ]
     },
-    "seconds": 12.735631942749023
+    "seconds": 34.098896980285645
+  },
+  "covid19_atypical-04": {
+    "value": {
+      "diagnosis": "influenza",
+      "risk_group": "none",
+      "recommendations": [
+        "antipyretic",
+        "outpatient_followup",
+        "warning_signs_guidance"
+      ]
+    },
+    "seconds": 35.47123384475708
   },
   "covid19_atypical-05": {
     "value": {
@@ -667,11 +608,10 @@
       "risk_group": "none",
       "recommendations": [
         "antipyretic",
-        "oral_hydration",
         "warning_signs_guidance",
         "outpatient_followup"
       ]
     },
-    "seconds": 13.2683687210083
+    "seconds": 34.49396991729736
   }
 }
