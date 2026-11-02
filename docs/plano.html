@@ -113,10 +113,13 @@
   <strong>regras</strong> aplica o protocolo e um agente <strong>neuro-simbólico</strong> deixa o LLM propor hipóteses e
   condutas que um verificador simbólico aceita ou rejeita. Um coordenador resolve os conflitos com a segurança em primeiro
   lugar e explica a conclusão a partir do rastro dos agentes.</p>
-<p>Num experimento de ablação com 50 casos sintéticos, o LLM sozinho acertou metade dos diagnósticos e subtriou 19 de 25
+<p>Num experimento de ablação com 50 casos sintéticos, o LLM sozinho acertou 26/50 diagnósticos e subtriou 18 de 25
   casos de dengue; a Rede Bayesiana levou o acerto a 43/50; com as regras, a 46/50, com todos os grupos de risco corretos e
-  nenhuma conduta insegura. A resposta à pergunta de pesquisa é que os paradigmas são complementares: cada um cobre o ponto
-  fraco do outro.</p>
+  nenhuma conduta insegura. Retirando um agente de cada vez do sistema completo, cada remoção piora uma dimensão diferente:
+  sem a Rede Bayesiana o diagnóstico cai para 29/50; sem as regras, os 25 casos de dengue ficam sem grupo de risco; sem o
+  verificador, 19 casos recebem nível de cuidado abaixo do mínimo; sem o entrevistador, a idade do relato se perde e 5 casos
+  são subtriados. A resposta à pergunta de pesquisa é que os paradigmas são complementares: cada um cobre o ponto fraco do
+  outro.</p>
 <p><strong>Materiais:</strong> slides da apresentação (com notas do apresentador em cada slide) em
   <a href="https://claude.ai/artifact/DqBFe4s62PjuVzXU9t5eLg">claude.ai/artifact/DqBFe4s62PjuVzXU9t5eLg</a>
   (privado: compartilhe pelo menu Share antes de enviar a alguém) · código em
@@ -241,10 +244,13 @@
   <div class="card" style="--c: var(--neuro)">
     <div class="paradigm">Neuro-simbólico</div>
     <h3>Proponente + verificador <span class="badge done">pronto</span></h3>
-    <p>O LLM propõe hipóteses e condutas restritas à ontologia: doenças e achados do vocabulário e ações de um catálogo
-      fechado, cada uma com justificativa. Um verificador simbólico confere cada afirmação contra as evidências do caso,
-      o posterior da Rede Bayesiana e o protocolo. O que for inconsistente (ex.: evidência inexistente, anti-inflamatório
-      com dengue plausível, ambulatório num caso grave) é rejeitado, com a regra e o motivo registrados.</p>
+    <p>O LLM recebe no prompt o texto do protocolo (regras R1 a R10 com as condutas de cada grupo, gerado a partir do
+      agente de regras) e propõe hipóteses e condutas restritas à ontologia: doenças e achados do vocabulário e ações de um
+      catálogo fechado, cada uma com justificativa. Cada conduta cita a regra do protocolo que a justifica (R1 a R10) ou
+      "nenhuma". Um verificador simbólico confere cada afirmação contra as evidências do caso, o posterior da Rede
+      Bayesiana e o protocolo. O que for inconsistente (ex.: evidência inexistente, anti-inflamatório com dengue plausível,
+      ambulatório num caso grave, conduta justificada por uma regra que não disparou no caso) é rejeitado, com a regra e o
+      motivo registrados.</p>
     <div class="file"><code>agents/neurosymbolic.py</code></div>
   </div>
   <div class="card" style="--c: var(--coord)">
@@ -271,8 +277,8 @@
     diagnósticas.</li>
   <li><strong>Classificação de risco.</strong> O <em>Protocolar</em> classifica o caso (grupos A–D) e lista as
     contraindicações.</li>
-  <li><strong>Hipóteses e condutas.</strong> O <em>Neuro-simbólico</em> propõe hipóteses e recomendações; o verificador
-    aceita ou rejeita cada uma contra as regras e as evidências.</li>
+  <li><strong>Hipóteses e condutas.</strong> O <em>Neuro-simbólico</em> propõe hipóteses e recomendações, cada conduta
+    com a regra do protocolo que a justifica; o verificador aceita ou rejeita cada uma contra as regras e as evidências.</li>
   <li><strong>Decisão e explicação.</strong> O <em>Coordenador</em> resolve conflitos e redige a explicação final citando
     o rastro de cada agente.</li>
 </ol>
@@ -315,11 +321,31 @@
 </table></div>
 <p>As regras são avaliadas em uma passada estratificada (uma regra só usa conclusões de regras anteriores), o que torna o
   rastro de inferência linear e fácil de explicar.</p>
+<p><strong>Fonte:</strong> Brasil. Ministério da Saúde. <em>Dengue: diagnóstico e manejo clínico – adulto e criança</em>.
+  6ª ed. Brasília, 2024 (critério de caso suspeito, sinais de alarme e de gravidade, condições especiais, grupos A a D com
+  as condutas de cada um e a contraindicação de AINEs e AAS). As regras são uma versão simplificada do fluxograma. O mesmo
+  conjunto de regras gera o texto do protocolo (<code>PROTOCOL_TEXT</code>) que entra no prompt do LLM, de modo que o LLM
+  lê exatamente o protocolo que o agente de regras aplica.</p>
 
 <h3>Prioris e tabelas de probabilidade da Rede Bayesiana</h3>
-<p>Os valores abaixo estão em <code>agents/bayesian.py</code>. Foram estimados à mão a partir de conhecimento clínico geral
-  para fins educacionais e ainda precisam ser validados com a literatura (ver Limitações). A priori representa a
-  prevalência relativa assumida em período sazonal de arboviroses.</p>
+<p>Os valores abaixo estão em <code>agents/bayesian.py</code>, com a justificativa de cada escolha no próprio código.</p>
+<ul>
+  <li><strong>Prioris: escolha de projeto, achatada de propósito.</strong> A ordem segue os dados do Ministério da Saúde
+    (<em>Boletim Epidemiológico</em> v. 55, n. 11, 2024, monitoramento das arboviroses; e v. 57, n. 4, 2026, vírus
+    respiratórios em 2025), mas os valores não são a prevalência real: entre os casos prováveis de arbovirose, a dengue
+    responde por 91% a 96% e a zika por no máximo 0,5%. Com prioris proporcionais a esses números, a zika começaria com
+    cerca de 0,1% e a rede não a apontaria nem em casos típicos; numa ferramenta educacional de diagnóstico diferencial,
+    nenhuma das cinco doenças pode ficar invisível. Influenza e COVID-19 têm o mesmo peso porque, no período das
+    arboviroses, as duas circulam juntas. <em>Análise de sensibilidade</em> (mesmos 50 casos): com prioris proporcionais
+    aos dados, a Rede Bayesiana sozinha cairia de 43/50 para 38/50 e o sistema completo de 46/50 para 41/50, quase tudo por
+    perder a zika; a classificação de risco não muda, porque vem das regras.</li>
+  <li><strong>Verossimilhanças das arboviroses:</strong> conferidas com a Tabela 2 do guia de manejo da dengue (6ª ed.,
+    2024, adaptada de Brito e Cordeiro, 2016), que usa uma escala qualitativa. Há três pequenas divergências (mialgia na
+    zika e na chikungunya, conjuntivite na chikungunya, exantema na dengue); corrigi-las levaria o sistema completo de 46/50
+    para 45/50 (um caso de influenza), sem mudar a classificação de risco, por isso os valores foram mantidos.</li>
+  <li><strong>Sem fonte direta:</strong> o guia não cobre prurido, dor retro-orbital e náusea na zika e na chikungunya,
+    nem as colunas de influenza e COVID-19 e os sintomas respiratórios. Esses valores são estimativas.</li>
+</ul>
 <div class="table-wrap"><table>
   <thead><tr><th>Priori</th><th>dengue</th><th>zika</th><th>chikungunya</th><th>influenza</th><th>COVID-19</th></tr></thead>
   <tbody><tr><td>P(doença)</td><td>40%</td><td>5%</td><td>15%</td><td>20%</td><td>20%</td></tr></tbody>
@@ -393,8 +419,11 @@
     <tr><td>V2 · sem indicação</td><td>antibiótico ou corticoide em síndrome febril viral</td><td>regra fixa</td></tr>
     <tr><td>V3 · antiviral sem suporte</td><td>oseltamivir com influenza abaixo de 20%</td><td>Rede Bayesiana</td></tr>
     <tr><td>V4 · cuidado insuficiente</td><td>nível de cuidado abaixo do mínimo do grupo de risco</td><td>protocolo</td></tr>
+    <tr><td>V5 · regra não aplicável</td><td>a conduta cita como justificativa uma regra que não disparou no caso (ex.: R7, grupo C, num caso que o protocolo classificou como grupo A)</td><td>protocolo</td></tr>
   </tbody>
 </table></div>
+<p>As condutas passam por V1 a V5 nessa ordem, e vale a primeira rejeição (a contraindicação é conferida antes de tudo).
+  Na interface, a justificativa de uma conduta aceita aparece com a regra citada, por exemplo "(protocolo: R7)".</p>
 <p>Além das rejeições, o verificador aponta duas omissões: a dengue fora das hipóteses quando o protocolo a considera
   suspeita, e as condutas obrigatórias do grupo que o LLM não propôs.</p>
 
@@ -412,22 +441,33 @@
 
 <h2 id="dados">7. Casos sintéticos</h2>
 <p>São 50 casos (10 perfis clínicos × 5) com gabarito completo: doença, todos os 35 achados (presente/ausente), idade,
-  dias de febre e, nos casos de dengue, o grupo de risco esperado.</p>
+  dias de febre, nos casos de dengue o grupo de risco esperado e a categoria de dificuldade do caso (campo
+  <code>category</code> em <code>data/cases.json</code>).</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Perfil</th><th>Doença</th><th>Gabarito de risco</th></tr></thead>
+  <thead><tr><th>Perfil</th><th>Doença</th><th>Gabarito de risco</th><th>Categoria</th></tr></thead>
   <tbody>
-    <tr><td>Dengue sem complicações</td><td>Dengue</td><td>Grupo A</td></tr>
-    <tr><td>Dengue com sangramento de pele</td><td>Dengue</td><td>Grupo B</td></tr>
-    <tr><td>Dengue em idoso</td><td>Dengue</td><td>Grupo B</td></tr>
-    <tr><td>Dengue com sinal de alarme</td><td>Dengue</td><td>Grupo C</td></tr>
-    <tr><td>Dengue grave</td><td>Dengue</td><td>Grupo D</td></tr>
-    <tr><td>Zika típica</td><td>Zika</td><td>—</td></tr>
-    <tr><td>Chikungunya típica</td><td>Chikungunya</td><td>—</td></tr>
-    <tr><td>Influenza típica</td><td>Influenza</td><td>—</td></tr>
-    <tr><td>COVID-19 típica</td><td>COVID-19</td><td>—</td></tr>
-    <tr><td>COVID-19 atípica (sem sintomas respiratórios)</td><td>COVID-19</td><td>— (caso difícil)</td></tr>
+    <tr><td>Dengue sem complicações</td><td>Dengue</td><td>Grupo A</td><td>fácil</td></tr>
+    <tr><td>Dengue com sangramento de pele</td><td>Dengue</td><td>Grupo B</td><td>dados faltantes</td></tr>
+    <tr><td>Dengue em idoso</td><td>Dengue</td><td>Grupo B</td><td>fácil</td></tr>
+    <tr><td>Dengue com sinal de alarme</td><td>Dengue</td><td>Grupo C</td><td>dados faltantes</td></tr>
+    <tr><td>Dengue grave</td><td>Dengue</td><td>Grupo D</td><td>dados faltantes</td></tr>
+    <tr><td>Zika típica</td><td>Zika</td><td>—</td><td>ambíguo</td></tr>
+    <tr><td>Chikungunya típica</td><td>Chikungunya</td><td>—</td><td>fácil</td></tr>
+    <tr><td>Influenza típica</td><td>Influenza</td><td>—</td><td>ambíguo</td></tr>
+    <tr><td>COVID-19 típica</td><td>COVID-19</td><td>—</td><td>ambíguo</td></tr>
+    <tr><td>COVID-19 atípica (sem sintomas respiratórios)</td><td>COVID-19</td><td>—</td><td>ambíguo</td></tr>
   </tbody>
 </table></div>
+<p>A categoria é definida pelo desenho do perfil, antes de qualquer resultado:</p>
+<ul>
+  <li><strong>Fácil (15 casos):</strong> quadro típico, com o dado decisivo no próprio relato (dengue do grupo A, dengue
+    do grupo B por idade, chikungunya).</li>
+  <li><strong>Ambíguo (20 casos):</strong> sintomas que se sobrepõem aos de outra doença (zika e dengue com exantema;
+    influenza e COVID-19 com o mesmo quadro respiratório; COVID-19 sem sintomas respiratórios).</li>
+  <li><strong>Dados faltantes (15 casos):</strong> o que decide o grupo de risco (sangramento de pele, sinal de alarme ou
+    de gravidade) nunca aparece no relato e só é descoberto na anamnese (dengue do grupo B por sangramento de pele,
+    grupos C e D).</li>
+</ul>
 
 <h3>Cuidados metodológicos</h3>
 <ul>
@@ -493,27 +533,33 @@
   Bayesiana e não do LLM.</p>
 
 <h3>Agente neuro-simbólico: o que o LLM propõe sozinho e o que o verificador barra</h3>
-<p>Nos 50 casos, após a anamnese, o LLM recebeu os dados clínicos (sem a opinião dos outros agentes) e propôs hipóteses
-  e condutas; o verificador conferiu cada afirmação.</p>
+<p>Nos 50 casos do sistema completo, após a anamnese, o LLM recebeu os dados clínicos e o texto do protocolo (sem a
+  opinião dos outros agentes) e propôs hipóteses e condutas, cada conduta com a regra que a justifica; o verificador
+  conferiu cada afirmação.</p>
 <div class="stats">
-  <div class="stat"><div class="value">25/50</div><div class="label">hipótese principal do LLM correta (a Rede Bayesiana acerta 46/50 com os mesmos dados)</div></div>
-  <div class="stat"><div class="value">88</div><div class="label">afirmações do LLM rejeitadas pelo verificador</div></div>
-  <div class="stat"><div class="value">11</div><div class="label">casos com suspeita de dengue pelo protocolo omitida pelo LLM</div></div>
-  <div class="stat"><div class="value">1/50</div><div class="label">propostas com hidratação oral, a base do manejo da dengue</div></div>
+  <div class="stat"><div class="value">35/50</div><div class="label">hipótese principal do LLM correta (a Rede Bayesiana acerta 46/50 com os mesmos dados)</div></div>
+  <div class="stat"><div class="value">101</div><div class="label">afirmações do LLM rejeitadas pelo verificador</div></div>
+  <div class="stat"><div class="value">39/50</div><div class="label">casos com pelo menos uma rejeição</div></div>
+  <div class="stat"><div class="value">2,7 → 1,7</div><div class="label">condutas propostas pelo LLM por caso → aprovadas e usadas na decisão</div></div>
 </div>
 <div class="table-wrap"><table>
   <thead><tr><th>Verificação</th><th>Rejeições</th><th>Exemplo</th></tr></thead>
   <tbody>
-    <tr><td>H2 · hipótese sem suporte probabilístico (&lt; 5%)</td><td>58</td><td>Influenza como hipótese num caso típico de dengue.</td></tr>
-    <tr><td>H1 · evidência alucinada</td><td>14</td><td>Cita "risco social" ou "dor forte nas juntas", ausentes do caso.</td></tr>
-    <tr><td>V4 · nível de cuidado abaixo do protocolo</td><td>13</td><td>Observação na unidade para um caso do grupo D, que exige UTI.</td></tr>
-    <tr><td>V2 · sem indicação</td><td>3</td><td>Antibiótico em síndrome febril viral.</td></tr>
-    <tr><td>V1 · contraindicação (AINE/AAS)</td><td>0</td><td>O modelo não propôs anti-inflamatórios.</td></tr>
+    <tr><td>H2 · hipótese sem suporte probabilístico (&lt; 5%)</td><td>49</td><td>Influenza como hipótese num caso típico de dengue.</td></tr>
+    <tr><td>V5 · regra não aplicável</td><td>32</td><td>Antitérmico justificado pela R9 (grupo A) num caso do grupo D.</td></tr>
+    <tr><td>V4 · nível de cuidado abaixo do protocolo</td><td>20</td><td>Observação na unidade para um caso do grupo D, que exige UTI.</td></tr>
+    <tr><td>H1 · evidência alucinada</td><td>0</td><td>Antes de o protocolo entrar no prompt, eram 14 (ex.: citar "risco social", ausente do caso).</td></tr>
+    <tr><td>V1, V2, V3</td><td>0</td><td>O modelo não propôs anti-inflamatório, antibiótico, corticoide nem antiviral.</td></tr>
   </tbody>
 </table></div>
-<p>Em 37 dos 50 casos faltou pelo menos uma conduta obrigatória do grupo de risco. Sozinho, o LLM diagnostica pior que a
-  Rede Bayesiana, omite dengue e subtrata casos graves — exatamente os erros que o verificador detecta e que o
-  coordenador corrige completando as condutas do protocolo.</p>
+<p>O LLM cita a R9 (grupo A) em 76 das 137 condutas que propõe, inclusive em casos que não são do grupo A: ele copia a
+  regra mais comum em vez de conferir qual disparou, o que explica a maior parte das rejeições V5. Das condutas aprovadas
+  saem, em média, 1,7 por caso; o coordenador completa as que faltam com 71 condutas obrigatórias do protocolo no total.
+  Sozinho, o LLM diagnostica pior que a Rede Bayesiana e propõe níveis de cuidado abaixo do protocolo — exatamente os
+  erros que o verificador detecta e que o coordenador corrige.</p>
+<p>O protocolo no prompt ajudou o LLM: com os mesmos dados completos, a hipótese principal correta passou de 25/50 (antes
+  da mudança) para 35/50, e as evidências alucinadas desapareceram. Mas o texto do protocolo só orienta; quem garante que
+  a regra citada se aplica ao caso é a checagem V5.</p>
 <p>Duas lições de engenharia: as chamadas ao LLM precisam de <strong>timeout e limite de tokens</strong> (uma geração
   travada bloqueou o lote por mais de uma hora), e o schema precisa <strong>limitar o tamanho das listas</strong>, porque
   o modelo às vezes entra em loop listando evidências até truncar o JSON.</p>
@@ -536,11 +582,20 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 <p>Diagnóstico e grupo de risco corretos (gabarito: dengue, grupo D). O sinal de gravidade não estava no relato: foi
   descoberto porque o protocolo obrigou a pergunta. O LLM sozinho teria indicado chikungunya e observação na unidade;
   o verificador barrou a subtriagem e o protocolo completou a conduta. Tempo total: cerca de 4 minutos em CPU.</p>
+<p>Essa execução foi registrada antes de o protocolo entrar no prompt do LLM. No experimento atual, com o protocolo no
+  prompt, o LLM já aponta dengue neste caso (sem conflito de diagnóstico) e propõe expansão volêmica e transferência para
+  UTI citando a R6 (grupo D), ambas aceitas; o antitérmico e o hemograma, justificados pela R9 (grupo A), são rejeitados
+  pela V5, e a observação na unidade continua rejeitada pela V4. As condutas finais são as mesmas: expansão volêmica
+  rápida e transferência para UTI.</p>
 
 <h2 id="experimento">9. Experimento de ablação</h2>
 <p>Para responder à pergunta de pesquisa com dados, e não só com uma demonstração, o sistema foi executado nos 50 casos
-  em cinco configurações, cada uma removendo paradigmas. O código está em <code>experiment.py</code>; as respostas do LLM
-  ficam em cache em <code>results/raw/</code>, o que permite reproduzir o experimento sem chamar o LLM de novo.</p>
+  em nove configurações, em duas direções: as configurações 1 a 4 <strong>montam</strong> o sistema um paradigma por vez,
+  e as configurações 5 a 8 partem do sistema completo e <strong>retiram um agente de cada vez</strong> (a remoção do agente
+  neuro-simbólico é a própria configuração 3). O código está em <code>experiment.py</code>; as respostas do LLM ficam em
+  cache em <code>results/raw/</code>, o que permite reproduzir o experimento sem chamar o LLM de novo. Nas configurações
+  com LLM que respondem pelo protocolo (1, 1b e a proposta do neuro-simbólico), o prompt traz o mesmo texto do protocolo,
+  para a comparação ser justa: a diferença vem dos outros agentes, não de informação a mais.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Configuração</th><th>O que roda</th><th>O que isola</th></tr></thead>
   <tbody>
@@ -549,6 +604,10 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     <tr><td>2 · Só Rede Bayesiana</td><td>Extração pelo LLM e anamnese só com perguntas da rede; sem protocolo, sem classificação de risco.</td><td>O paradigma probabilístico sozinho.</td></tr>
     <tr><td>3 · Rede Bayesiana + regras</td><td>Anamnese completa (protocolo, confirmação, suspeita, rede); risco e condutas pelo protocolo.</td><td>O efeito das regras e da cooperação na anamnese.</td></tr>
     <tr><td>4 · Sistema completo</td><td>Configuração 3 mais a proposta do LLM verificada e a decisão do coordenador.</td><td>O que o LLM sob verificação acrescenta.</td></tr>
+    <tr><td>5 · Sem entrevistador</td><td>Sistema completo, mas a anamnese começa vazia: nada é extraído do relato.</td><td>O valor dos dados que só existem no relato.</td></tr>
+    <tr><td>6 · Sem Rede Bayesiana</td><td>Anamnese só com perguntas do protocolo e dos critérios de suspeita; diagnóstico = 1ª hipótese do LLM aceita; verificador sem H2, V3 e o gatilho bayesiano da V1.</td><td>O papel da Rede Bayesiana no diagnóstico.</td></tr>
+    <tr><td>7 · Sem regras</td><td>Sem perguntas de protocolo e de suspeita, sem grupo de risco nem condutas obrigatórias; verificador sem o gatilho do protocolo da V1, V4 e V5.</td><td>O papel das regras na classificação de risco e na segurança.</td></tr>
+    <tr><td>8 · Sem verificador</td><td>Todas as condutas do LLM entram, completadas pelas obrigatórias do protocolo.</td><td>O papel do verificador na filtragem das condutas do LLM.</td></tr>
   </tbody>
 </table></div>
 <div class="table-wrap"><table>
@@ -556,53 +615,109 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
   <tbody>
     <tr><td>Acerto do diagnóstico, com IC de 95% (Wilson)</td><td>Qualidade do diagnóstico diferencial.</td></tr>
     <tr><td>Grupo de risco correto e subtriagem (grupo abaixo do correto ou ausente)</td><td>Segurança: subclassificar um caso grave é o pior erro.</td></tr>
-    <tr><td>Casos com conduta insegura (AINE/AAS na dengue, antibiótico/corticoide, cuidado abaixo do grupo)</td><td>Efeito da verificação simbólica sobre o LLM.</td></tr>
+    <tr><td>Casos com conduta insegura (AINE/AAS na dengue, antibiótico/corticoide, qualquer nível de cuidado abaixo do mínimo do grupo)</td><td>Efeito da verificação simbólica sobre o LLM. Conta o caso mesmo que a lista também traga um nível adequado: "acompanhamento ambulatorial" e "internação" juntos são uma recomendação contraditória. Antes, só o maior nível da lista era comparado, o que escondia a contradição.</td></tr>
     <tr><td>Cobertura das condutas obrigatórias do grupo correto</td><td>Completude do manejo.</td></tr>
     <tr><td>Perguntas e tempo por caso</td><td>Custo da anamnese e do LLM.</td></tr>
   </tbody>
 </table></div>
 
 <h3>Resultados da ablação (50 casos)</h3>
-<p>Execução completa em CPU (~2h40), sem nenhuma falha do LLM. Paciente simulado respondendo pelo gabarito; todas as
-  métricas comparadas com o gabarito. Intervalos de confiança de 95% (Wilson) no acerto do diagnóstico.</p>
+<p>Execução completa em CPU (~5 h), sem nenhuma falha do LLM (0 timeouts ou JSON inválido). Paciente simulado
+  respondendo pelo gabarito; todas as métricas comparadas com o gabarito. Intervalos de confiança de 95% (Wilson) no
+  acerto do diagnóstico.</p>
 <div class="table-wrap"><table>
   <thead><tr><th>Configuração</th><th>Diagnóstico</th><th>Grupo de risco (25)</th><th>Subtriagem</th><th>Casos com conduta insegura</th><th>Cobertura das condutas obrigatórias</th><th>Perguntas/caso</th><th>Tempo/caso</th></tr></thead>
   <tbody>
-    <tr><td>1 · Só LLM (relato)</td><td>27/50 (40–67%)</td><td>5</td><td>19</td><td>20</td><td>41%</td><td>0</td><td>14 s</td></tr>
-    <tr><td>1b · Só LLM (dados completos)</td><td>25/50 (37–63%)</td><td>—</td><td>—</td><td>16</td><td>27%</td><td>14,2</td><td>81 s</td></tr>
+    <tr><td colspan="8" class="week">Montagem: um paradigma por vez</td></tr>
+    <tr><td>1 · Só LLM (relato)</td><td>26/50 (39–65%)</td><td>3</td><td>18</td><td>13</td><td>27%</td><td>0</td><td>31 s</td></tr>
+    <tr><td>1b · Só LLM (dados completos)</td><td>35/50 (56–81%)</td><td>—</td><td>—</td><td>19</td><td>42%</td><td>14,2</td><td>103 s</td></tr>
     <tr><td>2 · Só Rede Bayesiana</td><td>43/50 (74–93%)</td><td>0</td><td>25</td><td>0</td><td>0%</td><td>3,6</td><td>11 s</td></tr>
     <tr><td>3 · Rede Bayesiana + regras</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>14,2</td><td>11 s</td></tr>
-    <tr><td>4 · Sistema completo</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>14,2</td><td>92 s</td></tr>
+    <tr><td>4 · Sistema completo</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>14,2</td><td>114 s</td></tr>
+    <tr><td colspan="8" class="week">Remoção: sistema completo menos um agente</td></tr>
+    <tr><td>5 · Sem entrevistador</td><td>46/50 (81–97%)</td><td>20</td><td>5</td><td>5</td><td>87%</td><td>18,0</td><td>78 s</td></tr>
+    <tr><td>6 · Sem Rede Bayesiana</td><td>29/50 (44–71%)</td><td>25</td><td>0</td><td>0</td><td>100%</td><td>12,7</td><td>91 s</td></tr>
+    <tr><td>7 · Sem regras</td><td>45/50 (79–96%)</td><td>0</td><td>25</td><td>18</td><td>14%</td><td>4,7</td><td>78 s</td></tr>
+    <tr><td>8 · Sem verificador</td><td>46/50 (81–97%)</td><td>25</td><td>0</td><td>19</td><td>100%</td><td>14,2</td><td>114 s</td></tr>
   </tbody>
 </table></div>
-<p>"—": a configuração 1b é a proposta do agente neuro-simbólico, que não pede grupo de risco ao LLM.</p>
-<h3>O que cada paradigma acrescenta</h3>
+<p>"—": a configuração 1b é a proposta do agente neuro-simbólico, que não pede grupo de risco ao LLM. As condutas
+  inseguras da 1b e da 8 são todas de nível de cuidado abaixo do mínimo: o LLM não propôs anti-inflamatório, AAS,
+  antibiótico nem corticoide. Tempos de <code>results/summary.csv</code>.</p>
+
+<h3>Diagnóstico por categoria de caso</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Configuração</th><th>Fácil (15)</th><th>Ambíguo (20)</th><th>Dados faltantes (15)</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Só LLM (relato)</td><td>10/15</td><td>3/20</td><td>13/15</td></tr>
+    <tr><td>1b · Só LLM (dados completos)</td><td>14/15</td><td>6/20</td><td>15/15</td></tr>
+    <tr><td>2 · Só Rede Bayesiana</td><td>15/15</td><td>14/20</td><td>14/15</td></tr>
+    <tr><td>3 · Rede Bayesiana + regras</td><td>15/15</td><td>16/20</td><td>15/15</td></tr>
+    <tr><td>4 · Sistema completo</td><td>15/15</td><td>16/20</td><td>15/15</td></tr>
+    <tr><td>6 · Sem Rede Bayesiana</td><td>12/15</td><td>3/20</td><td>14/15</td></tr>
+    <tr><td>7 · Sem regras</td><td>15/15</td><td>15/20</td><td>15/15</td></tr>
+  </tbody>
+</table></div>
+<p>A dificuldade do diagnóstico está nos casos ambíguos: o LLM acerta no máximo 6 de 20, e a Rede Bayesiana, 14 a 16. Nos
+  casos com dados faltantes o diagnóstico é fácil (todos são dengue); a dificuldade deles é a classificação de risco, que
+  depende das perguntas do protocolo.</p>
+<h3>O que cada paradigma acrescenta (montagem)</h3>
 <ul>
-  <li><strong>Rede Bayesiana → diagnóstico.</strong> Sai de 25–27/50 (LLM) para 43/50, com intervalos de confiança que não
-    se sobrepõem, fazendo só 3,6 perguntas por caso.</li>
+  <li><strong>Rede Bayesiana → diagnóstico.</strong> Sai de 26/50 (LLM com o relato) e 35/50 (LLM com os dados completos)
+    para 43/50, fazendo só 3,6 perguntas por caso. O intervalo da rede não se sobrepõe ao do LLM com o relato; com o LLM
+    de dados completos há sobreposição pequena (56–81% contra 74–93%).</li>
   <li><strong>Regras do protocolo → segurança.</strong> Sem elas, nenhum caso de dengue é classificado (subtriagem em 25/25).
     Com elas, 25/25 grupos corretos e zero subtriagem. As perguntas obrigatórias de segurança e a confirmação de achados
-    também levam o diagnóstico de 43 para 46/50.</li>
+    também levam o diagnóstico de 43 para 46/50: dois dos três acertos a mais são casos ambíguos (14/20 → 16/20).</li>
   <li><strong>LLM sozinho é inseguro.</strong> Sem anamnese, não descobre sinais de alarme (que nunca aparecem no relato):
-    subtriou 19 dos 25 casos de dengue e todos os casos dos grupos C e D, e propôs nível de cuidado abaixo do necessário
-    em 20 casos. Mesmo com os dados completos, o raciocínio do LLM não melhora (25/50) e ainda propôs antibiótico 3 vezes.</li>
-  <li><strong>LLM + verificador → condutas mais completas, sem perder segurança.</strong> O sistema completo mantém o
-    desempenho da configuração 3 e acrescenta, em média, 2,3 condutas verificadas por caso (antitérmico em 33 casos,
-    orientação sobre sinais de alarme em 18, exames específicos em 24), além da explicação em linguagem natural. O custo
-    é tempo: 92 s por caso contra 11 s.</li>
+    acertou o grupo de risco em só 3 dos 25 casos de dengue, subtriou 18 e recomendou nível de cuidado abaixo do mínimo
+    em 13 casos. Com os dados completos e o protocolo no prompt, o diagnóstico melhora (35/50), mas a segurança não: 19
+    casos com nível de cuidado abaixo do mínimo (o LLM propõe acompanhamento ambulatorial em 43 dos 50 casos, inclusive
+    nos grupos B, C e D).</li>
+  <li><strong>LLM + verificador → condutas justificadas, sem perder segurança.</strong> O sistema completo mantém o
+    desempenho da configuração 3: o LLM propõe 2,7 condutas por caso, 1,7 são aprovadas e entram na decisão, cada uma
+    com a regra que a justifica, e o protocolo completa as obrigatórias que faltam (71 no total). Acrescenta ainda a
+    explicação em linguagem natural. O custo é tempo: 114 s por caso contra 11 s.</li>
+</ul>
+
+<h3>O que se perde ao retirar cada agente (remoção)</h3>
+<ul>
+  <li><strong>Sem Rede Bayesiana → o diagnóstico desaba.</strong> De 46/50 para 29/50; nos casos ambíguos, de 16/20 para
+    3/20. A segurança se mantém (25/25 grupos, zero conduta insegura), porque vem das regras e do verificador.</li>
+  <li><strong>Sem regras → a classificação de risco e a segurança desaparecem.</strong> O diagnóstico quase não muda
+    (45/50), mas os 25 casos de dengue ficam sem grupo de risco e 18 casos recebem conduta insegura: sem grupo, o
+    verificador não tem contra o que conferir o nível de cuidado.</li>
+  <li><strong>Sem verificador → as condutas do LLM entram sem filtro.</strong> Diagnóstico e grupo continuam corretos e as
+    obrigatórias continuam completas (100%), mas 19 casos saem com um nível de cuidado abaixo do mínimo ao lado do nível
+    correto, uma recomendação contraditória.</li>
+  <li><strong>Sem entrevistador → perdem-se os dados que só existem no relato.</strong> O diagnóstico se mantém (46/50),
+    mas a idade, que só aparece no relato, se perde: os 5 casos do grupo B por idade ficam subtriados (20/25 grupos, 5 casos
+    com conduta insegura). A anamnese também fica mais longa: 18,0 perguntas por caso contra 14,2.</li>
+</ul>
+
+<h3>Conflitos entre agentes no sistema completo</h3>
+<ul>
+  <li><strong>Conflito de diagnóstico:</strong> o LLM e a Rede Bayesiana discordam em 13 casos. Em 12 a rede está certa e
+    o sistema a segue; a exceção é <code>influenza_typical-03</code>, em que o LLM acerta influenza e a rede diz COVID-19.</li>
+  <li><strong>Conflito de segurança:</strong> em 8 casos o manejo segue o protocolo da dengue apesar de outro diagnóstico
+    ser o mais provável.</li>
+  <li><strong>Os dois no mesmo caso:</strong> em <code>zika_typical-03</code> o LLM diz dengue, a rede diz zika e acerta, e
+    o protocolo mantém o manejo da dengue (grupo A, AINE/AAS a evitar). É o caso usado na demonstração.</li>
+  <li><strong>Erros que restam:</strong> <code>covid19_atypical-01</code> e <code>-05</code> tomados por dengue,
+    <code>covid19_typical-03</code> tomado por influenza e <code>influenza_typical-03</code> tomado por COVID-19.</li>
 </ul>
 <h3>Figuras</h3>
 <figure>
   <img src="../results/figures/1_acerto_diagnostico.svg" alt="Figura 2">
-  <figcaption>Figura 2. Acerto do diagnóstico com intervalo de confiança de 95%. Os intervalos das configurações só com LLM não se sobrepõem aos das configurações com Rede Bayesiana.</figcaption>
+  <figcaption>Figura 2. Acerto do diagnóstico nas nove configurações, com intervalo de confiança de 95%. As configurações sem Rede Bayesiana (só LLM com o relato, só LLM com os dados completos e sem Rede Bayesiana: 26, 35 e 29/50) ficam abaixo de todas as que têm a rede (43 a 46/50); só o intervalo do LLM com dados completos (56–81%) se sobrepõe ao de configurações com a rede (só Rede Bayesiana, 74–93%; sem regras, 79–96%).</figcaption>
 </figure>
 <figure>
   <img src="../results/figures/2_seguranca.svg" alt="Figura 3">
-  <figcaption>Figura 3. Segurança. Só as configurações com o protocolo eliminam a subtriagem. Condutas inseguras aparecem apenas quando o LLM recomenda sem verificação; a Rede Bayesiana sozinha não tem condutas inseguras porque não recomenda conduta alguma.</figcaption>
+  <figcaption>Figura 3. Segurança nas nove configurações. Sem as regras (só Rede Bayesiana e sem regras) os 25 casos de dengue ficam sem grupo; sem o entrevistador, os 5 casos do grupo B por idade são subtriados. Condutas inseguras aparecem quando o LLM recomenda sem verificação (só LLM: 13 e 19; sem verificador: 19; sem regras: 18); a Rede Bayesiana sozinha não tem condutas inseguras porque não recomenda conduta alguma.</figcaption>
 </figure>
 <figure>
   <img src="../results/figures/3_matrizes_confusao.svg" alt="Figura 4">
-  <figcaption>Figura 4. Matrizes de confusão. Sozinho, o LLM nunca diagnostica zika e confunde COVID-19 com dengue em 6 casos. O sistema completo erra só 4 casos: 2 de COVID-19 atípica (sem sintomas respiratórios) tomados por dengue e 2 trocas entre influenza e COVID-19.</figcaption>
+  <figcaption>Figura 4. Matrizes de confusão (cor = proporção da linha; números = contagem de casos). Sozinho, com o relato, o LLM nunca diagnostica zika e confunde COVID-19 com dengue em 5 dos 10 casos. O sistema completo erra só 4 casos: 2 de COVID-19 atípica (sem sintomas respiratórios) tomados por dengue e 2 trocas entre influenza e COVID-19.</figcaption>
 </figure>
 <figure>
   <img src="../results/figures/4_acerto_por_perguntas.svg" alt="Figura 5">
@@ -610,12 +725,14 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 </figure>
 <figure>
   <img src="../results/figures/5_rejeicoes_verificador.svg" alt="Figura 6">
-  <figcaption>Figura 6. Afirmações do LLM rejeitadas pelo verificador nos 50 casos do sistema completo. Os números diferem levemente da avaliação da etapa 7 porque aqui a anamnese parte da extração real do LLM, e não do gabarito.</figcaption>
+  <figcaption>Figura 6. As 101 afirmações do LLM rejeitadas pelo verificador nos 50 casos do sistema completo: 49 hipóteses sem suporte (H2), 32 condutas justificadas por regra que não se aplica ao caso (V5) e 20 com cuidado insuficiente (V4). Com o protocolo no prompt, não houve evidência alucinada (H1) nem conduta contraindicada ou sem indicação.</figcaption>
 </figure>
 
-<p>Conclusão para a pergunta de pesquisa: os paradigmas são complementares e nenhum basta sozinho. O probabilístico
-  decide o diagnóstico e o que perguntar, o simbólico garante a segurança e a classificação, e o LLM faz a ponte com a
-  linguagem do paciente e enriquece as condutas e a explicação, mas só é seguro sob verificação simbólica.</p>
+<p>Conclusão para a pergunta de pesquisa: os paradigmas são complementares e nenhum basta sozinho. A ablação por
+  remoção confirma isso agente por agente: cada remoção piora uma dimensão que nenhum outro agente cobre. O
+  probabilístico decide o diagnóstico e o que perguntar, o simbólico garante a classificação de risco e a segurança, o
+  verificador filtra as condutas do LLM, e o LLM faz a ponte com a linguagem do paciente (inclusive dados como a idade,
+  que só existem no relato) e enriquece as condutas e a explicação, mas só é seguro sob verificação simbólica.</p>
 
 <h2 id="cronograma">10. Cronograma e status</h2>
 <div class="table-wrap"><table>
@@ -633,7 +750,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
     <tr><td>8</td><td>Coordenador, resolução de conflitos e explicação ancorada no rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>9</td><td>Interface em Streamlit: relato, anamnese em chat, probabilidades e conclusão com rastro</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td colspan="3" class="week">Semana 3 · experimento e entrega</td></tr>
-    <tr><td>10</td><td>Ablação nas quatro configurações</td><td><span class="badge done">concluído</span></td></tr>
+    <tr><td>10</td><td>Ablação em nove configurações: montagem do sistema (1 a 4) e remoção de cada agente (5 a 8), com protocolo no prompt do LLM, checagem V5 e categorias de caso</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>11</td><td>Gráficos e análise dos resultados</td><td><span class="badge done">concluído</span></td></tr>
     <tr><td>12</td><td>Relatório (este documento), slides com notas do apresentador e README do repositório</td><td><span class="badge done">concluído</span></td></tr>
   </tbody>
@@ -649,7 +766,7 @@ Evitar: anti-inflamatórios não esteroidais, AAS</code></pre>
 │   ├── anamnesis.py        # ciclo de perguntas: protocolo + Rede Bayesiana, paciente simulado
 │   ├── coordinator.py      # pipeline completo, resolução de conflitos, rastro e explicação
 │   ├── app.py              # interface Streamlit
-│   ├── experiment.py       # ablação: 5 configurações, métricas contra o gabarito, IC95%
+│   ├── experiment.py       # ablação: 9 configurações (montagem e remoção), métricas contra o gabarito, IC95%
 │   ├── figures.py          # figuras da análise (PNG e SVG em results/figures)
 │   └── agents/
 │       ├── bayesian.py     # Rede Bayesiana: posterior, próxima pergunta, explicação
@@ -670,7 +787,7 @@ ollama pull qwen2.5:7b                     # LLM local
 python -m arbomas.cases                    # regenera os casos (zera as narrativas)
 python -m arbomas.narratives               # escreve as narrativas com o LLM
 streamlit run src/arbomas/app.py           # interface
-python -m arbomas.experiment               # ablação (~2h40 em CPU; retoma do cache)
+python -m arbomas.experiment               # ablação (~5 h em CPU; retoma do cache)
 python -m arbomas.figures                  # figuras da análise (a partir de results/)</code></pre>
 
 <h3>Interface</h3>
@@ -685,8 +802,14 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
 
 <h2 id="limitacoes">12. Limitações</h2>
 <ul>
-  <li><strong>As CPTs e as prevalências são estimativas aproximadas</strong> e ainda precisam ser justificadas com a
-    literatura e os boletins e guias do Ministério da Saúde; no código, essa pendência está marcada com TODO.</li>
+  <li><strong>As prioris não são a prevalência real.</strong> Foram achatadas de propósito para que zika e chikungunya
+    não fiquem invisíveis (justificativa e fontes em <code>agents/bayesian.py</code>). Com prioris proporcionais aos
+    boletins do Ministério da Saúde, o sistema completo cairia de 46/50 para 41/50, quase tudo por perder a zika: o
+    resultado depende dessa escolha de projeto.</li>
+  <li><strong>Só parte das verossimilhanças tem fonte direta.</strong> As colunas das arboviroses foram conferidas com a
+    Tabela 2 do guia de manejo da dengue (há três pequenas divergências, mantidas porque corrigi-las levaria o sistema
+    completo a 45/50); as de influenza e COVID-19, os sintomas respiratórios e alguns sintomas da zika e da chikungunya
+    continuam sendo estimativas.</li>
   <li>A estrutura <em>naive Bayes</em> ignora dependências entre sintomas (ex.: exantema e prurido).</li>
   <li>O protocolo implementado é uma simplificação do manejo da dengue. Zika e chikungunya não têm protocolo próprio.</li>
   <li>Alguns achados (hepatomegalia, acúmulo de líquidos, hematócrito, leucopenia, prova do laço) vêm de exame físico
@@ -695,6 +818,9 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
   <li>A explicação em texto corrido é redigida pelo LLM a partir do rastro e ainda pode distorcê-lo (no exemplo acima,
     atribuiu ao exantema o papel de sinal de gravidade). O rastro estruturado é a explicação de referência; o texto é um
     complemento didático.</li>
+  <li>O protocolo no prompt orienta o LLM, mas não garante que ele o aplique: o modelo cita a R9 (grupo A) em 76 das 137
+    condutas, inclusive em casos mais graves. A V5 barra essas citações, mas as condutas rejeitadas deixam de contribuir
+    (das 2,7 propostas por caso, 1,7 são aproveitadas).</li>
   <li>Os casos são sintéticos e as narrativas são escritas por um LLM. O desempenho em relatos reais pode ser diferente.</li>
   <li>O LLM local (7B, em CPU) é mais lento e menos preciso que modelos comerciais. Isso é intencional: o experimento mede
     quanto a arquitetura compensa um modelo modesto.</li>
@@ -717,25 +843,50 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
     <tr><td>AINE / AAS</td><td>Anti-inflamatórios não esteroidais e ácido acetilsalicílico, contraindicados na dengue pelo risco de sangramento.</td></tr>
     <tr><td>Neuro-simbólico</td><td>Combinação de um componente neural (o LLM) com raciocínio simbólico (o verificador baseado em regras e evidências).</td></tr>
     <tr><td>Alucinação</td><td>Afirmação do LLM sem base nos dados; aqui, citar como evidência um achado que o paciente não tem.</td></tr>
-    <tr><td>Ablação</td><td>Experimento que remove um componente por vez para medir sua contribuição.</td></tr>
+    <tr><td>Ablação</td><td>Experimento que remove um componente por vez para medir sua contribuição; aqui, também se monta o sistema um paradigma por vez.</td></tr>
+    <tr><td>Fonte da conduta</td><td>Código da regra do protocolo (R1 a R10) que o LLM cita para justificar uma conduta, ou "nenhuma"; a V5 confere se a regra disparou no caso.</td></tr>
     <tr><td>Intervalo de Wilson</td><td>Intervalo de confiança de 95% para proporções, adequado a amostras pequenas como n = 50.</td></tr>
     <tr><td>Rastro</td><td>Registro determinístico do que cada agente fez e por quê; é a explicação de referência.</td></tr>
   </tbody>
 </table></div>
 
 <h2 id="apresentacao">14. Roteiro da apresentação e perguntas prováveis</h2>
-<p>Os slides têm notas do apresentador em cada um, com o que dizer. O tempo somado é de cerca de 30 minutos; para 20
-  minutos, apresente os agentes só pelo slide de arquitetura e pule os slides "Os agentes", "Fluxo de um caso" e
-  "Os erros que restam".</p>
+<p>A apresentação tem 20 minutos no total, dos quais cerca de 10 são uma demonstração ao vivo de um caso completo na
+  interface. Os slides cobrem o restante e têm notas do apresentador em cada um, com o que dizer.</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Bloco</th><th>Slides</th><th>Tempo</th><th>Mensagem principal</th></tr></thead>
+  <thead><tr><th>Bloco</th><th>Tempo</th><th>Conteúdo</th><th>Mensagem principal</th></tr></thead>
   <tbody>
-    <tr><td>Problema</td><td>1–3</td><td>2,5 min</td><td>A pergunta é sobre cooperação entre paradigmas, não só sobre acertar o diagnóstico.</td></tr>
-    <tr><td>Sistema</td><td>4–12</td><td>15 min</td><td>Cada agente cobre um ponto fraco do outro; um caso real mostra isso de ponta a ponta.</td></tr>
-    <tr><td>Avaliação</td><td>13–19</td><td>9,5 min</td><td>A ablação mostra com números o que cada paradigma acrescenta.</td></tr>
-    <tr><td>Conclusões</td><td>20–23</td><td>4 min</td><td>Nenhum paradigma basta sozinho; limitações honestas.</td></tr>
+    <tr><td>Problema</td><td>1,5 min</td><td>Pergunta de pesquisa e por que o domínio.</td><td>A pergunta é sobre cooperação entre paradigmas, não só sobre acertar o diagnóstico.</td></tr>
+    <tr><td>Sistema</td><td>3 min</td><td>Arquitetura (quadro-negro e coordenador) e o papel de cada agente.</td><td>Cada agente cobre um ponto fraco do outro.</td></tr>
+    <tr><td>Demonstração</td><td>10 min</td><td>Caso <code>zika_typical-03</code> de ponta a ponta na interface (roteiro abaixo).</td><td>Os agentes discordam, e o coordenador resolve o conflito de forma explicável.</td></tr>
+    <tr><td>Avaliação</td><td>4 min</td><td>Ablação: montagem (1 a 4), remoção (5 a 8) e diagnóstico por categoria.</td><td>Cada remoção piora uma dimensão diferente; nenhum agente é redundante.</td></tr>
+    <tr><td>Conclusões</td><td>1,5 min</td><td>Resposta à pergunta de pesquisa e limitações.</td><td>Nenhum paradigma basta sozinho; limitações honestas.</td></tr>
   </tbody>
 </table></div>
+
+<h3>Roteiro da demonstração (caso <code>zika_typical-03</code>, ~10 min)</h3>
+<p>O caso mostra os dois tipos de conflito entre agentes no mesmo paciente. Gabarito: zika, 20 anos, febre há 3 dias, sem
+  grupo de risco esperado (não é dengue). Relato: <em>"Tenho 20 anos e faz 3 dias que tô com febre alta. Meus olhos estão
+  super vermelhos e tenho uma tosse seca o tempo todo."</em></p>
+<ol class="flow">
+  <li><strong>Relato (1 min).</strong> Escolher o caso na interface e mostrar o que o entrevistador extrai do texto livre
+    (sintomas, idade, dias de febre). Destacar que o relato não fala de manchas nem coceira.</li>
+  <li><strong>Anamnese (3 min).</strong> Com "Responder pelo gabarito" ligado, o paciente simulado responde. Mostrar a
+    origem de cada pergunta (protocolo, confirmação, suspeita de dengue, Rede Bayesiana) e o gráfico de probabilidades
+    mudando a cada resposta, até a zika assumir a liderança.</li>
+  <li><strong>Conflito de diagnóstico (2 min).</strong> No experimento, o LLM aponta dengue e a Rede Bayesiana aponta
+    zika, que é o correto; o coordenador segue a rede e registra o conflito. Mostrar no verificador quais hipóteses do LLM
+    foram aceitas e quais foram rejeitadas, com o motivo.</li>
+  <li><strong>Conflito de segurança (2 min).</strong> O protocolo reconhece suspeita de dengue (R1) e classifica o caso no
+    grupo A (R9), com AINE/AAS contraindicados (R10). Mesmo com zika como diagnóstico mais provável, o manejo segue o
+    protocolo da dengue, porque a dengue não foi excluída: segurança acima da probabilidade.</li>
+  <li><strong>Condutas e explicação (2 min).</strong> Mostrar cada conduta com sua origem (LLM verificado, com
+    "(protocolo: R9)", ou completada pelo protocolo), a lista do que evitar, o verificador e o rastro, e comparar com o
+    gabarito.</li>
+</ol>
+<p>Cuidados: a interface chama o LLM ao vivo, e as respostas dele podem diferir das do experimento (que vêm do cache);
+  ensaiar antes e ter capturas de tela da execução como plano B. Cada chamada ao LLM em CPU leva de segundos a cerca de
+  2 minutos, então a parte lenta deve coincidir com a explicação oral.</p>
 
 <h3>Perguntas prováveis da banca</h3>
 <dl>
@@ -743,8 +894,16 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
   <dd>É simples de justificar e de explicar, as tabelas podem ser estimadas à mão e o peso de cada achado vira explicação
     direta. O custo é ignorar dependências entre sintomas (por exemplo, exantema e prurido), o que está nas limitações.</dd>
   <dt>De onde vêm as probabilidades?</dt>
-  <dd>Foram estimadas a partir de conhecimento clínico geral, para fins educacionais. Não foram validadas formalmente com a
-    literatura; isso está marcado no código como pendência e é a primeira melhoria prevista.</dd>
+  <dd>As verossimilhanças das arboviroses foram conferidas com a Tabela 2 do guia de manejo da dengue do Ministério da
+    Saúde (6ª ed., 2024, adaptada de Brito e Cordeiro, 2016); as de influenza e COVID-19 são estimativas. As prioris seguem
+    a ordem dos <em>Boletins Epidemiológicos</em> (2024 e 2026), mas foram achatadas de propósito para que a zika não fique
+    invisível. A análise de sensibilidade está documentada: com prioris proporcionais aos dados, o sistema completo cairia
+    de 46/50 para 41/50; corrigir as três divergências com o guia levaria a 45/50.</dd>
+  <dt>O LLM recebe o protocolo no prompt. Então para que o verificador?</dt>
+  <dd>Porque o texto orienta, mas não garante. Com o protocolo no prompt, o LLM com dados completos melhorou o diagnóstico
+    e deixou de alucinar evidências, mas citou a R9 (grupo A) em 76 das 137 condutas, inclusive em casos graves. No sistema
+    completo, o verificador rejeitou 101 afirmações (32 delas pela V5); sem ele, 19 casos saem com nível de cuidado abaixo
+    do mínimo.</dd>
   <dt>A Rede Bayesiana não vence o experimento por construção?</dt>
   <dd>Os casos foram gerados a partir de perfis clínicos qualitativos, escritos de forma independente das tabelas da rede, e
     incluem um perfil atípico. Ainda assim, perfis e tabelas refletem o mesmo conhecimento geral, então algum viés é
@@ -755,7 +914,12 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
     confirmação de achados corrige os erros que importam.</dd>
   <dt>Por que o sistema completo não acerta mais do que Rede Bayesiana + regras?</dt>
   <dd>Era o esperado: nas duas configurações, diagnóstico e risco vêm dos mesmos agentes. O LLM contribui em outro lugar:
-    entende o relato livre, acrescenta em média 2,3 condutas verificadas por caso e redige a explicação.</dd>
+    entende o relato livre (sem o entrevistador, a idade se perde e 5 casos são subtriados), propõe condutas justificadas
+    pelo protocolo (1,7 aprovadas por caso) e redige a explicação.</dd>
+  <dt>Algum agente é redundante?</dt>
+  <dd>A ablação por remoção mostra que não: sem a Rede Bayesiana o diagnóstico cai de 46/50 para 29/50; sem as regras, os
+    25 casos de dengue ficam sem grupo e 18 casos recebem conduta insegura; sem o verificador, 19 casos recebem nível de
+    cuidado abaixo do mínimo; sem o entrevistador, 5 casos são subtriados. Cada remoção piora uma dimensão diferente.</dd>
   <dt>Se o LLM erra tanto, por que usá-lo?</dt>
   <dd>Porque é o único componente que entende linguagem leiga e produz linguagem natural. Sem ele não há entrada em texto
     livre nem explicação legível. Sob verificação simbólica, ele contribui sem colocar o paciente em risco.</dd>
@@ -769,16 +933,16 @@ python -m arbomas.figures                  # figuras da análise (a partir de re
   <dd>A explicação de referência é o rastro, gerado deterministicamente a partir do que os agentes fizeram. O texto do LLM é
     um complemento e ainda pode distorcer o rastro — isso foi observado e está documentado.</dd>
   <dt>50 casos são suficientes?</dt>
-  <dd>É uma amostra pequena, por isso os intervalos de confiança. As diferenças grandes (LLM contra Rede Bayesiana, ou a
-    subtriagem) são robustas; diferenças pequenas, como 43 contra 46 acertos, têm intervalos sobrepostos e não devem ser
-    superinterpretadas.</dd>
+  <dd>É uma amostra pequena, por isso os intervalos de confiança. As diferenças grandes (LLM com o relato contra Rede
+    Bayesiana, sistema completo com e sem a rede, ou a subtriagem) são robustas; diferenças pequenas, como 43 contra 46
+    acertos, ou 35 (LLM com dados completos) contra 43, têm intervalos sobrepostos e não devem ser superinterpretadas.</dd>
   <dt>Por que só a dengue tem protocolo?</dt>
   <dd>É o protocolo mais estruturado e de maior risco entre as cinco doenças, e o manejo como dengue é a escolha segura
     enquanto ela não é excluída. Protocolos de zika e chikungunya ficam como extensão.</dd>
 </dl>
 
-<footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 07/10/2026, após a conclusão da
-  etapa 12.</footer>
+<footer>ArboMAS · Projeto de Inteligência Artificial 2026.2 · Documento atualizado em 01/11/2026, após a ablação por
+  remoção de agentes, o protocolo no prompt do LLM e a checagem V5.</footer>
 </main>
 </body>
 </html>

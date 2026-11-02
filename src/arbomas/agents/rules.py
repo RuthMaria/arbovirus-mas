@@ -47,6 +47,12 @@ com fidelidade, sempre dão a mesma resposta para o mesmo caso e geram uma expli
 sem depender de dados de treinamento. É este agente que garante a segurança do sistema: nos
 experimentos, nenhum caso grave foi classificado em um grupo de risco menor que o correto.
 
+FONTE DO PROTOCOLO
+Brasil. Ministério da Saúde. Dengue: diagnóstico e manejo clínico – adulto e criança. 6ª ed.
+Brasília: Ministério da Saúde, 2024. Critério de caso suspeito, sinais de alarme e de gravidade,
+condições especiais, grupos de risco A a D com as condutas de cada um e a contraindicação de AINEs
+e AAS. As regras são uma versão simplificada do fluxograma, para fins educacionais.
+
 Conteúdo educacional baseado em casos fictícios: não usar para decisões clínicas reais.
 """
 

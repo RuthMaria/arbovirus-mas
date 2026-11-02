@@ -2,16 +2,17 @@
 neuro-simbólico) acrescenta ao sistema.
 
 O QUE ESTE ARQUIVO FAZ
-Roda o sistema em cinco configurações, da mais simples à completa, sobre os mesmos 50 casos
-sintéticos de data/cases.json, e compara cada saída com o gabarito do caso (doença real e grupo de
-risco esperado). Em todas as configurações que fazem anamnese, quem responde às perguntas é um
-paciente simulado (`GroundTruthPatient`) que responde pelo gabarito, de modo que a diferença entre
-elas vem só do raciocínio, e não de respostas diferentes do paciente.
+Roda o sistema em nove configurações sobre os mesmos 50 casos sintéticos de data/cases.json e
+compara cada saída com o gabarito do caso (doença real e grupo de risco esperado). As cinco
+primeiras montam o sistema um paradigma por vez; as quatro últimas partem do sistema completo e
+retiram um agente de cada vez. Em todas as configurações que fazem anamnese, quem responde às
+perguntas é um paciente simulado (`GroundTruthPatient`) que responde pelo gabarito, de modo que a
+diferença entre elas vem só do raciocínio, e não de respostas diferentes do paciente.
 
-AS CINCO CONFIGURAÇÕES (`Config`)
-1.  Só LLM (relato): o LLM lê apenas a queixa inicial do paciente e responde sozinho diagnóstico,
-    grupo de risco e condutas, sem anamnese, sem Rede Bayesiana e sem protocolo. É a linha de base.
-    Nenhuma pergunta é feita.
+AS CONFIGURAÇÕES QUE MONTAM O SISTEMA (`Config`)
+1.  Só LLM (relato): o LLM lê apenas a queixa inicial do paciente e o texto do protocolo, e
+    responde sozinho diagnóstico, grupo de risco e condutas, sem anamnese, sem Rede Bayesiana e sem
+    o agente de regras. É a linha de base. Nenhuma pergunta é feita.
 1b. Só LLM (dados completos): o LLM recebe os dados coletados pela anamnese completa e faz a
     proposta (hipóteses + condutas) do agente neuro-simbólico, mas sem verificação. Isola o
     raciocínio do LLM da coleta de dados: se ele erra aqui, não é por falta de informação. Essa
@@ -26,9 +27,18 @@ AS CINCO CONFIGURAÇÕES (`Config`)
     verificador e combinada pelo coordenador com a Rede Bayesiana e o protocolo. Se o LLM não
     produzir proposta válida, o sistema segue só com o protocolo.
 
+AS CONFIGURAÇÕES QUE RETIRAM UM AGENTE (a remoção do agente neuro-simbólico é a 3)
+5.  Sem entrevistador: a anamnese começa vazia, sem nada extraído do relato.
+6.  Sem Rede Bayesiana: a anamnese faz só as perguntas do protocolo e dos critérios de suspeita; o
+    diagnóstico é a primeira hipótese do LLM aceita pelo verificador, que fica sem H2, V3 e o
+    gatilho bayesiano da V1.
+7.  Sem regras: a anamnese perde as perguntas do protocolo e dos critérios de suspeita; não há grupo
+    de risco nem condutas obrigatórias, e o verificador fica sem o gatilho do protocolo da V1, V4 e V5.
+8.  Sem verificador: todas as condutas do LLM entram, completadas pelas do protocolo.
+
 As etapas são compartilhadas para que as configurações partam do mesmo ponto: a mesma extração
-serve às configurações 2, 3 e 4; a mesma anamnese completa serve à 1b, à 3 e à 4; a mesma proposta
-do LLM serve à 1b (crua) e à 4 (verificada).
+serve a todas as configurações com o entrevistador; a mesma anamnese completa serve à 1b, à 3, à 4
+e à 8; a mesma proposta do LLM serve à 1b (crua), à 4 (verificada) e à 8 (sem verificação).
 
 AS MÉTRICAS (`summarize`, uma linha por configuração)
 - diagnóstico correto: acertos sobre os 50 casos, com intervalo de confiança de 95% de Wilson.
@@ -51,7 +61,10 @@ AS MÉTRICAS (`summarize`, uma linha por configuração)
 O CACHE DAS CHAMADAS AO LLM (results/raw)
 Chamar o LLM local é a parte lenta do experimento. Cada tipo de chamada tem um arquivo de cache
 por caso, gravado a cada novo item: extractions.json (extração do relato pelo entrevistador),
-llm_only.json (resposta da configuração 1) e proposals.json (proposta do agente neuro-simbólico).
+llm_only.json (resposta da configuração 1) e uma proposta do agente neuro-simbólico para cada
+anamnese diferente: proposals.json (sistema completo) e proposals_no_interviewer.json,
+proposals_no_bayes.json e proposals_no_rules.json. Ao mudar um prompt, o cache correspondente
+precisa ser apagado, porque as entradas são identificadas só pelo caso.
 Assim, uma interrupção perde no máximo o caso em andamento e o experimento retoma de onde parou;
 ao rodar de novo, só as entradas que falharam (ex.: timeout) voltam a chamar o LLM. As partes sem
 LLM (anamnese, Rede Bayesiana, regras, verificador, coordenador) são determinísticas e recalculadas
@@ -62,25 +75,27 @@ O QUE ELE GERA
 - results/outcomes.json: a saída de cada configuração para cada caso (diagnóstico, grupo, condutas,
   perguntas, tempo, falha). Permite recalcular métricas e gerar as figuras sem rodar tudo de novo;
 - results/summary.csv: a tabela agregada, uma linha por configuração, que vai para o relatório.
-  Ex. (resultados atuais): diagnóstico correto em 27/50 no só LLM (relato), 25/50 no só LLM
-  (dados completos), 43/50 na só Rede Bayesiana e 46/50 (IC95% de 81% a 97%) na Rede Bayesiana
-  + regras e no sistema completo; subtriagem 19 no só LLM (relato) e 0 com regras.
+  Ex. (resultados atuais): diagnóstico correto em 26/50 no só LLM (relato), 35/50 no só LLM
+  (dados completos), 43/50 na só Rede Bayesiana, 46/50 (IC95% de 81% a 97%) no sistema completo e
+  29/50 sem a Rede Bayesiana; subtriagem 18 no só LLM (relato), 25 sem regras e 0 no sistema
+  completo; 19 casos com conduta insegura sem o verificador e 0 no sistema completo.
 
 COMO RODAR
-.venv/Scripts/python -m arbomas.experiment (requer o Ollama com o modelo qwen2.5:7b). O terminal
-mostra o progresso caso a caso e, no fim, um resumo de uma linha por configuração.
+.venv/Scripts/python -m arbomas.experiment (requer o Ollama com o modelo qwen2.5:7b; cerca de 5 h
+em CPU sem cache). O terminal mostra o progresso caso a caso e, no fim, um resumo de uma linha por
+configuração.
 
 POR QUE ABLAÇÃO
-Cada configuração acrescenta um paradigma à anterior (LLM, probabilístico, simbólico,
-neuro-simbólico). Comparando-as nos mesmos casos, a diferença de desempenho entre duas
-configurações vizinhas é atribuída ao componente que foi acrescentado. Ex.: de "Só Rede Bayesiana"
-para "Rede Bayesiana + regras", a subtriagem cai de 25 para 0, efeito das regras do protocolo.
+Comparando as configurações nos mesmos casos, a diferença de desempenho é atribuída ao componente
+que muda. Montar o sistema mostra o que cada paradigma acrescenta; retirar um agente do sistema
+completo mostra o que só ele faz. Ex.: sem as regras, a subtriagem vai de 0 para 25; sem a Rede
+Bayesiana, o diagnóstico cai de 46 para 29 acertos.
 
 ORGANIZAÇÃO DO MÓDULO, NA ORDEM EM QUE APARECE
 - tipos do experimento (`Config`, `Outcome`): o que é medido em cada configuração;
 - configuração 1 (só LLM): esquema de resposta e prompt usados sem nenhum outro agente;
 - métricas contra o gabarito: subtriagem, condutas inseguras, cobertura e IC de Wilson;
-- execução (`Experiment`): roda as cinco configurações sobre cada caso, reaproveitando etapas;
+- execução (`Experiment`): roda as nove configurações sobre cada caso, reaproveitando etapas;
 - gravação dos resultados (results/outcomes.json e results/summary.csv) e `main`.
 """
 
