@@ -20,7 +20,8 @@ AS CONFIGURAÇÕES QUE MONTAM O SISTEMA (`Config`)
 2.  Só Rede Bayesiana: o entrevistador (LLM) extrai os achados do relato e a anamnese faz só as
     perguntas da rede. O diagnóstico é a doença de maior probabilidade a posteriori. Sem regras,
     não há grupo de risco nem condutas.
-3.  Rede Bayesiana + regras: anamnese completa (perguntas do protocolo, de confirmação e da rede);
+3.  Rede Bayesiana + regras: anamnese completa (perguntas do protocolo, de confirmação, dos
+    critérios de suspeita de dengue e da rede);
     o agente de regras classifica o risco e o coordenador decide sem proposta do LLM, ou seja, as
     condutas vêm apenas do protocolo.
 4.  Sistema completo: a configuração 3 + a proposta do agente neuro-simbólico, filtrada pelo
@@ -376,9 +377,10 @@ def summarize(outcomes: list[Outcome], cases: list[SyntheticCase]) -> list[dict[
     """Agrega as saídas em uma linha de métricas por configuração (a tabela principal da ablação).
 
     Métricas de diagnóstico e de condutas inseguras usam todos os casos; grupo de risco,
-    subtriagem e cobertura usam só os casos de dengue, os únicos com grupo esperado. Para a
-    configuração que não produz grupo de risco, essas métricas ficam ``None`` (não se aplica),
-    para não serem confundidas com zero acertos.
+    subtriagem e cobertura usam só os casos de dengue, os únicos com grupo esperado. Na 1b, cuja
+    proposta não pede grupo de risco, grupo correto e subtriagem ficam ``None`` (não se aplica),
+    para não serem confundidos com zero acertos. Já "Só Rede Bayesiana" e "Sem regras" contam
+    como subtriagem: são sistemas que, por construção, deixam o caso de dengue sem grupo.
     """
     # Índice do gabarito por identificador do caso
     by_id = {case.case_id: case for case in cases}

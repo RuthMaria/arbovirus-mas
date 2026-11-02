@@ -14,8 +14,9 @@ QUEM USA O LLM, E PARA QUÊ
 - Agente neuro-simbólico (agents/neurosymbolic.py): propõe hipóteses diagnósticas e condutas, que
   depois são conferidas pelo verificador simbólico;
 - Coordenador (coordinator.py): escreve a explicação final em prosa a partir do rastro;
-- narratives.py e experiment.py: escrevem os relatos dos casos sintéticos e rodam a configuração
-  "só LLM" da ablação.
+- narratives.py: escreve os relatos dos casos sintéticos;
+- experiment.py: roda as configurações "só LLM" da ablação e gera as extrações e as propostas
+  usadas pelas outras configurações.
 
 COMO UMA CHAMADA FUNCIONA (`OllamaLLM.complete`)
 1. O agente envia duas mensagens: a instrução de sistema (`system`), que diz ao modelo qual papel

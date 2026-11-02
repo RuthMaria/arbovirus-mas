@@ -21,10 +21,10 @@ COMO FUNCIONA (`generate_cases`)
 3. As restrições do perfil (`required_any`) garantem ao menos um achado de cada grupo exigido. Ex.:
    no perfil do grupo C, um sinal de alarme sorteado é marcado como presente.
 4. Idade e dias de febre são sorteados dentro das faixas do perfil (sem febre, os dias ficam vazios).
-5. A queixa inicial revela a febre (se houver), que é a queixa principal de quem procura
-   atendimento, mais um sorteio dos demais sintomas presentes: metade deles, arredondada para cima,
-   com mínimo de 2. Sinais de alarme, exames e condições especiais nunca são revelados: precisam ser
-   investigados ativamente na anamnese.
+5. A queixa inicial revela metade dos sintomas presentes, arredondada para cima, com mínimo de 2.
+   A febre (se houver) sempre está entre eles, porque é a queixa principal de quem procura
+   atendimento; o resto é sorteado. Sinais de alarme, exames e condições especiais nunca são
+   revelados: precisam ser investigados ativamente na anamnese.
 
 OS 50 CASOS (10 perfis x 5 casos cada, `CASES_PER_PROFILE`)
 - Dengue, 25 casos em 5 perfis, que compartilham as mesmas frequências de sintomas e mudam só o

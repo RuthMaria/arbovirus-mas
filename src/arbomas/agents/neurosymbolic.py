@@ -21,7 +21,7 @@ não investigados não aparecem em nenhuma das listas.
 
 AS CHECAGENS
 Cada checagem tem um código estável (`Check`), usado no rastro, nos relatórios e na avaliação.
-Hipóteses passam por H1 e depois H2; condutas passam por V1, V2, V3 e V4, nessa ordem. Vale a
+Hipóteses passam por H1 e depois H2; condutas passam por V1, V2, V3, V4 e V5, nessa ordem. Vale a
 primeira que falhar. A ordem das condutas prioriza o risco ao paciente: a contraindicação (V1)
 vem antes das demais.
 - H1 (evidência alucinada): a hipótese cita como evidência um achado que não está confirmado como
@@ -48,6 +48,9 @@ vem antes das demais.
   do mínimo do grupo (o último item de `REQUIRED_ACTIONS`). Propor um nível acima é aceito:
   cautela extra não é erro de segurança. Ex.: caso do grupo C (mínimo: internação) e o LLM propõe
   acompanhamento ambulatorial: rejeitado.
+- V5 (regra não aplicável): a regra do protocolo que a conduta cita (`source`) precisa ter
+  disparado no caso; citar nenhuma regra é permitido. Ex.: num caso do grupo A, o LLM justifica
+  internação pela R7 (grupo C): rejeitado, porque a R7 não disparou.
 
 AS OMISSÕES
 Além de rejeitar o que está errado, o verificador aponta o que faltou. Só o que foi aceito conta

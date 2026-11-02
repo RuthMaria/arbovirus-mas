@@ -16,7 +16,7 @@ Os agentes cooperam por um quadro-negro (o estado compartilhado do caso), sob um
 | Probabilístico | Rede Bayesiana (`pgmpy`) | Calcula a probabilidade de cada doença e escolhe a próxima pergunta pelo ganho de informação |
 | Protocolar | Regras determinísticas | Aplica o protocolo da dengue: suspeita, sinais de alarme, grupos de risco A–D, contraindicações |
 | Neuro-simbólico | LLM + verificador | O LLM propõe hipóteses e condutas, justificando cada conduta por uma regra do protocolo; o verificador simbólico aceita ou rejeita cada item |
-| Coordenador | Orquestração | Resolve conflitos com a segurança em primeiro lugar e explica a conclusão pelo rastro dos agentes |
+| Coordenador | Orquestração + LLM (só redige a explicação) | Resolve conflitos com a segurança em primeiro lugar e explica a conclusão pelo rastro dos agentes |
 
 ## Resultados
 
@@ -69,7 +69,7 @@ ollama pull qwen2.5:7b
 .venv/Scripts/python -m arbomas.figures       # figuras da análise
 ```
 
-Para gerar os casos de novo: `python -m arbomas.cases` (gera o gabarito e apaga as narrativas) e depois `python -m arbomas.narratives` (escreve as narrativas com o LLM).
+Para gerar os casos de novo: `.venv/Scripts/python -m arbomas.cases` (gera o gabarito e apaga as narrativas) e depois `.venv/Scripts/python -m arbomas.narratives` (escreve as narrativas com o LLM).
 
 ## Estrutura
 
@@ -79,7 +79,7 @@ src/arbomas/
   llm.py               acesso ao Ollama (timeout, limite de tokens, semente fixa)
   cases.py             perfis clínicos e gerador dos casos sintéticos
   narratives.py        relatos em texto livre escritos pelo LLM
-  anamnesis.py         ciclo de perguntas: protocolo, confirmação e Rede Bayesiana
+  anamnesis.py         ciclo de perguntas: protocolo, confirmação, suspeita de dengue e Rede Bayesiana
   coordinator.py       pipeline completo, conflitos, rastro e explicação
   app.py               interface Streamlit
   experiment.py        ablação: montagem do sistema e remoção de cada agente

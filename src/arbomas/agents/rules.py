@@ -37,9 +37,14 @@ O QUE ELE DEVOLVE (`RulesResult`)
 
 QUEM MAIS USA ESTE ARQUIVO
 - anamnesis.py: usa as pendências e `missing_suspicion_findings` para escolher perguntas;
-- agents/neurosymbolic.py (verificador): usa `CONTRAINDICATED_ACTIONS` para barrar condutas
+- agents/neurosymbolic.py: põe `PROTOCOL_TEXT` no prompt do LLM; o verificador usa `RULES` para
+  checar a regra citada (V5), `CONTRAINDICATED_ACTIONS` e `DENGUE_PLAUSIBLE` para barrar condutas
   proibidas e `REQUIRED_ACTIONS` para checar o nível de cuidado mínimo do grupo;
-- coordinator.py: usa `REQUIRED_ACTIONS` para completar as condutas que o LLM esqueceu.
+- coordinator.py: usa `evaluate`, `risk_group`, `DENGUE_PLAUSIBLE`, `CONTRAINDICATED_ACTIONS` e
+  `REQUIRED_ACTIONS` para decidir o manejo e completar as condutas que o LLM esqueceu;
+- experiment.py: usa `evaluate` nas configurações com regras, `PROTOCOL_TEXT` no prompt da
+  configuração só LLM e `REQUIRED_ACTIONS` e `RISK_GROUPS` nas métricas;
+- cases.py: usa `Conclusion` para declarar o grupo esperado de cada perfil.
 
 POR QUE REGRAS, E NÃO APRENDIZADO DE MÁQUINA
 O protocolo é conhecimento oficial, público e estável. Regras explícitas reproduzem o fluxograma

@@ -67,8 +67,9 @@ O QUE ELE DEVOLVE
 QUEM USA ESTE ARQUIVO
 - app.py: cria o `Coordinator`, chama `conclude` ao fim da anamnese interativa e exibe o
   `CaseReport` (usa também `ORIGIN_LABELS` na tabela de condutas);
-- experiment.py: chama `decide` diretamente nas configurações "Rede Bayesiana + regras" e
-  "Sistema completo" (não usa a classe `Coordinator`);
+- experiment.py: chama `decide` diretamente nas configurações "Rede Bayesiana + regras",
+  "Sistema completo", "Sem entrevistador" e "Sem verificador", e `combine_recommendations` nas
+  configurações "Sem Rede Bayesiana" e "Sem regras" (não usa a classe `Coordinator`);
 - tests/test_coordinator.py: testa as regras de `decide` e o pipeline de `run`.
 
 POR QUE UM COORDENADOR, E POR QUE UM RASTRO
