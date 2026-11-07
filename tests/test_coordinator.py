@@ -5,7 +5,7 @@ from fakes import FakeLLM
 
 from arbomas.agents.bayesian import BayesianAgent
 from arbomas.agents.neurosymbolic import ActionProposal, HypothesisProposal, Proposal, ProtocolSource, verify
-from arbomas.agents.rules import evaluate
+from arbomas.agents.rules import DENGUE_PLAUSIBLE, evaluate
 from arbomas.anamnesis import GroundTruthPatient
 from arbomas.cases import generate_cases
 from arbomas.coordinator import (
@@ -94,7 +94,11 @@ def test_protocol_dengue_suspicion_overrides_management_for_safety(bayes: Bayesi
     assert decision.diagnosis is Disease.INFLUENZA
     assert decision.manage_as_dengue
     assert A.NSAID in decision.avoid and A.ASPIRIN in decision.avoid
-    assert any(conflict.kind is ConflictKind.DENGUE_SAFETY for conflict in decision.conflicts)
+    safety = next(c for c in decision.conflicts if c.kind is ConflictKind.DENGUE_SAFETY)
+    # A rede dá menos de 20% à dengue, então só o motivo do protocolo aparece no texto
+    assert decision.posterior[Disease.DENGUE] < DENGUE_PLAUSIBLE
+    assert "o protocolo classifica o caso como suspeita de dengue" in safety.description
+    assert "Rede Bayesiana" not in safety.description
 
 
 def test_dengue_excluded_case_has_nothing_to_avoid(bayes: BayesianAgent) -> None:

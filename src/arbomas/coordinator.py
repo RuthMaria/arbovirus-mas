@@ -200,8 +200,16 @@ def _percent(probability: float) -> str:
 # --- Decisão: regras determinísticas de resolução de conflitos ------------------------------------
 
 
+def _dengue_reasons(posterior: Posterior, suspected: bool) -> list[str]:
+    """Motivos que mantêm a dengue em aberto: só os que de fato dispararam a regra de segurança."""
+    reasons = ["o protocolo classifica o caso como suspeita de dengue"] if suspected else []
+    if posterior[Disease.DENGUE] >= DENGUE_PLAUSIBLE:
+        reasons.append(f"a Rede Bayesiana ainda dá {_percent(posterior[Disease.DENGUE])} à dengue")
+    return reasons
+
+
 def _conflicts(
-    diagnosis: Disease, posterior: Posterior, proposal: Proposal | None, manage_as_dengue: bool
+    diagnosis: Disease, posterior: Posterior, proposal: Proposal | None, dengue_reasons: list[str]
 ) -> list[Conflict]:
     """Detecta e descreve os conflitos entre os agentes e como cada um foi resolvido."""
     conflicts = []
@@ -219,13 +227,12 @@ def _conflicts(
             )
         )
     # Conflito 2: probabilidade x segurança; o manejo da dengue prevalece enquanto ela não for excluída
-    if manage_as_dengue and diagnosis is not Disease.DENGUE:
+    if dengue_reasons and diagnosis is not Disease.DENGUE:
         conflicts.append(
             Conflict(
                 ConflictKind.DENGUE_SAFETY,
-                f"O diagnóstico mais provável é {DISEASE_LABELS[diagnosis]}, mas a dengue não foi excluída "
-                f"({_percent(posterior[Disease.DENGUE])} pela Rede Bayesiana, ou suspeita pelo protocolo); "
-                "por segurança, o manejo segue o protocolo da dengue.",
+                f"O diagnóstico mais provável é {DISEASE_LABELS[diagnosis]}, mas a dengue não foi excluída: "
+                f"{' e '.join(dengue_reasons)}. Por segurança, o manejo segue o protocolo da dengue.",
             )
         )
     return conflicts
@@ -283,9 +290,8 @@ def decide(
     group = risk_group(rules.conclusions)
     # Regra 2 (segurança acima da probabilidade): dengue suspeita pelo protocolo OU ainda plausível
     # pela rede basta para manejar como dengue
-    manage_as_dengue = (
-        Conclusion.SUSPECTED_DENGUE in rules.conclusions or posterior[Disease.DENGUE] >= DENGUE_PLAUSIBLE
-    )
+    dengue_reasons = _dengue_reasons(posterior, Conclusion.SUSPECTED_DENGUE in rules.conclusions)
+    manage_as_dengue = bool(dengue_reasons)
     # Manejo como dengue implica evitar anti-inflamatórios e ácido acetilsalicílico (risco de sangramento)
     avoid = list(CONTRAINDICATED_ACTIONS[Conclusion.NSAID_CONTRAINDICATED]) if manage_as_dengue else []
     return Decision(
@@ -296,7 +302,7 @@ def decide(
         # Regra 3: condutas do LLM verificadas + condutas obrigatórias do protocolo
         recommendations=combine_recommendations(group, verification),
         avoid=avoid,
-        conflicts=_conflicts(diagnosis, posterior, proposal, manage_as_dengue),
+        conflicts=_conflicts(diagnosis, posterior, proposal, dengue_reasons),
     )
 
 
