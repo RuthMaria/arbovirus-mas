@@ -1,6 +1,6 @@
-# ArboMAS
+# FebriMAS
 
-Sistema multiagente híbrido e explicável para apoio educacional ao diagnóstico diferencial de síndromes febris agudas — dengue, zika, chikungunya, influenza e COVID-19.
+Sistema multiagente híbrido e explicável para apoio educacional ao diagnóstico diferencial de síndromes febris agudas — dengue, zika, chikungunya, influenza e COVID-19. O nome vem de síndromes *febri*s + *MAS* (multi-agent system); o pacote Python e o repositório mantêm o nome anterior, `arbomas`.
 
 > **Uso exclusivamente educacional.** Todos os casos, protocolos simplificados e dados são fictícios ou sintéticos. Não use para decisões clínicas reais.
 

@@ -1,4 +1,4 @@
-"""Interface Streamlit do ArboMAS: a tela em que o usuário atende um caso e vê os agentes trabalhando.
+"""Interface Streamlit do FebriMAS: a tela em que o usuário atende um caso e vê os agentes trabalhando.
 
 O QUE ESTE ARQUIVO FAZ
 Mostra o sistema em funcionamento numa página web local. O usuário descreve a queixa do paciente
@@ -422,7 +422,7 @@ def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
     (`case_id`, `auto_answer`, `explain`) e são lidos pelo restante da interface.
     """
     with st.sidebar:
-        st.title("ArboMAS")
+        st.title("FebriMAS")
         st.caption(
             "Sistema multiagente híbrido para apoio educacional ao diagnóstico de síndromes febris agudas. "
             "Casos fictícios: não usar para decisões clínicas reais."
@@ -444,7 +444,7 @@ def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
 
 def main() -> None:
     """Ponto de entrada: desenha a tela conforme a fase atual da máquina de estados."""
-    st.set_page_config(page_title="ArboMAS", page_icon="🦟", layout="wide")
+    st.set_page_config(page_title="FebriMAS", page_icon="🦟", layout="wide")
     st.session_state.setdefault("phase", "input")
     cases = get_cases()
     render_sidebar(cases)
