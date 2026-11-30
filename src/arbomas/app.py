@@ -233,9 +233,12 @@ def question_text(finding: Finding, source: QuestionSource) -> str:
 
 
 def template_question(finding: Finding) -> str:
-    """Pergunta em formato fixo, usada no modo de demonstração (sem chamar o LLM para formular)."""
-    prefix = "Exame" if finding in EXAM_FINDINGS else "Paciente"
-    return f"{prefix}: {FINDING_LABELS[finding]}?"
+    """Pergunta em formato fixo, usada no modo de demonstração (sem chamar o LLM para formular).
+
+    O prefixo diz a quem a pergunta é dirigida, para não parecer que é o paciente quem pergunta.
+    """
+    recipient = "examinador" if finding in EXAM_FINDINGS else "paciente"
+    return f"Pergunta ao {recipient}: {FINDING_LABELS[finding]}?"
 
 
 def finish_anamnesis(stop_reason: StopReason) -> None:
