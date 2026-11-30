@@ -306,27 +306,6 @@
   </tbody>
 </table></div>
 
-<h3>Regras do protocolo (agente protocolar)</h3>
-<div class="table-wrap"><table>
-  <thead><tr><th>Regra</th><th>Conteúdo</th></tr></thead>
-  <tbody>
-    <tr><td>R1</td><td>Febre há até 7 dias + pelo menos 2 manifestações compatíveis = caso suspeito de dengue.</td></tr>
-    <tr><td>R2</td><td>Choque, sangramento grave ou disfunção grave de órgão = sinal de gravidade.</td></tr>
-    <tr><td>R3</td><td>Ao menos um sinal de alarme (dor abdominal intensa, vômitos persistentes, acúmulo de líquidos, hipotensão postural, hepatomegalia, sangramento de mucosa, letargia, hematócrito em ascensão).</td></tr>
-    <tr><td>R4</td><td>Condição especial: gestante, menor de 2 anos, maior de 65 anos, comorbidade ou risco social.</td></tr>
-    <tr><td>R5</td><td>Petéquias ou prova do laço positiva = sangramento de pele.</td></tr>
-    <tr><td>R6–R9</td><td>Classificação de risco por prioridade: D (gravidade) → C (alarme) → B (condição especial ou sangramento de pele) → A (demais).</td></tr>
-    <tr><td>R10</td><td>Na suspeita de dengue, AINEs e ácido acetilsalicílico são contraindicados.</td></tr>
-  </tbody>
-</table></div>
-<p>As regras são avaliadas em uma passada estratificada (uma regra só usa conclusões de regras anteriores), o que torna o
-  rastro de inferência linear e fácil de explicar.</p>
-<p><strong>Fonte:</strong> Brasil. Ministério da Saúde. <em>Dengue: diagnóstico e manejo clínico – adulto e criança</em>.
-  6ª ed. Brasília, 2024 (critério de caso suspeito, sinais de alarme e de gravidade, condições especiais, grupos A a D com
-  as condutas de cada um e a contraindicação de AINEs e AAS). As regras são uma versão simplificada do fluxograma. O mesmo
-  conjunto de regras gera o texto do protocolo (<code>PROTOCOL_TEXT</code>) que entra no prompt do LLM, de modo que o LLM
-  lê exatamente o protocolo que o agente de regras aplica.</p>
-
 <h3>Prioris e tabelas de probabilidade da Rede Bayesiana</h3>
 <p>Os valores abaixo estão em <code>agents/bayesian.py</code>, com a justificativa de cada escolha no próprio código.</p>
 <ul>
@@ -378,6 +357,27 @@
 <p><strong>Como a rede explica.</strong> Para a doença líder e a segunda colocada, o peso de cada achado é
   log<sub>10</sub>(P(achado | líder) / P(achado | rival)), usando 1 − p quando o achado está ausente. Pesos positivos
   favorecem a líder; o rastro mostra os três maiores, incluindo ausências ("ausência de perda do olfato").</p>
+
+<h3>Regras do protocolo (agente protocolar)</h3>
+<div class="table-wrap"><table>
+  <thead><tr><th>Regra</th><th>Conteúdo</th></tr></thead>
+  <tbody>
+    <tr><td>R1</td><td>Febre há até 7 dias + pelo menos 2 manifestações compatíveis = caso suspeito de dengue.</td></tr>
+    <tr><td>R2</td><td>Choque, sangramento grave ou disfunção grave de órgão = sinal de gravidade.</td></tr>
+    <tr><td>R3</td><td>Ao menos um sinal de alarme (dor abdominal intensa, vômitos persistentes, acúmulo de líquidos, hipotensão postural, hepatomegalia, sangramento de mucosa, letargia, hematócrito em ascensão).</td></tr>
+    <tr><td>R4</td><td>Condição especial: gestante, menor de 2 anos, maior de 65 anos, comorbidade ou risco social.</td></tr>
+    <tr><td>R5</td><td>Petéquias ou prova do laço positiva = sangramento de pele.</td></tr>
+    <tr><td>R6–R9</td><td>Classificação de risco por prioridade: D (gravidade) → C (alarme) → B (condição especial ou sangramento de pele) → A (demais).</td></tr>
+    <tr><td>R10</td><td>Na suspeita de dengue, AINEs e ácido acetilsalicílico são contraindicados.</td></tr>
+  </tbody>
+</table></div>
+<p>As regras são avaliadas em uma passada estratificada (uma regra só usa conclusões de regras anteriores), o que torna o
+  rastro de inferência linear e fácil de explicar.</p>
+<p><strong>Fonte:</strong> Brasil. Ministério da Saúde. <em>Dengue: diagnóstico e manejo clínico – adulto e criança</em>.
+  6ª ed. Brasília, 2024 (critério de caso suspeito, sinais de alarme e de gravidade, condições especiais, grupos A a D com
+  as condutas de cada um e a contraindicação de AINEs e AAS). As regras são uma versão simplificada do fluxograma. O mesmo
+  conjunto de regras gera o texto do protocolo (<code>PROTOCOL_TEXT</code>) que entra no prompt do LLM, de modo que o LLM
+  lê exatamente o protocolo que o agente de regras aplica.</p>
 
 <h3>Política da anamnese (ordem de prioridade a cada pergunta)</h3>
 <ol>
