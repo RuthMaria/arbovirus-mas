@@ -75,9 +75,20 @@ foi avaliado nos experimentos.
 from dataclasses import dataclass
 from pathlib import Path
 
+import streamlit as st
+
+# Ao abrir a página, a tela ficaria vazia até o script desenhar o primeiro elemento (na primeira
+# execução do servidor, importar o pgmpy, o pandas e o altair leva alguns segundos). Por isso a
+# configuração da página e um aviso de carregamento vêm antes dessas importações. O aviso só é
+# mostrado na primeira execução de cada sessão (ainda sem "phase"), para não aparecer a cada clique,
+# e é apagado ao final de `main()`.
+st.set_page_config(page_title="FebriMAS", page_icon="🦟", layout="wide")
+loading = st.empty()
+if "phase" not in st.session_state:
+    loading.info("Carregando o FebriMAS...", icon=":material/hourglass_top:")
+
 import altair as alt
 import pandas as pd
-import streamlit as st
 
 from arbomas.agents.bayesian import Posterior
 from arbomas.anamnesis import (
@@ -444,7 +455,6 @@ def render_sidebar(cases: dict[str, SyntheticCase]) -> None:
 
 def main() -> None:
     """Ponto de entrada: desenha a tela conforme a fase atual da máquina de estados."""
-    st.set_page_config(page_title="FebriMAS", page_icon="🦟", layout="wide")
     st.session_state.setdefault("phase", "input")
     cases = get_cases()
     render_sidebar(cases)
@@ -487,3 +497,4 @@ def main() -> None:
 
 # O Streamlit executa o arquivo como script, então `main()` é chamado no nível do módulo
 main()
+loading.empty()
