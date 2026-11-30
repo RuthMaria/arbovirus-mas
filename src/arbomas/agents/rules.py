@@ -31,7 +31,8 @@ caso cai em exatamente um grupo, como no fluxograma do protocolo.
 
 O QUE ELE DEVOLVE (`RulesResult`)
 - as conclusões (ex.: suspeita de dengue, sinal de alarme, grupo C);
-- as regras que dispararam, que formam a explicação ("R1 disparou porque...");
+- as regras que dispararam, que formam a explicação; as da camada 1 informam os achados que as
+  fizeram disparar (ex.: "R3 disparou por: vômitos persistentes");
 - as pendências: achados que o protocolo ainda precisa conhecer para fechar a classificação. A
   anamnese pergunta por eles antes de qualquer outra coisa.
 
@@ -66,6 +67,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 
 from arbomas.knowledge import (
+    FINDING_LABELS,
     SEVERITY_SIGNS,
     SKIN_BLEEDING_SIGNS,
     SPECIAL_CONDITIONS,
@@ -114,6 +116,10 @@ class Rule:
     description: str
     condition: Callable[[ClinicalData, set[Conclusion]], bool]
     conclusion: Conclusion
+    # Achados do caso que fizeram a regra disparar, para o rastro dizer o motivo concreto
+    # (ex.: qual sinal de alarme). Só as regras da camada 1 têm: as da camada 2 disparam por
+    # conclusões de outras regras, que já aparecem no rastro.
+    evidence: Callable[[ClinicalData], list[str]] | None = None
 
     @property
     def code(self) -> str:
@@ -190,10 +196,34 @@ def _is_suspected_dengue(data: ClinicalData, _: set[Conclusion]) -> bool:
     )
 
 
+def _age_at_risk(data: ClinicalData) -> bool:
+    """Idade extrema (menor de 2 ou maior de 65 anos), quando informada."""
+    return data.age is not None and (data.age < INFANT_MAX_AGE or data.age > ELDERLY_MIN_AGE)
+
+
 def _has_special_condition(data: ClinicalData, _: set[Conclusion]) -> bool:
     """Condição da R4: idade extrema (se informada) ou gestação, comorbidade ou risco social."""
-    age_at_risk = data.age is not None and (data.age < INFANT_MAX_AGE or data.age > ELDERLY_MIN_AGE)
-    return age_at_risk or _any(data, SPECIAL_CONDITIONS)
+    return _age_at_risk(data) or _any(data, SPECIAL_CONDITIONS)
+
+
+# --- Evidências: os achados que fizeram cada regra da camada 1 disparar, em texto para o rastro ---
+
+
+def _present_labels(data: ClinicalData, findings: tuple[Finding, ...]) -> list[str]:
+    """Rótulos dos achados confirmados como presentes, na ordem da lista."""
+    return [FINDING_LABELS[finding] for finding in findings if data.has(finding)]
+
+
+def _suspicion_evidence(data: ClinicalData) -> list[str]:
+    """R1: a febre (com a duração, se informada) e os critérios de suspeita presentes."""
+    fever = f"febre há {data.fever_days} dia(s)" if data.fever_days is not None else "febre"
+    return [fever, *(label for group in SUSPICION_CRITERIA for label in _present_labels(data, group))]
+
+
+def _special_condition_evidence(data: ClinicalData) -> list[str]:
+    """R4: a idade, quando é ela que conta, e as demais condições especiais presentes."""
+    age = [f"idade de {data.age} anos"] if _age_at_risk(data) else []
+    return age + _present_labels(data, SPECIAL_CONDITIONS)
 
 
 # Base de regras. A ORDEM importa: as regras de grupo (R6 a R9) dependem das conclusões de R1 a R5
@@ -206,30 +236,35 @@ RULES: list[Rule] = [
         "Febre há até 7 dias com pelo menos 2 manifestações compatíveis define caso suspeito de dengue.",
         _is_suspected_dengue,
         Conclusion.SUSPECTED_DENGUE,
+        _suspicion_evidence,
     ),
     Rule(
         "R2-sinal-gravidade",
         "Choque, sangramento grave ou disfunção grave de órgão são sinais de dengue grave.",
         lambda data, _: _any(data, SEVERITY_SIGNS),
         Conclusion.SEVERITY_SIGN,
+        lambda data: _present_labels(data, SEVERITY_SIGNS),
     ),
     Rule(
         "R3-sinal-alarme",
         "Presença de ao menos um sinal de alarme da dengue.",
         lambda data, _: _any(data, WARNING_SIGNS),
         Conclusion.WARNING_SIGN,
+        lambda data: _present_labels(data, WARNING_SIGNS),
     ),
     Rule(
         "R4-condicao-especial",
         "Gestante, menor de 2 anos, maior de 65 anos, comorbidade ou risco social.",
         _has_special_condition,
         Conclusion.SPECIAL_CONDITION,
+        _special_condition_evidence,
     ),
     Rule(
         "R5-sangramento-pele",
         "Petéquias ou prova do laço positiva indicam sangramento de pele.",
         lambda data, _: _any(data, SKIN_BLEEDING_SIGNS),
         Conclusion.SKIN_BLEEDING,
+        lambda data: _present_labels(data, SKIN_BLEEDING_SIGNS),
     ),
     # Camada 2: estadiamento de risco, do grupo mais grave (D) ao menos grave (A). Todas exigem
     # suspeita de dengue: sem ela o protocolo de manejo da dengue não se aplica.

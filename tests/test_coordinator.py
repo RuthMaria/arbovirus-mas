@@ -14,9 +14,10 @@ from arbomas.coordinator import (
     Decision,
     RecommendationOrigin,
     _bayes_trace,
+    _rules_trace,
     decide,
 )
-from arbomas.knowledge import Action, ClinicalData, Disease, Finding
+from arbomas.knowledge import FINDING_LABELS, Action, ClinicalData, Disease, Finding
 
 F = Finding
 A = Action
@@ -123,6 +124,46 @@ def test_coordinator_runs_full_pipeline_with_trace_and_explanation(bayes: Bayesi
         assert expected in trace
     explanation_prompt = llm.calls[2][1]
     assert report.trace[0] in explanation_prompt
+
+
+def _rule_evidence(case_id: str, code: str) -> str:
+    """Trecho do rastro do protocolo com os achados que dispararam a regra `code` no caso."""
+    data = CASES[case_id].data
+    rule_text = next(part for part in _rules_trace(evaluate(data), data).split("; ") if code + "-" in part)
+    return rule_text.split("disparada por: ")[1]
+
+
+def test_rules_trace_names_the_suspicion_criteria_that_fired_r1() -> None:
+    evidence = _rule_evidence("zika_typical-03", "R1")
+    # Exantema e mialgia são critérios de suspeita; prurido e conjuntivite, não
+    assert evidence.startswith("febre há 3 dia(s)")
+    assert FINDING_LABELS[F.RASH] in evidence and FINDING_LABELS[F.MYALGIA] in evidence
+    assert FINDING_LABELS[F.PRURITUS] not in evidence
+    assert FINDING_LABELS[F.CONJUNCTIVITIS] not in evidence
+
+
+@pytest.mark.parametrize(
+    ("case_id", "code"),
+    [
+        ("dengue_group_d-01", "R2"),
+        ("dengue_group_c-01", "R3"),
+        ("dengue_group_b_elderly-01", "R4"),
+        ("dengue_group_b_skin_bleeding-01", "R5"),
+    ],
+)
+def test_rules_trace_names_the_findings_that_fired_each_layer_one_rule(case_id: str, code: str) -> None:
+    assert _rule_evidence(case_id, code).strip(" .")
+
+
+def test_rules_trace_r4_names_the_age_when_it_is_the_reason() -> None:
+    age = CASES["dengue_group_b_elderly-01"].data.age
+    assert f"idade de {age} anos" in _rule_evidence("dengue_group_b_elderly-01", "R4")
+
+
+def test_rules_trace_layer_two_rules_have_no_findings() -> None:
+    data = CASES["dengue_group_c-01"].data
+    rule_text = next(part for part in _rules_trace(evaluate(data), data).split("; ") if "R7-" in part)
+    assert "disparada por" not in rule_text
 
 
 def test_coordinator_skips_llm_explanation_when_disabled(bayes: BayesianAgent) -> None:

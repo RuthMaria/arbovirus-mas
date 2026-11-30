@@ -100,6 +100,7 @@ from arbomas.agents.rules import (
     DENGUE_PLAUSIBLE,
     REQUIRED_ACTIONS,
     Conclusion,
+    Rule,
     RulesResult,
     evaluate,
     risk_group,
@@ -373,9 +374,19 @@ def _bayes_trace(bayes: BayesianAgent, data: ClinicalData, posterior: Posterior)
     )
 
 
-def _rules_trace(rules: RulesResult) -> str:
-    """Regras do protocolo que dispararam, com nome e descrição (encadeamento para a frente)."""
-    fired = "; ".join(f"{rule.name} ({rule.description})" for rule in rules.fired_rules)
+def _fired_rule_text(rule: Rule, data: ClinicalData) -> str:
+    """Uma regra disparada: nome, descrição e, nas regras da camada 1, os achados que a dispararam."""
+    text = f"{rule.name} ({rule.description})"
+    return f"{text}, disparada por: {', '.join(rule.evidence(data))}" if rule.evidence else text
+
+
+def _rules_trace(rules: RulesResult, data: ClinicalData) -> str:
+    """Regras do protocolo que dispararam (encadeamento para a frente), com o motivo concreto.
+
+    Sem os achados que dispararam cada regra, o LLM da explicação preenchia a lacuna com outros
+    achados do rastro (ex.: atribuía a suspeita de dengue aos achados que a Rede Bayesiana destaca).
+    """
+    fired = "; ".join(_fired_rule_text(rule, data) for rule in rules.fired_rules)
     return f"Protocolo: {fired or 'nenhuma regra disparada (sem suspeita de dengue)'}."
 
 
@@ -429,7 +440,7 @@ def build_trace(
         f"(idade: {_or_unknown(initial.age)}; dias de febre: {_or_unknown(initial.fever_days)}).",
         *_anamnesis_trace(anamnesis),
         _bayes_trace(bayes, anamnesis.data, decision.posterior),
-        _rules_trace(rules),
+        _rules_trace(rules, anamnesis.data),
         *_verifier_trace(verification),
         *_decision_trace(decision),
     ]
