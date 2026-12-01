@@ -259,9 +259,11 @@ def _check_hypothesis(
     # H2: mesmo com evidências verdadeiras, a doença precisa ter suporte probabilístico mínimo.
     probability = posterior[hypothesis.disease]
     if probability < MIN_HYPOTHESIS_PROBABILITY:
+        # Vírgula decimal, como no português (2,5% em vez de 2.5%)
+        percent = f"{probability:.1%}".replace(".", ",")
         return Rejection(
             Check.UNSUPPORTED_HYPOTHESIS,
-            f"A Rede Bayesiana atribui apenas {probability:.1%} a {DISEASE_LABELS[hypothesis.disease]} "
+            f"A Rede Bayesiana atribui apenas {percent} a {DISEASE_LABELS[hypothesis.disease]} "
             "com as evidências do caso.",
         )
     return None
