@@ -190,7 +190,9 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
         for disease, probability in posterior.items()
     ]
     order = [DISEASE_LABELS[disease] for disease in Disease]
-    # Codificação comum às duas camadas: doença no eixo Y e probabilidade (0 a 100%) no eixo X
+    # Codificação comum às duas camadas: doença no eixo Y, probabilidade (0 a 100%) no eixo X e o
+    # tooltip com a probabilidade exata (nas duas camadas; sem ele, o rótulo de texto mostraria o
+    # tooltip padrão do Streamlit, com os nomes internos das colunas)
     base = alt.Chart(pd.DataFrame(rows)).encode(
         y=alt.Y("disease:N", sort=order, title=None),
         x=alt.X(
@@ -199,14 +201,14 @@ def posterior_chart(posterior: Posterior) -> alt.LayerChart:
             axis=alt.Axis(format="%", grid=False, values=AXIS_TICKS),
             title=None,
         ),
-    )
-    # Camada 1: barras, com tooltip mostrando a probabilidade exata de qualquer doença
-    bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
-        color=alt.condition("datum.leader", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
         tooltip=[
             alt.Tooltip("disease:N", title="doença"),
             alt.Tooltip("probability:Q", title="probabilidade", format=".1%"),
         ],
+    )
+    # Camada 1: barras
+    bars = base.mark_bar(cornerRadiusEnd=4, height=18).encode(
+        color=alt.condition("datum.leader", alt.value(ACCENT_COLOR), alt.value(CONTEXT_COLOR)),
     )
     # Camada 2: texto ao lado da barra, com cor escolhida pelo tema ativo para manter a legibilidade
     label_color = LABEL_COLORS["dark" if st.context.theme.type == "dark" else "light"]
