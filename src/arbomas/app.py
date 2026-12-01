@@ -422,10 +422,13 @@ def render_report(report: CaseReport) -> None:
 
 def render_ground_truth(case: SyntheticCase, report: CaseReport) -> None:
     """Compara a conclusão com o gabarito do caso sintético (uso didático: acertou ou não)."""
-    expected = GROUP_LABELS[case.expected_group.value] if case.expected_group else "—"
+    expected = (
+        GROUP_LABELS[case.expected_group.value] if case.expected_group else "não se aplica (não é dengue)"
+    )
     hit = "✅" if report.decision.diagnosis is case.disease else "❌"
     st.info(
-        f"Gabarito do caso {case.case_id}: {DISEASE_LABELS[case.disease]} {hit} · risco esperado: {expected}"
+        f"Gabarito do caso {case.case_id}: {DISEASE_LABELS[case.disease]} {hit}"
+        f" · grupo de risco da dengue: {expected}"
     )
 
 
