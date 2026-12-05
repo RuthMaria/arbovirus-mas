@@ -50,8 +50,9 @@ QUEM MAIS USA ESTE ARQUIVO
 POR QUE REGRAS, E NÃO APRENDIZADO DE MÁQUINA
 O protocolo é conhecimento oficial, público e estável. Regras explícitas reproduzem o fluxograma
 com fidelidade, sempre dão a mesma resposta para o mesmo caso e geram uma explicação verificável,
-sem depender de dados de treinamento. É este agente que garante a segurança do sistema: nos
-experimentos, nenhum caso grave foi classificado em um grupo de risco menor que o correto.
+sem depender de dados de treinamento. É este agente que garante a segurança do sistema: no
+experimento, o sistema completo não classificou nenhum dos 25 casos de dengue em um grupo de risco
+menor que o correto, e sem as regras os 25 ficaram sem grupo.
 
 FONTE DO PROTOCOLO
 Brasil. Ministério da Saúde. Dengue: diagnóstico e manejo clínico – adulto e criança. 6ª ed.

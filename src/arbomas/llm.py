@@ -37,8 +37,9 @@ vantagens:
   testes rápidos, determinísticos e independentes de o Ollama estar rodando;
 - trocar o modelo ou o provedor (por exemplo, por uma API paga) exige mudar apenas este arquivo.
 
-O modelo roda localmente, sem enviar dados a serviços externos, o que é adequado a um contexto de
-saúde, mesmo com casos fictícios.
+O modelo roda localmente por simplicidade e reprodutibilidade: a versão do modelo fica fixa, não há
+limite de chamadas nem custo, e qualquer pessoa reproduz o experimento sem criar conta em um
+provedor. Os casos são fictícios, então a privacidade dos dados não é o motivo da escolha.
 """
 
 from typing import Protocol

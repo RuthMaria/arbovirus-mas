@@ -280,7 +280,7 @@ class ClinicalData:
     findings: dict[Finding, bool] = field(default_factory=dict)
     # Dias desde o início da febre (None = não informado); o protocolo usa esse prazo na suspeita de dengue
     fever_days: int | None = None
-    # Idade em anos (None = não informada); idosos e crianças pequenas entram no grupo de risco
+    # Idade em anos (None = não informada); menores de 2 e maiores de 65 anos são condição especial (grupo B)
     age: int | None = None
 
     def has(self, finding: Finding) -> bool:

@@ -135,7 +135,7 @@ class Profile:
     category: CaseCategory
     # Frequência de cada achado; sintoma não listado = RARE, demais achados = ABSENT
     frequencies: dict[Finding, float]
-    # De cada grupo, exatamente um achado sorteado é marcado como presente
+    # De cada grupo, um achado sorteado é marcado como presente (garante ao menos um por grupo)
     required_any: tuple[FindingGroup, ...] = ()
     # Grupo de risco esperado pelo protocolo (gabarito da classificação); None para doenças não-dengue
     expected_group: Conclusion | None = None
