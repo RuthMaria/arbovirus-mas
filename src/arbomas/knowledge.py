@@ -133,7 +133,7 @@ SYMPTOMS = (
 SKIN_BLEEDING_SIGNS = (Finding.PETECHIAE, Finding.POSITIVE_TOURNIQUET_TEST)
 
 # Sinais de alarme do protocolo de dengue do Ministério da Saúde: qualquer um deles leva o caso
-# ao grupo C (internação/observação com hidratação venosa).
+# ao grupo C (internação com hidratação venosa).
 WARNING_SIGNS = (
     Finding.INTENSE_ABDOMINAL_PAIN,
     Finding.PERSISTENT_VOMITING,
