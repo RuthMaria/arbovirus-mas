@@ -20,7 +20,8 @@ por isso uma única passada basta. As regras estão em duas camadas:
     R3  algum sinal de alarme                                       -> sinal de alarme
     R4  gestante, < 2 anos, > 65 anos, comorbidade ou risco social -> condição especial
     R5  petéquias ou prova do laço positiva                         -> sangramento de pele
-- Camada 2 (R6 a R10), que olha só as conclusões da camada 1 e classifica o risco:
+- Camada 2 (R6 a R10), que olha só as conclusões da camada 1, classifica o risco e aplica as
+  contraindicações:
     R6  suspeita + gravidade                                        -> grupo D
     R7  suspeita + alarme (e não é D)                               -> grupo C
     R8  suspeita + condição especial ou sangramento (e não é C/D)   -> grupo B
